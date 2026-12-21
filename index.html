@@ -5,753 +5,632 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Selamat Ulang Tahun Abang</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Google Font: Press Start 2P -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
 
   <style>
+    /* ==================== GAME BOY DMG-01 PALETTE ==================== */
     :root {
-      --bg-navy: #0b1426;
-      --bg-navy-mid: #101d35;
-      --bg-navy-card: rgba(16, 29, 53, 0.88);
-      --bg-navy-deep: #070e1c;
-      --amber: #f59e0b;
-      --amber-bright: #fbbf24;
-      --amber-glow: rgba(251, 191, 36, 0.36);
-      --teal: #2dd4bf;
-      --teal-dark: #14b8a6;
-      --teal-glow: rgba(45, 212, 191, 0.28);
-      --offwhite: #f8fafc;
-      --muted: #cbd5e1;
-      --border-gold: rgba(251, 191, 36, 0.32);
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --desk: #2F3128;
+      --shell: #C8C4B7;
+      --shell-light: #DFDCD0;
+      --shell-dark: #9B978A;
+      --bezel: #4A4945;
+      --bezel-dark: #2B2B2B;
+      --btn-red: #8B2E3B;
+      --btn-red-dark: #5E1B24;
+      --btn-red-hi: #B24454;
+      --led-red: #D9383A;
+
+      /* Classic 4-Shade Olive-Green LCD */
+      --lcd-0: #9BBC0F; /* Lightest */
+      --lcd-1: #8BAC0F; /* Light */
+      --lcd-2: #306230; /* Dark */
+      --lcd-3: #0F380F; /* Darkest pixel ink */
+
+      --font-px: 'Press Start 2P', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', monospace;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      image-rendering: pixelated;
     }
 
     html, body {
       margin: 0;
       padding: 0;
-      width: 100vw;
-      height: 100dvh;
-      overflow: hidden;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--offwhite);
-      background:
-        radial-gradient(circle at 18% 16%, rgba(20, 184, 166, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 84% 14%, rgba(245, 158, 11, 0.16) 0%, transparent 46%),
-        radial-gradient(circle at 50% 95%, rgba(16, 29, 53, 0.96) 0%, transparent 56%),
-        var(--bg-navy);
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--desk);
+      background-image:
+        linear-gradient(90deg, rgba(155,188,15,0.03) 1px, transparent 1px),
+        linear-gradient(rgba(155,188,15,0.03) 1px, transparent 1px);
+      background-size: 16px 16px;
+      font-family: var(--font-px);
+      color: var(--lcd-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
       user-select: none;
       -webkit-user-select: none;
     }
 
-    /* Subtle dot-grid backdrop */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: radial-gradient(rgba(251, 191, 36, 0.085) 1.2px, transparent 1.2px);
-      background-size: 28px 28px;
-      pointer-events: none;
-      z-index: 0;
+    /* ==================== HANDHELD SHELL ==================== */
+    .gb-shell {
+      width: min(432px, 100vw);
+      min-height: 100dvh;
+      background: var(--shell);
+      padding: 12px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      border-left: 4px solid var(--shell-light);
+      border-right: 4px solid var(--shell-dark);
+      box-shadow: 0 0 0 4px #1E1F1B;
+      position: relative;
     }
 
-    /* Global FX Canvas (confetti, fireworks, pointer sparks) */
-    #fxCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 80;
+    @media (min-width: 480px) {
+      .gb-shell {
+        min-height: auto;
+        margin: 14px auto;
+        border-radius: 14px 14px 44px 14px;
+        border: 4px solid var(--shell-light);
+        border-bottom-color: var(--shell-dark);
+        border-right-color: var(--shell-dark);
+        box-shadow: 8px 10px 0 #181915;
+        padding: 16px 18px 22px;
+      }
     }
 
-    /* ==================== TOP STORY PROGRESS BAR & AUDIO TOGGLE ==================== */
-    .story-hud {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: 14px 16px 8px;
-      z-index: 50;
-      pointer-events: none;
+    /* ==================== SCREEN BEZEL ==================== */
+    .gb-bezel {
+      background: var(--bezel);
+      border: 4px solid var(--bezel-dark);
+      border-radius: 10px 10px 26px 10px;
+      padding: 24px 14px 16px;
+      position: relative;
+      box-shadow: inset 3px 3px 0 #62615B, inset -3px -3px 0 #2B2B2B;
+    }
+
+    .bezel-top-label {
+      position: absolute;
+      top: 7px;
+      left: 14px;
+      right: 14px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .story-bars {
-      flex: 1 1 auto;
-      max-width: 420px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-      pointer-events: auto;
-    }
-    .story-seg {
-      position: relative;
-      height: 24px;
-      background: transparent;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      touch-action: manipulation;
-    }
-    .story-track {
-      position: relative;
-      width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(248, 250, 252, 0.16);
+      gap: 6px;
+      font-size: 6px;
+      color: #D2CFC4;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
       overflow: hidden;
     }
-    .story-fill {
+    .bezel-line {
+      flex: 1;
+      height: 2px;
+      background: #8B2E3B;
+      box-shadow: 0 3px 0 #2F4F73;
+    }
+
+    .power-led-wrap {
       position: absolute;
-      left: 0;
-      top: 0;
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--teal), var(--amber-bright));
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
-      transition: width 0.45s var(--smooth);
-    }
-    .story-seg.done .story-fill,
-    .story-seg.active .story-fill {
-      width: 100%;
-    }
-    .story-seg.active .story-track {
-      box-shadow: 0 0 12px rgba(45, 212, 191, 0.35);
-    }
-
-    .audio-pill {
-      flex-shrink: 0;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border-gold);
-      background: rgba(16, 29, 53, 0.88);
-      color: var(--offwhite);
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      pointer-events: auto;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.55);
-      transition: transform 0.2s var(--spring), border-color 0.2s ease;
-    }
-    .audio-pill:active { transform: scale(0.9); }
-    .audio-pill.playing {
-      border-color: var(--teal);
-      box-shadow: 0 0 16px var(--teal-glow);
-    }
-
-    /* ==================== 4 CINEMATIC TRANSITION OVERLAYS ==================== */
-    .tx-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 70;
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    /* 1 -> 2: Amber-Gold Circle/Iris Wipe */
-    #txIris {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle, #fde68a 0%, #f59e0b 48%, #0b1426 100%);
-      clip-path: circle(0% at 50% 50%);
-    }
-    #txIris.run {
-      visibility: visible;
-      opacity: 1;
-      animation: irisAnim 0.78s var(--smooth) forwards;
-    }
-    @keyframes irisAnim {
-      0% { clip-path: circle(0% at 50% 50%); opacity: 1; }
-      46% { clip-path: circle(125% at 50% 50%); opacity: 1; }
-      100% { clip-path: circle(145% at 50% 50%); opacity: 0; }
-    }
-
-    /* 2 -> 3: 3D Letter/Card Unfold */
-    #txUnfold {
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          rgba(251, 191, 36, 0.08) 0px,
-          rgba(251, 191, 36, 0.08) 12px,
-          transparent 12px,
-          transparent 24px
-        ),
-        linear-gradient(135deg, #0b1426 0%, #101d35 55%, #f59e0b 100%);
-      border-left: 4px solid var(--amber-bright);
-      transform: perspective(1000px) translateX(108%) rotateY(-28deg);
-      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.65);
-    }
-    #txUnfold.run {
-      visibility: visible;
-      opacity: 1;
-      animation: unfoldAnim 0.8s var(--smooth) forwards;
-    }
-    @keyframes unfoldAnim {
-      0% { transform: perspective(1000px) translateX(108%) rotateY(-28deg); }
-      46% { transform: perspective(1000px) translateX(0%) rotateY(0deg); }
-      100% { transform: perspective(1000px) translateX(-108%) rotateY(24deg); }
-    }
-
-    /* 3 -> 4: Crisp White Camera Flash */
-    #txFlash {
-      background: #ffffff;
-    }
-    #txFlash.run {
-      visibility: visible;
-      animation: flashAnim 0.56s ease-out forwards;
-    }
-    @keyframes flashAnim {
-      0% { opacity: 0; }
-      14% { opacity: 1; }
-      34% { opacity: 0.92; }
-      100% { opacity: 0; }
-    }
-
-    /* 4 -> 5: Metallic Gold & Teal Foil Curtain Wipe */
-    #txCurtain {
-      background: linear-gradient(125deg, #0b1426 0%, #14b8a6 22%, #fbbf24 50%, #f59e0b 72%, #0b1426 100%);
-      background-size: 220% 220%;
-      transform: translateX(-118%) skewX(-14deg);
-      box-shadow: 0 0 64px rgba(245, 158, 11, 0.55);
-    }
-    #txCurtain.run {
-      visibility: visible;
-      opacity: 1;
-      animation: curtainAnim 0.84s var(--smooth) forwards;
-    }
-    @keyframes curtainAnim {
-      0% { transform: translateX(-118%) skewX(-14deg); background-position: 0% 50%; }
-      46% { transform: translateX(0%) skewX(0deg); background-position: 100% 50%; }
-      100% { transform: translateX(118%) skewX(14deg); background-position: 200% 50%; }
-    }
-
-    /* ==================== 5-SLIDE DECK ==================== */
-    #deck {
-      position: relative;
-      width: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      z-index: 10;
-      touch-action: pan-y;
-    }
-    .slide {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 64px 16px 20px;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateX(100%) scale(0.93) rotate(2deg);
-      transition: transform 0.52s var(--spring), opacity 0.34s ease, visibility 0.34s ease;
-      will-change: transform, opacity;
-    }
-    .slide.dragging { transition: none !important; }
-    .slide.active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateX(0) scale(1) rotate(0deg);
-      z-index: 5;
-    }
-    .slide.exit-left {
-      opacity: 0;
-      visibility: hidden;
-      transform: translateX(-90%) scale(0.91) rotate(-3deg);
-    }
-    .slide.exit-right {
-      opacity: 0;
-      visibility: hidden;
-      transform: translateX(90%) scale(0.91) rotate(3deg);
-    }
-    .slide.enter-left { transform: translateX(-100%) scale(0.93) rotate(-2deg); }
-    .slide.enter-right { transform: translateX(100%) scale(0.93) rotate(2deg); }
-
-    /* Shared Card */
-    .card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--bg-navy-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: 26px;
-      border: 1.5px solid var(--border-gold);
-      box-shadow:
-        0 24px 50px -16px rgba(0, 0, 0, 0.68),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      padding: 24px 20px;
-      text-align: center;
-      position: relative;
-      max-height: calc(100dvh - 88px);
-    }
-
-    h1, h2 {
-      margin: 0;
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      color: var(--offwhite);
-    }
-    .subtext {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--muted);
-      margin: 8px 0 0;
-      line-height: 1.48;
-    }
-
-    /* Buttons */
-    .btn-amber {
-      font-family: inherit;
-      font-size: 15.5px;
-      font-weight: 800;
-      padding: 13px 28px;
-      border-radius: 16px;
-      border: none;
-      background: linear-gradient(135deg, var(--amber-bright), var(--amber));
-      color: var(--bg-navy-deep);
-      box-shadow: 0 12px 28px -8px rgba(245, 158, 11, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      cursor: pointer;
-      transition: transform 0.2s var(--spring), filter 0.2s ease;
-      touch-action: manipulation;
-    }
-    .btn-amber:hover { filter: brightness(1.06); }
-    .btn-amber:active { transform: scale(0.93); }
-
-    .btn-teal-outline {
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 12px 20px;
-      border-radius: 14px;
-      border: 1.5px solid var(--teal);
-      background: rgba(20, 184, 166, 0.1);
-      color: var(--teal);
-      cursor: pointer;
-      transition: transform 0.2s var(--spring), background 0.2s ease;
-      touch-action: manipulation;
-    }
-    .btn-teal-outline:hover { background: rgba(20, 184, 166, 0.2); }
-    .btn-teal-outline:active { transform: scale(0.93); }
-
-    .hidden { display: none !important; }
-
-    /* Staggered entry animations */
-    .slide .anim { opacity: 0; }
-    .slide.active .anim-pop {
-      animation: popIn 0.52s var(--spring) forwards;
-      animation-delay: var(--d, 0.06s);
-    }
-    .slide.active .anim-float {
-      animation: popIn 0.52s var(--spring) forwards, gentleFloat 3.2s ease-in-out infinite 0.55s;
-      animation-delay: var(--d, 0.06s), 0.55s;
-    }
-    .slide.active .anim-drop {
-      animation: dropCard 0.56s var(--spring) forwards;
-      animation-delay: var(--d, 0.06s);
-    }
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.84) translateY(16px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-9px) rotate(1.2deg); }
-    }
-    @keyframes dropCard {
-      0% { opacity: 0; transform: translateY(-30px) scale(0.86) rotate(0deg); }
-      100% { opacity: 1; transform: translateY(0) scale(1) rotate(var(--tilt, 0deg)); }
-    }
-
-    /* ==================== SLIDE 1: CLEAN OPENING SCREEN ==================== */
-    .slide1-inner {
+      left: 5px;
+      top: 50%;
+      transform: translateY(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 22px;
-      padding: 12px 16px;
-      width: 100%;
-      max-width: 440px;
+      gap: 3px;
     }
-    .gift-svg {
-      width: min(192px, 50vw);
-      height: auto;
-      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.52));
+    .power-led {
+      width: 6px;
+      height: 6px;
+      background: var(--led-red);
+      border: 1px solid #1E1F1B;
+      animation: ledPulse 2s steps(2) infinite;
     }
-    #giftLid {
-      transform-origin: 32px 74px;
-      transition: transform 0.52s var(--spring);
-    }
-    .gift-opened #giftLid {
-      transform: translate(-18px, -36px) rotate(-28deg);
-    }
-    #openingTitle {
-      font-size: clamp(25px, 6.4vw, 34px);
-      font-weight: 800;
-      color: var(--offwhite);
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    @keyframes ledPulse {
+      0%, 100% { background: var(--led-red); }
+      50% { background: #A12325; }
     }
 
-    /* ==================== SLIDE 2: 2-TIER BIRTHDAY CAKE ==================== */
+    /* ==================== LCD SCREEN ==================== */
+    .lcd-screen {
+      width: 100%;
+      height: clamp(330px, 50dvh, 415px);
+      background-color: var(--lcd-0);
+      border: 4px solid var(--lcd-3);
+      box-shadow: inset 3px 3px 0 var(--lcd-2);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Crisp subtle pixel grid & scanline overlay */
+    .lcd-scanlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 2px,
+          rgba(15, 56, 15, 0.08) 2px,
+          rgba(15, 56, 15, 0.08) 3px
+        ),
+        repeating-linear-gradient(
+          to right,
+          transparent 0px,
+          transparent 3px,
+          rgba(15, 56, 15, 0.04) 3px,
+          rgba(15, 56, 15, 0.04) 4px
+        );
+    }
+
+    /* Global LCD Pixel Confetti Canvas */
+    #lcdFxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 38;
+    }
+
+    /* Alternating Transition Overlay */
+    #txOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      display: none;
+    }
+    #txOverlay.active {
+      display: grid;
+    }
+    .tx-pixel-grid {
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+    }
+    .tx-cell {
+      background: var(--lcd-3);
+      opacity: 0;
+    }
+    .tx-cell.alt { background: var(--lcd-2); }
+    .tx-cell.on { opacity: 1; }
+
+    .tx-wipe-grid {
+      display: flex !important;
+      flex-direction: column;
+    }
+    .tx-bar {
+      flex: 1;
+      background: var(--lcd-3);
+      transform: translateX(-105%);
+      transition: transform 0.14s steps(4);
+    }
+    .tx-bar.right {
+      background: var(--lcd-2);
+      transform: translateX(105%);
+    }
+    .tx-bar.in { transform: translateX(0); }
+    .tx-bar.out-left { transform: translateX(-105%); }
+    .tx-bar.out-right { transform: translateX(105%); }
+
+    /* ==================== LCD TOP HUD ==================== */
+    .lcd-hud {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--lcd-1);
+      border-bottom: 3px solid var(--lcd-3);
+      font-size: 7px;
+      color: var(--lcd-3);
+      z-index: 15;
+    }
+    .hud-squares {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hud-sq {
+      width: 11px;
+      height: 11px;
+      border: 2px solid var(--lcd-3);
+      background: var(--lcd-0);
+      padding: 0;
+      cursor: pointer;
+    }
+    .hud-sq.done { background: var(--lcd-2); }
+    .hud-sq.active {
+      background: var(--lcd-3);
+      box-shadow: 0 0 0 1px var(--lcd-0) inset;
+    }
+    .hud-sfx-btn {
+      font-family: var(--font-px);
+      font-size: 6.5px;
+      color: var(--lcd-3);
+      background: var(--lcd-0);
+      border: 2px solid var(--lcd-3);
+      padding: 3px 5px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--lcd-3);
+    }
+    .hud-sfx-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--lcd-3);
+    }
+
+    /* ==================== SLIDES CONTAINER ==================== */
+    .slides-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 10px 12px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .stage.active {
+      display: flex;
+    }
+
+    /* ==================== SHARED PIXEL UI ==================== */
+    .px-btn {
+      font-family: var(--font-px);
+      font-size: 8.5px;
+      line-height: 1.2;
+      color: var(--lcd-0);
+      background: var(--lcd-3);
+      border: 3px solid var(--lcd-3);
+      padding: 9px 12px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--lcd-2);
+      transition: none;
+      touch-action: manipulation;
+    }
+    .px-btn:hover {
+      background: var(--lcd-2);
+    }
+    .px-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--lcd-2);
+    }
+    .px-btn.alt {
+      background: var(--lcd-0);
+      color: var(--lcd-3);
+      box-shadow: 3px 3px 0 var(--lcd-3);
+    }
+    .px-btn.alt:hover {
+      background: var(--lcd-1);
+    }
+    .px-btn.sm {
+      font-size: 7px;
+      padding: 7px 9px;
+    }
+    .hidden { display: none !important; }
+
+    .blink {
+      animation: pxBlink 0.9s steps(2) infinite;
+    }
+    @keyframes pxBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.25; }
+    }
+
+    /* ==================== STAGE 1: CLEAN OPENING ==================== */
+    .s1-gift-wrap {
+      animation: pxBounce 1s steps(3) infinite;
+      margin-bottom: 14px;
+    }
+    @keyframes pxBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .s1-title {
+      margin: 0 0 18px;
+      font-size: clamp(11px, 3.6vw, 13.5px);
+      line-height: 1.65;
+      color: var(--lcd-3);
+      text-shadow: 2px 2px 0 var(--lcd-1);
+    }
+
+    /* ==================== STAGE 2: PIXEL CAKE ==================== */
+    .s2-title {
+      margin: 0 0 6px;
+      font-size: 9px;
+      color: var(--lcd-3);
+    }
     .cake-stage {
       position: relative;
-      width: min(244px, 64vw);
-      margin: 12px auto 12px;
+      width: 196px;
+      height: 162px;
+      margin: 4px auto 8px;
       cursor: pointer;
       touch-action: manipulation;
     }
-    .cake-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.55));
-    }
-    .candle-hitbox {
+    .candle-hit {
       position: absolute;
       top: 0;
-      width: 26%;
-      height: 58%;
+      width: 28%;
+      height: 55%;
       background: transparent;
       border: none;
       padding: 0;
       cursor: pointer;
-      z-index: 15;
-      touch-action: manipulation;
+      z-index: 10;
     }
-    #hitbox0 { left: 13%; }
-    #hitbox1 { left: 37%; }
-    #hitbox2 { left: 61%; }
+    #hitC0 { left: 10%; }
+    #hitC1 { left: 36%; }
+    #hitC2 { left: 62%; }
 
-    .flame-group,
-    .flame-group *,
-    .smoke-layer {
+    .px-flame {
       pointer-events: none !important;
-    }
-    .flame-group.is-lit .flame-halo {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: haloPulse 1.1s ease-in-out infinite;
-    }
-    .flame-group.is-lit .flame-outer {
       transform-box: fill-box;
       transform-origin: center bottom;
-      animation: flickerOuter 0.34s ease-in-out infinite;
+      animation: flameStep 0.36s steps(3) infinite;
     }
-    .flame-group.is-lit .flame-inner {
-      transform-box: fill-box;
-      transform-origin: center bottom;
-      animation: flickerInner 0.26s ease-in-out infinite;
-    }
-    .flame-group.out,
-    .flame-group.out * {
+    .px-flame.out {
       animation: none !important;
       opacity: 0 !important;
       visibility: hidden !important;
       display: none !important;
-      transform: scale(0) !important;
     }
-    @keyframes flickerOuter {
-      0%, 100% { transform: scale(1, 1) rotate(-2deg); }
-      35% { transform: scale(1.1, 0.92) rotate(2.5deg); }
-      70% { transform: scale(0.92, 1.1) rotate(-2deg); }
+    @keyframes flameStep {
+      0% { transform: scaleY(1) translateX(0px); }
+      33% { transform: scaleY(1.22) translateX(-1px); }
+      66% { transform: scaleY(0.86) translateX(1px); }
+      100% { transform: scaleY(1) translateX(0px); }
     }
-    @keyframes flickerInner {
-      0%, 100% { transform: scale(1, 1); }
-      50% { transform: scale(0.86, 1.14); }
-    }
-    @keyframes haloPulse {
-      0%, 100% { transform: scale(1); opacity: 0.54; }
-      50% { transform: scale(1.22); opacity: 0.85; }
-    }
-    @keyframes smokeUpA {
-      0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
-      22% { opacity: 0.82; }
-      100% { opacity: 0; transform: translate(-12px, -50px) scale(2.2); }
-    }
-    @keyframes smokeUpB {
-      0% { opacity: 0; transform: translate(0, 0) scale(0.45); }
-      25% { opacity: 0.72; }
-      100% { opacity: 0; transform: translate(12px, -60px) scale(2.5); }
-    }
-    .smoke-puff {
+
+    .px-smoke {
       opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
+      pointer-events: none;
     }
-    .smoke-puff.run-a { animation: smokeUpA 1.5s ease-out forwards; }
-    .smoke-puff.run-b { animation: smokeUpB 1.8s ease-out 0.12s forwards; }
+    .px-smoke.run {
+      animation: smokeStep 0.9s steps(5) forwards;
+    }
+    @keyframes smokeStep {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-28px); }
+    }
 
-    .cake-actions {
+    .score-pop {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: var(--lcd-3);
+      background: var(--lcd-0);
+      border: 2px solid var(--lcd-3);
+      padding: 3px 6px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 12;
+    }
+    .score-pop.run {
+      animation: scoreRise 1.1s steps(6) forwards;
+    }
+    @keyframes scoreRise {
+      0% { opacity: 1; transform: translate(-50%, 0); }
+      80% { opacity: 1; transform: translate(-50%, -22px); }
+      100% { opacity: 0; transform: translate(-50%, -28px); }
+    }
+
+    .s2-btns {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      margin-top: 6px;
-    }
-    .ticket-glow {
-      animation: ticketPulse 2s ease-in-out infinite;
-    }
-    @keyframes ticketPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 12px 26px -8px rgba(245, 158, 11, 0.55); }
-      50% { transform: scale(1.03); box-shadow: 0 14px 32px -4px rgba(251, 191, 36, 0.8); }
+      justify-content: center;
+      gap: 8px;
     }
 
-    /* ==================== SLIDE 3: BROTHERLY LETTER & SHUTTER SLIDER ==================== */
-    .letter-card {
+    /* ==================== STAGE 3: RPG DIALOG ==================== */
+    .rpg-box {
       width: 100%;
-      max-width: 460px;
-      background: var(--bg-navy-card);
-      border: 1.5px solid var(--border-gold);
-      border-radius: 26px;
-      box-shadow: 0 24px 50px -16px rgba(0, 0, 0, 0.68);
-      padding: 22px 20px 18px;
-      display: flex;
-      flex-direction: column;
-      max-height: calc(100dvh - 90px);
+      flex: 1;
+      max-height: 232px;
+      background: var(--lcd-0);
+      border: 4px solid var(--lcd-3);
+      outline: 2px solid var(--lcd-2);
+      outline-offset: -8px;
+      padding: 14px 13px 22px;
       text-align: left;
+      overflow-y: auto;
+      cursor: pointer;
+      position: relative;
+      font-size: 7.4px;
+      line-height: 1.72;
+      color: var(--lcd-3);
+      margin-bottom: 10px;
+      word-break: break-word;
+      scroll-behavior: auto;
     }
-    .letter-head {
+    .rpg-box::-webkit-scrollbar {
+      width: 6px;
+    }
+    .rpg-box::-webkit-scrollbar-track {
+      background: var(--lcd-1);
+    }
+    .rpg-box::-webkit-scrollbar-thumb {
+      background: var(--lcd-3);
+    }
+    .rpg-arrow {
+      position: sticky;
+      float: right;
+      bottom: -10px;
+      font-size: 9px;
+      color: var(--lcd-3);
+      background: var(--lcd-0);
+      padding-left: 4px;
+    }
+    .nav-row {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1.5px dashed rgba(251, 191, 36, 0.28);
-      flex-shrink: 0;
-    }
-    .letter-head h2 {
-      font-size: clamp(20px, 5.2vw, 24px);
-    }
-    .letter-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--teal);
-      border: 1px solid rgba(45, 212, 191, 0.45);
-      background: rgba(20, 184, 166, 0.12);
-      padding: 4px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-    .letter-scroll {
-      overflow-y: auto;
-      flex: 1 1 auto;
-      min-height: 120px;
-      padding-right: 6px;
-      font-size: 14px;
-      line-height: 1.68;
-      font-weight: 500;
-      color: var(--offwhite);
-      white-space: pre-wrap;
-      cursor: pointer;
-      scrollbar-width: thin;
-      scrollbar-color: var(--amber) transparent;
-    }
-    .letter-scroll::-webkit-scrollbar { width: 5px; }
-    .letter-scroll::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 99px; }
-
-    .cursor-bar::after {
-      content: '▋';
-      color: var(--amber-bright);
-      margin-left: 2px;
-      animation: blinkBar 0.72s infinite;
-    }
-    @keyframes blinkBar {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.1; }
+      gap: 8px;
     }
 
-    /* Draggable Camera Shutter Swipe Slider */
-    .shutter-slider {
-      position: relative;
-      margin-top: 16px;
+    /* ==================== STAGE 4: 6-PHOTO CLEAN GALLERY ==================== */
+    .photo-grid {
       width: 100%;
-      height: 54px;
-      border-radius: 999px;
-      background: var(--bg-navy-deep);
-      border: 1.5px solid var(--teal);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-      flex-shrink: 0;
-      cursor: pointer;
-      touch-action: none;
-      overflow: hidden;
-      box-shadow: 0 10px 24px -8px rgba(20, 184, 166, 0.35);
-    }
-    .shutter-label {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--offwhite);
-      padding-left: 42px;
-      pointer-events: none;
-      animation: nudgeRight 1.7s ease-in-out infinite;
-    }
-    @keyframes nudgeRight {
-      0%, 100% { transform: translateX(0); opacity: 0.78; }
-      50% { transform: translateX(5px); opacity: 1; }
-    }
-    .shutter-thumb {
-      position: absolute;
-      left: 4px;
-      top: 4px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--teal), var(--amber-bright));
-      color: var(--bg-navy-deep);
-      font-size: 19px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 16px rgba(45, 212, 191, 0.65);
-      cursor: grab;
-      touch-action: none;
-      transition: transform 0.28s var(--spring);
-      z-index: 2;
-    }
-    .shutter-thumb.dragging { transition: none !important; cursor: grabbing; }
-
-    /* ==================== SLIDE 4: 6-PHOTO POLAROID GALLERY (100% TEXTLESS) ==================== */
-    .gallery-wrap {
-      width: 100%;
-      max-width: 560px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .gallery-title {
-      font-size: clamp(21px, 5.2vw, 25px);
-      color: var(--offwhite);
-      flex-shrink: 0;
-    }
-    .polaroid-grid {
-      width: 100%;
+      flex: 1;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
       align-content: center;
+      margin-bottom: 8px;
     }
-    @media (min-width: 640px) {
-      .polaroid-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px 16px;
-      }
-    }
-    .polaroid-card {
-      background: #f8fafc;
-      padding: 6px 6px 13px 6px;
-      border-radius: 8px;
-      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.58);
-      cursor: pointer;
-      position: relative;
-      transform: rotate(var(--tilt, 0deg));
-      transition: transform 0.26s var(--spring), box-shadow 0.26s ease;
-      touch-action: manipulation;
-    }
-    .polaroid-card:hover,
-    .polaroid-card:active {
-      transform: rotate(0deg) scale(1.06);
-      box-shadow: 0 18px 34px -8px rgba(251, 191, 36, 0.35);
-      z-index: 12;
-    }
-    .polaroid-frame {
-      width: 100%;
-      aspect-ratio: 4 / 3.9;
-      max-height: calc((100dvh - 224px) / 3);
-      border-radius: 4px;
+    .photo-slot {
+      border: 3px solid var(--lcd-3);
+      box-shadow: 2px 2px 0 var(--lcd-2);
+      background: var(--lcd-1);
+      aspect-ratio: 4 / 4.2;
       overflow: hidden;
-      background: #0b1426;
+      cursor: pointer;
+      opacity: 0;
     }
-    @media (min-width: 640px) {
-      .polaroid-frame {
-        aspect-ratio: 4 / 4.3;
-        max-height: calc((100dvh - 210px) / 2);
-      }
+    .stage.active .photo-slot {
+      animation: slotPop 0.35s steps(3) forwards;
+      animation-delay: var(--d, 0s);
     }
-    .polaroid-frame img {
+    @keyframes slotPop {
+      0% { opacity: 0; transform: scale(0.75); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .photo-slot img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .foil-btn {
-      position: relative;
-      overflow: hidden;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 800;
-      padding: 13px 26px;
-      border-radius: 999px;
-      border: 1.5px solid #fef3c7;
-      background: linear-gradient(135deg, var(--amber), var(--amber-bright));
-      color: var(--bg-navy-deep);
-      box-shadow: 0 12px 26px -8px rgba(245, 158, 11, 0.6);
-      cursor: pointer;
-      flex-shrink: 0;
-      touch-action: manipulation;
-    }
-    .foil-btn::after {
-      content: '';
+    /* Clean Lightbox (100% textless) */
+    #lightbox {
       position: absolute;
-      top: 0;
-      left: -80%;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
-      transform: skewX(-20deg);
-      animation: sheenSweep 2.6s ease-in-out infinite;
+      inset: 0;
+      background: rgba(15, 56, 15, 0.94);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: pointer;
     }
-    @keyframes sheenSweep {
-      0% { left: -80%; }
-      65%, 100% { left: 140%; }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      border: 4px solid var(--lcd-0);
+      object-fit: contain;
     }
-    .foil-btn:active { transform: scale(0.94); }
 
-    /* ==================== SLIDE 5: SCRATCH CARD ==================== */
-    .scratch-card {
+    /* ==================== STAGE 5: PHASE A (TEMBAK KUE) ==================== */
+    .game-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      justify-content: space-between;
+    }
+    .game-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 7px;
+      color: var(--lcd-3);
+    }
+    .game-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .game-bar {
+      width: 60px;
+      height: 9px;
+      border: 2px solid var(--lcd-3);
+      background: var(--lcd-0);
+      position: relative;
+    }
+    .game-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--lcd-3);
+    }
+    #shooterCanvas {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      background: var(--lcd-0);
+      border: 3px solid var(--lcd-3);
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+      image-rendering: pixelated;
+    }
+    .game-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ==================== STAGE 5: PHASE B (VICTORY + SCRATCH CARD) ==================== */
+    .victory-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+    .victory-title {
+      margin: 0;
+      font-size: clamp(8.2px, 2.5vw, 9.5px);
+      line-height: 1.55;
+      color: var(--lcd-3);
+      text-transform: uppercase;
+      background: var(--lcd-1);
+      border: 3px solid var(--lcd-3);
+      padding: 6px 8px;
+      width: 100%;
+    }
+    .trophy-bounce {
+      animation: pxBounce 0.8s steps(2) infinite;
+      line-height: 0;
+    }
+    .scratch-box {
       position: relative;
       width: 100%;
-      height: 176px;
-      margin: 18px auto 18px;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 2px solid var(--teal);
-      background: linear-gradient(145deg, #070e1c 0%, #101d35 100%);
-      box-shadow:
-        0 0 26px rgba(45, 212, 191, 0.2),
-        0 18px 34px -12px rgba(0, 0, 0, 0.65);
+      height: 96px;
+      border: 4px solid var(--lcd-3);
+      background: var(--lcd-0);
+      box-shadow: 3px 3px 0 var(--lcd-2);
       touch-action: none;
     }
     .scratch-under {
@@ -761,35 +640,16 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      text-align: center;
-      gap: 10px;
+      gap: 8px;
+      padding: 6px;
+      font-size: clamp(8.5px, 2.8vw, 10px);
+      color: var(--lcd-3);
+      line-height: 1.4;
       user-select: text;
       -webkit-user-select: text;
     }
-    #scratchLine1 {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(19px, 5.4vw, 24px);
-      font-weight: 800;
-      color: var(--amber-bright);
-      letter-spacing: 0.03em;
-      line-height: 1.25;
-      word-break: break-word;
-    }
-    #scratchLine2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(15px, 4.2vw, 18px);
-      font-weight: 700;
-      color: var(--offwhite);
-      line-height: 1.3;
-    }
-    .scratch-under.pop {
-      animation: revealPop 0.62s var(--spring) forwards;
-    }
-    @keyframes revealPop {
-      0% { transform: scale(0.8); opacity: 0.6; }
-      55% { transform: scale(1.06); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
+    .scratch-under .acc-line {
+      font-size: clamp(9.5px, 3.1vw, 11px);
     }
     #scratchCanvas {
       position: absolute;
@@ -798,316 +658,442 @@
       height: 100%;
       touch-action: none;
       cursor: grab;
-      transition: opacity 0.45s ease;
+      image-rendering: pixelated;
     }
     #scratchCanvas:active { cursor: grabbing; }
 
-    .scratch-actions {
+    .victory-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-      transition: opacity 0.4s ease, transform 0.4s var(--spring);
-    }
-    .scratch-actions.show {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
+      gap: 7px;
+      width: 100%;
     }
 
-    /* ==================== LIGHTBOX (100% TEXTLESS) ==================== */
-    #lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(7, 14, 28, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      cursor: pointer;
+    /* ==================== PHYSICAL CONTROLS ==================== */
+    .gb-controls {
+      padding: 6px 6px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    #lightbox.open { display: flex; }
-    .lightbox-close {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border-gold);
-      background: var(--bg-navy);
-      color: var(--offwhite);
-      font-size: 24px;
-      line-height: 1;
+    .controls-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    /* D-Pad */
+    .dpad {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      flex-shrink: 0;
+    }
+    .dpad-btn {
+      position: absolute;
+      background: var(--bezel-dark);
+      border: 2px solid #181915;
+      color: #6B6A64;
+      font-size: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      padding: 0;
+      touch-action: none;
     }
-    .lightbox-frame {
-      background: #f8fafc;
-      padding: 8px;
-      border-radius: 14px;
-      max-width: min(440px, 92vw);
-      max-height: 82dvh;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
+    .dpad-btn:active,
+    .dpad-btn.pressed {
+      background: #1B1B1B;
+      color: var(--lcd-0);
     }
-    #lightboxImg {
-      display: block;
-      max-width: 100%;
-      max-height: calc(82dvh - 16px);
-      object-fit: contain;
-      border-radius: 8px;
+    .dpad-up { top: 0; left: 36px; width: 36px; height: 38px; border-bottom: none; }
+    .dpad-down { bottom: 0; left: 36px; width: 36px; height: 38px; border-top: none; }
+    .dpad-left { left: 0; top: 36px; width: 38px; height: 36px; border-right: none; }
+    .dpad-right { right: 0; top: 36px; width: 38px; height: 36px; border-left: none; }
+    .dpad-center {
+      position: absolute;
+      top: 36px;
+      left: 36px;
+      width: 36px;
+      height: 36px;
+      background: var(--bezel-dark);
+      pointer-events: none;
+    }
+    .dpad-center::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: #1E1E1E;
+    }
+
+    /* A & B Buttons */
+    .ab-cluster {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      transform: rotate(-18deg);
+      margin-right: 4px;
+    }
+    .ab-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .ab-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--btn-red);
+      border: 3px solid var(--btn-red-dark);
+      box-shadow: inset 3px 3px 0 var(--btn-red-hi), 2px 4px 0 #1E1F1B;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .ab-btn:active,
+    .ab-btn.pressed {
+      transform: translate(1px, 3px);
+      box-shadow: inset 2px 2px 0 var(--btn-red-dark), 1px 1px 0 #1E1F1B;
+    }
+    .ab-label {
+      font-size: 7px;
+      color: #2B3B6B;
+      letter-spacing: 0.5px;
+    }
+
+    /* SELECT / START & Speaker */
+    .controls-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 8px 0 82px;
+    }
+    .meta-btns {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .meta-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transform: rotate(-22deg);
+    }
+    .meta-btn {
+      width: 42px;
+      height: 12px;
+      border-radius: 6px;
+      background: #6B6A64;
+      border: 2px solid #2B2B2B;
+      box-shadow: 1px 2px 0 #1E1F1B;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .meta-btn:active { transform: translate(1px, 1px); }
+    .meta-label {
+      font-size: 6px;
+      color: #2B3B6B;
+    }
+
+    .speaker-grill {
+      display: flex;
+      gap: 5px;
+      transform: rotate(-24deg);
+      margin-bottom: 2px;
+    }
+    .speaker-slit {
+      width: 5px;
+      height: 36px;
+      border-radius: 3px;
+      background: #8D897C;
+      box-shadow: inset 2px 0 0 #4A4945;
     }
   </style>
 </head>
 <body>
 
-  <!-- Global FX Canvas (confetti, fireworks, pointer sparks) -->
-  <canvas id="fxCanvas" aria-hidden="true"></canvas>
-
-  <!-- 4 Cinematic Transition Overlays -->
-  <div id="txIris" class="tx-overlay" aria-hidden="true"></div>
-  <div id="txUnfold" class="tx-overlay" aria-hidden="true"></div>
-  <div id="txFlash" class="tx-overlay" aria-hidden="true"></div>
-  <div id="txCurtain" class="tx-overlay" aria-hidden="true"></div>
-
-  <!-- Top Story Progress Bar + Audio Toggle -->
-  <header class="story-hud">
-    <nav class="story-bars" aria-label="Progres slide">
-      <button type="button" class="story-seg active" data-slide="0" aria-label="Slide 1">
-        <span class="story-track"><span class="story-fill"></span></span>
-      </button>
-      <button type="button" class="story-seg" data-slide="1" aria-label="Slide 2">
-        <span class="story-track"><span class="story-fill"></span></span>
-      </button>
-      <button type="button" class="story-seg" data-slide="2" aria-label="Slide 3">
-        <span class="story-track"><span class="story-fill"></span></span>
-      </button>
-      <button type="button" class="story-seg" data-slide="3" aria-label="Slide 4">
-        <span class="story-track"><span class="story-fill"></span></span>
-      </button>
-      <button type="button" class="story-seg" data-slide="4" aria-label="Slide 5">
-        <span class="story-track"><span class="story-fill"></span></span>
-      </button>
-    </nav>
-    <button id="audioBtn" type="button" class="audio-pill" aria-label="Toggle suara">
-      <span id="audioIcon">🔇</span>
-    </button>
-  </header>
-
-  <!-- ==================== 5-SLIDE DECK ==================== -->
-  <main id="deck">
-
-    <!-- SLIDE 1: CLEAN OPENING SCREEN -->
-    <section class="slide active" data-index="0">
-      <div class="slide1-inner">
-        <div id="giftWrap" class="anim anim-float" style="--d:0.05s;">
-          <svg class="gift-svg" viewBox="0 0 200 180" aria-hidden="true">
-            <!-- Box Body -->
-            <rect x="34" y="76" width="132" height="90" rx="12" fill="#101d35" stroke="#fbbf24" stroke-width="3.6" />
-            <!-- Vertical Amber-Gold Ribbon -->
-            <rect x="88" y="76" width="24" height="90" fill="#f59e0b" />
-            <rect x="94" y="76" width="6" height="90" fill="#fde68a" opacity="0.65" />
-            <!-- Electric Teal Horizontal Band -->
-            <rect x="34" y="114" width="132" height="10" fill="#2dd4bf" />
-            <!-- Lid Group -->
-            <g id="giftLid">
-              <rect x="24" y="54" width="152" height="28" rx="8" fill="#0b1426" stroke="#fbbf24" stroke-width="3.6" />
-              <rect x="88" y="54" width="24" height="28" fill="#f59e0b" />
-              <!-- Bow Loops -->
-              <path d="M100 54 C74 54 58 24 80 22 C92 21 98 40 100 54 Z" fill="#fbbf24" stroke="#0b1426" stroke-width="2.6" />
-              <path d="M100 54 C126 54 142 24 120 22 C108 21 102 40 100 54 Z" fill="#fbbf24" stroke="#0b1426" stroke-width="2.6" />
-              <!-- Teal Bow Knot -->
-              <circle cx="100" cy="52" r="9.5" fill="#2dd4bf" stroke="#0b1426" stroke-width="2.6" />
-            </g>
-          </svg>
-        </div>
-
-        <h1 id="openingTitle" class="anim anim-pop" style="--d:0.12s;"></h1>
-
-        <button id="openGiftBtn" type="button" class="btn-amber anim anim-pop" style="--d:0.2s;">
-          Gas Buka! 🚀
-        </button>
+  <main class="gb-shell" aria-label="Game Boy Birthday Edition">
+    <!-- ==================== BEZEL & LCD ==================== -->
+    <div class="gb-bezel">
+      <div class="bezel-top-label">
+        <span class="bezel-line"></span>
+        <span>DOT MATRIX BIRTHDAY EDITION</span>
+        <span class="bezel-line"></span>
       </div>
-    </section>
 
-    <!-- SLIDE 2: 2-TIER BIRTHDAY CAKE (GUARANTEED BLOW-OUT) -->
-    <section class="slide" data-index="1">
-      <div class="card">
-        <h2 class="anim anim-pop" style="--d:0.06s; font-size:clamp(22px, 5.6vw, 27px);">
-          Tiup Lilinnya Dulu, Bang!
-        </h2>
-        <p id="cakeHint" class="subtext anim anim-pop" style="--d:0.12s;">
-          Ketuk api, kue, atau tombol di bawah
-        </p>
-
-        <div id="cakeStage" class="cake-stage anim anim-pop" style="--d:0.18s;">
-          <button id="hitbox0" type="button" class="candle-hitbox" aria-label="Tiup lilin kiri"></button>
-          <button id="hitbox1" type="button" class="candle-hitbox" aria-label="Tiup lilin tengah"></button>
-          <button id="hitbox2" type="button" class="candle-hitbox" aria-label="Tiup lilin kanan"></button>
-
-          <svg class="cake-svg" viewBox="0 0 260 248" aria-hidden="true">
-            <defs>
-              <radialGradient id="amberAura" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.92" />
-                <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.34" />
-                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <!-- Plate -->
-            <ellipse cx="130" cy="224" rx="108" ry="15" fill="#f8fafc" stroke="#f59e0b" stroke-width="3" />
-            <!-- Bottom Tier -->
-            <rect x="42" y="150" width="176" height="68" rx="14" fill="#101d35" stroke="#f59e0b" stroke-width="2.5" />
-            <path d="M42 174 Q60 190 78 174 Q96 190 114 174 Q132 190 150 174 Q168 190 186 174 Q204 190 218 174 L218 162 Q218 150 206 150 L54 150 Q42 150 42 162 Z" fill="#f59e0b" />
-            <circle cx="72" cy="200" r="4" fill="#2dd4bf" />
-            <rect x="102" y="198" width="8" height="8" rx="2" fill="#fbbf24" transform="rotate(45 106 202)" />
-            <circle cx="140" cy="199" r="4" fill="#f8fafc" />
-            <rect x="168" y="199" width="8" height="8" rx="2" fill="#2dd4bf" transform="rotate(45 172 203)" />
-            <circle cx="196" cy="198" r="4" fill="#fbbf24" />
-            <!-- Top Tier -->
-            <rect x="66" y="106" width="128" height="48" rx="12" fill="#1e293b" stroke="#f8fafc" stroke-width="2.2" />
-            <path d="M66 126 Q82 139 98 126 Q114 139 130 126 Q146 139 162 126 Q178 139 194 126 L194 118 Q194 106 182 106 L78 106 Q66 106 66 118 Z" fill="#2dd4bf" />
-
-            <!-- Candle 0 -->
-            <g>
-              <rect x="80" y="62" width="16" height="48" rx="4" fill="#2dd4bf" stroke="#070e1c" stroke-width="2" />
-              <path d="M80 74 L96 68 M80 86 L96 80 M80 98 L96 92" stroke="#070e1c" stroke-width="3" opacity="0.35" />
-              <line x1="88" y1="62" x2="88" y2="52" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round" />
-              <circle id="wick0" cx="88" cy="52" r="2.2" fill="#fbbf24" />
-              <g id="flame0" class="flame-group is-lit">
-                <circle class="flame-halo" cx="88" cy="38" r="22" fill="url(#amberAura)" />
-                <path class="flame-outer" d="M88 16 C97 27 98 44 88 51 C78 44 79 27 88 16 Z" fill="#f59e0b" />
-                <path class="flame-inner" d="M88 25 C93 32 93 43 88 47 C83 43 83 32 88 25 Z" fill="#fef08a" />
-              </g>
-              <g class="smoke-layer">
-                <circle id="smoke0a" class="smoke-puff" cx="88" cy="48" r="5" fill="#cbd5e1" />
-                <circle id="smoke0b" class="smoke-puff" cx="88" cy="46" r="5.5" fill="#e2e8f0" />
-              </g>
-            </g>
-
-            <!-- Candle 1 -->
-            <g>
-              <rect x="122" y="54" width="16" height="56" rx="4" fill="#f59e0b" stroke="#070e1c" stroke-width="2" />
-              <path d="M122 68 L138 62 M122 80 L138 74 M122 92 L138 86" stroke="#fef3c7" stroke-width="3" opacity="0.65" />
-              <line x1="130" y1="54" x2="130" y2="44" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round" />
-              <circle id="wick1" cx="130" cy="44" r="2.2" fill="#fbbf24" />
-              <g id="flame1" class="flame-group is-lit">
-                <circle class="flame-halo" cx="130" cy="30" r="24" fill="url(#amberAura)" />
-                <path class="flame-outer" d="M130 7 C139 19 140 36 130 43 C120 36 121 19 130 7 Z" fill="#f59e0b" />
-                <path class="flame-inner" d="M130 17 C135 25 135 35 130 39 C125 35 125 25 130 17 Z" fill="#fef08a" />
-              </g>
-              <g class="smoke-layer">
-                <circle id="smoke1a" class="smoke-puff" cx="130" cy="40" r="5" fill="#cbd5e1" />
-                <circle id="smoke1b" class="smoke-puff" cx="130" cy="38" r="6" fill="#e2e8f0" />
-              </g>
-            </g>
-
-            <!-- Candle 2 -->
-            <g>
-              <rect x="164" y="62" width="16" height="48" rx="4" fill="#f8fafc" stroke="#070e1c" stroke-width="2" />
-              <path d="M164 74 L180 68 M164 86 L180 80 M164 98 L180 92" stroke="#f59e0b" stroke-width="3" opacity="0.65" />
-              <line x1="172" y1="62" x2="172" y2="52" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round" />
-              <circle id="wick2" cx="172" cy="52" r="2.2" fill="#fbbf24" />
-              <g id="flame2" class="flame-group is-lit">
-                <circle class="flame-halo" cx="172" cy="38" r="22" fill="url(#amberAura)" />
-                <path class="flame-outer" d="M172 16 C181 27 182 44 172 51 C162 44 163 27 172 16 Z" fill="#f59e0b" />
-                <path class="flame-inner" d="M172 25 C177 32 177 43 172 47 C167 43 167 32 172 25 Z" fill="#fef08a" />
-              </g>
-              <g class="smoke-layer">
-                <circle id="smoke2a" class="smoke-puff" cx="172" cy="48" r="5" fill="#cbd5e1" />
-                <circle id="smoke2b" class="smoke-puff" cx="172" cy="46" r="5.5" fill="#e2e8f0" />
-              </g>
-            </g>
-          </svg>
-        </div>
-
-        <div class="cake-actions anim anim-pop" style="--d:0.24s;">
-          <button id="blowBtn" type="button" class="btn-amber">💨 Tiup Lilin</button>
-          <button id="openLetterBtn" type="button" class="btn-amber ticket-glow hidden">Buka Pesan →</button>
-          <button id="relightBtn" type="button" class="btn-teal-outline hidden">🔥 Nyalakan Lagi</button>
-        </div>
+      <div class="power-led-wrap" aria-hidden="true">
+        <span class="power-led"></span>
       </div>
-    </section>
 
-    <!-- SLIDE 3: BROTHERLY LETTER + CAMERA SHUTTER SLIDER -->
-    <section class="slide" data-index="2">
-      <div class="letter-card">
-        <div class="letter-head anim anim-pop" style="--d:0.06s;">
-          <h2 id="letterTitle"></h2>
-          <span class="letter-badge">PESAN SINGKAT</span>
-        </div>
+      <div class="lcd-screen" id="lcdScreen">
+        <div class="lcd-scanlines" aria-hidden="true"></div>
+        <canvas id="lcdFxCanvas" aria-hidden="true"></canvas>
+        <div id="txOverlay" aria-hidden="true"></div>
 
-        <div id="letterBody" class="letter-scroll" title="Ketuk untuk tampilkan semua"></div>
-
-        <div id="shutterSlider" class="shutter-slider anim anim-pop" style="--d:0.18s;">
-          <div id="shutterThumb" class="shutter-thumb" aria-label="Geser ke Galeri">📸</div>
-          <span class="shutter-label">Geser ke Galeri →</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 4: 6-PHOTO POLAROID GALLERY (100% TEXTLESS) -->
-    <section class="slide" data-index="3">
-      <div class="gallery-wrap">
-        <h2 class="gallery-title anim anim-pop" style="--d:0.04s;">Galeri Kita</h2>
-        <div id="polaroidGrid" class="polaroid-grid"></div>
-        <button id="goScratchBtn" type="button" class="foil-btn anim anim-pop" style="--d:0.44s;">
-          Klaim Kado Rahasia →
-        </button>
-      </div>
-    </section>
-
-    <!-- SLIDE 5: SECRET SCRATCH CARD -->
-    <section class="slide" data-index="4">
-      <div class="card">
-        <h2 class="anim anim-pop" style="--d:0.06s; font-size:clamp(22px, 5.6vw, 27px);">
-          Gosok Kartu Rahasia
-        </h2>
-        <p class="subtext anim anim-pop" style="--d:0.12s;">
-          Usap lapisan emas di bawah ini
-        </p>
-
-        <div id="scratchBox" class="scratch-card anim anim-pop" style="--d:0.18s;">
-          <div id="scratchUnder" class="scratch-under">
-            <div id="scratchLine1"></div>
-            <div id="scratchLine2"></div>
+        <!-- Top Pixel HUD -->
+        <div class="lcd-hud">
+          <span id="stageLabel">STAGE 1/5</span>
+          <div class="hud-squares" role="tablist" aria-label="Stage selector">
+            <button type="button" class="hud-sq active" data-goto="0" aria-label="Stage 1"></button>
+            <button type="button" class="hud-sq" data-goto="1" aria-label="Stage 2"></button>
+            <button type="button" class="hud-sq" data-goto="2" aria-label="Stage 3"></button>
+            <button type="button" class="hud-sq" data-goto="3" aria-label="Stage 4"></button>
+            <button type="button" class="hud-sq" data-goto="4" aria-label="Stage 5"></button>
           </div>
-          <canvas id="scratchCanvas"></canvas>
+          <button type="button" id="sfxToggleBtn" class="hud-sfx-btn" aria-label="Toggle suara">SFX:ON</button>
         </div>
 
-        <div id="scratchActions" class="scratch-actions">
-          <button id="copyBtn" type="button" class="btn-amber">📋 Salin No. Rekening</button>
-          <button id="resetScratchBtn" type="button" class="btn-teal-outline">🔄 Gosok Lagi</button>
+        <!-- 5 Stages -->
+        <div class="slides-viewport">
+
+          <!-- STAGE 1/5: CLEAN OPENING -->
+          <section class="stage active" data-stage="0">
+            <div class="s1-gift-wrap">
+              <svg width="88" height="80" viewBox="0 0 22 20" aria-hidden="true">
+                <rect x="3" y="8" width="16" height="11" fill="#0F380F"/>
+                <rect x="4" y="9" width="14" height="9" fill="#8BAC0F"/>
+                <rect x="10" y="9" width="2" height="9" fill="#0F380F"/>
+                <rect x="4" y="13" width="14" height="2" fill="#306230"/>
+                <rect x="2" y="5" width="18" height="4" fill="#0F380F"/>
+                <rect x="3" y="6" width="16" height="2" fill="#306230"/>
+                <rect x="10" y="6" width="2" height="2" fill="#9BBC0F"/>
+                <rect x="7" y="2" width="3" height="3" fill="#0F380F"/>
+                <rect x="8" y="3" width="1" height="1" fill="#9BBC0F"/>
+                <rect x="12" y="2" width="3" height="3" fill="#0F380F"/>
+                <rect x="13" y="3" width="1" height="1" fill="#9BBC0F"/>
+                <rect x="10" y="3" width="2" height="2" fill="#0F380F"/>
+              </svg>
+            </div>
+            <h1 id="openingTitle" class="s1-title"></h1>
+            <button id="pressStartBtn" type="button" class="px-btn">
+              <span class="blink">▶</span> PRESS START
+            </button>
+          </section>
+
+          <!-- STAGE 2/5: INTERACTIVE PIXEL CAKE -->
+          <section class="stage" data-stage="1">
+            <h2 class="s2-title">TIUP LILINNYA, BANG!</h2>
+            <div class="cake-stage" id="cakeStage">
+              <div id="scorePop" class="score-pop">+1 THN!</div>
+              <button id="hitC0" type="button" class="candle-hit" aria-label="Tiup lilin 1"></button>
+              <button id="hitC1" type="button" class="candle-hit" aria-label="Tiup lilin 2"></button>
+              <button id="hitC2" type="button" class="candle-hit" aria-label="Tiup lilin 3"></button>
+
+              <svg viewBox="0 0 64 52" width="196" height="162" aria-hidden="true">
+                <!-- Plate -->
+                <rect x="6" y="45" width="52" height="4" fill="#0F380F"/>
+                <rect x="8" y="46" width="48" height="2" fill="#306230"/>
+                <!-- Bottom Tier -->
+                <rect x="11" y="30" width="42" height="15" fill="#0F380F"/>
+                <rect x="13" y="32" width="38" height="11" fill="#8BAC0F"/>
+                <rect x="13" y="32" width="38" height="4" fill="#306230"/>
+                <rect x="18" y="39" width="3" height="3" fill="#0F380F"/>
+                <rect x="28" y="40" width="3" height="2" fill="#0F380F"/>
+                <rect x="38" y="39" width="3" height="3" fill="#0F380F"/>
+                <rect x="46" y="38" width="2" height="3" fill="#0F380F"/>
+                <!-- Top Tier -->
+                <rect x="17" y="19" width="30" height="12" fill="#0F380F"/>
+                <rect x="19" y="21" width="26" height="8" fill="#9BBC0F"/>
+                <rect x="19" y="21" width="26" height="3" fill="#306230"/>
+                <rect x="22" y="24" width="3" height="2" fill="#306230"/>
+                <rect x="31" y="24" width="3" height="2" fill="#306230"/>
+                <rect x="39" y="24" width="3" height="2" fill="#306230"/>
+
+                <!-- Candle 0 -->
+                <rect x="21" y="10" width="4" height="10" fill="#0F380F"/>
+                <rect x="22" y="11" width="2" height="8" fill="#8BAC0F"/>
+                <rect x="22" y="13" width="2" height="2" fill="#306230"/>
+                <rect x="22" y="8" width="2" height="2" fill="#0F380F"/>
+                <g id="flame0" class="px-flame">
+                  <rect x="21" y="3" width="4" height="5" fill="#0F380F"/>
+                  <rect x="22" y="4" width="2" height="3" fill="#9BBC0F"/>
+                </g>
+                <g id="smoke0" class="px-smoke">
+                  <rect x="21" y="4" width="3" height="3" fill="#306230"/>
+                  <rect x="23" y="1" width="2" height="2" fill="#306230"/>
+                </g>
+
+                <!-- Candle 1 -->
+                <rect x="30" y="9" width="4" height="11" fill="#0F380F"/>
+                <rect x="31" y="10" width="2" height="9" fill="#8BAC0F"/>
+                <rect x="31" y="12" width="2" height="2" fill="#306230"/>
+                <rect x="31" y="16" width="2" height="2" fill="#306230"/>
+                <rect x="31" y="7" width="2" height="2" fill="#0F380F"/>
+                <g id="flame1" class="px-flame">
+                  <rect x="30" y="2" width="4" height="5" fill="#0F380F"/>
+                  <rect x="31" y="3" width="2" height="3" fill="#9BBC0F"/>
+                </g>
+                <g id="smoke1" class="px-smoke">
+                  <rect x="30" y="3" width="3" height="3" fill="#306230"/>
+                  <rect x="32" y="0" width="2" height="2" fill="#306230"/>
+                </g>
+
+                <!-- Candle 2 -->
+                <rect x="39" y="10" width="4" height="10" fill="#0F380F"/>
+                <rect x="40" y="11" width="2" height="8" fill="#8BAC0F"/>
+                <rect x="40" y="13" width="2" height="2" fill="#306230"/>
+                <rect x="40" y="8" width="2" height="2" fill="#0F380F"/>
+                <g id="flame2" class="px-flame">
+                  <rect x="39" y="3" width="4" height="5" fill="#0F380F"/>
+                  <rect x="40" y="4" width="2" height="3" fill="#9BBC0F"/>
+                </g>
+                <g id="smoke2" class="px-smoke">
+                  <rect x="39" y="4" width="3" height="3" fill="#306230"/>
+                  <rect x="41" y="1" width="2" height="2" fill="#306230"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="s2-btns">
+              <button id="blowBtn" type="button" class="px-btn">TIUP LILIN</button>
+              <button id="relightBtn" type="button" class="px-btn alt sm hidden">NYALAKAN LAGI</button>
+              <button id="s2NextBtn" type="button" class="px-btn hidden"><span class="blink">LANJUT ▶</span></button>
+            </div>
+          </section>
+
+          <!-- STAGE 3/5: RPG DIALOG MESSAGE -->
+          <section class="stage" data-stage="2">
+            <div id="rpgBox" class="rpg-box" role="button" tabindex="0" aria-label="Pesan ulang tahun">
+              <span id="rpgText"></span>
+              <span id="rpgArrow" class="rpg-arrow blink hidden">▼</span>
+            </div>
+            <div class="nav-row">
+              <button id="s3BackBtn" type="button" class="px-btn alt sm">◀ KEMBALI</button>
+              <button id="s3NextBtn" type="button" class="px-btn sm">LANJUT ▶</button>
+            </div>
+          </section>
+
+          <!-- STAGE 4/5: 100% CLEAN 6-PHOTO GALLERY -->
+          <section class="stage" data-stage="3">
+            <div id="photoGrid" class="photo-grid"></div>
+            <div class="nav-row">
+              <button id="s4BackBtn" type="button" class="px-btn alt sm">◀</button>
+              <button id="s4NextBtn" type="button" class="px-btn sm">LANJUT ▶</button>
+            </div>
+            <div id="lightbox" role="dialog" aria-modal="true" aria-label="Foto">
+              <img id="lightboxImg" src="" alt="" />
+            </div>
+          </section>
+
+          <!-- STAGE 5/5: MINI GAME (PHASE A) -> VICTORY + SCRATCH CARD (PHASE B) -->
+          <section class="stage" data-stage="4">
+
+            <!-- PHASE A: TEMBAK KUE (10 KUE) -->
+            <div id="phaseA" class="game-wrap">
+              <div class="game-hud">
+                <span>TEMBAK KUE</span>
+                <div class="game-bar-wrap">
+                  <span id="sisaLabel">SISA: 10/10</span>
+                  <div class="game-bar"><div id="gameBarFill" class="game-bar-fill"></div></div>
+                </div>
+              </div>
+
+              <canvas id="shooterCanvas" width="240" height="180"></canvas>
+
+              <div class="game-bottom-bar">
+                <button id="s5BackBtn" type="button" class="px-btn alt sm">◀</button>
+                <span id="countLabel" style="font-size:7px;">0/10</span>
+                <button id="fireBtn" type="button" class="px-btn sm">TEMBAK</button>
+              </div>
+            </div>
+
+            <!-- PHASE B: VICTORY + SCRATCH CARD -->
+            <div id="phaseB" class="victory-wrap" style="display:none;">
+              <div class="trophy-bounce" aria-hidden="true">
+                <svg width="34" height="32" viewBox="0 0 17 16">
+                  <rect x="4" y="1" width="9" height="8" fill="#0F380F"/>
+                  <rect x="5" y="2" width="7" height="6" fill="#8BAC0F"/>
+                  <rect x="2" y="2" width="2" height="4" fill="#0F380F"/>
+                  <rect x="13" y="2" width="2" height="4" fill="#0F380F"/>
+                  <rect x="7" y="9" width="3" height="3" fill="#0F380F"/>
+                  <rect x="5" y="12" width="7" height="3" fill="#0F380F"/>
+                  <rect x="6" y="13" width="5" height="1" fill="#306230"/>
+                </svg>
+              </div>
+
+              <h2 id="winHeading" class="victory-title">selamat abang memenangkan hadiah</h2>
+
+              <div class="scratch-box" id="scratchBox">
+                <div class="scratch-under">
+                  <div id="bankLine" class="acc-line"></div>
+                  <div id="ownerLine"></div>
+                </div>
+                <canvas id="scratchCanvas"></canvas>
+              </div>
+
+              <div id="scratchBtns" class="victory-actions hidden">
+                <button id="copyBtn" type="button" class="px-btn sm">SALIN NO. REK</button>
+                <button id="resetScratchBtn" type="button" class="px-btn alt sm">GOSOK LAGI</button>
+                <button id="playAgainBtn" type="button" class="px-btn alt sm">MAIN LAGI</button>
+              </div>
+            </div>
+
+          </section>
+
         </div>
       </div>
-    </section>
+    </div>
 
+    <!-- ==================== PHYSICAL CONTROLS ==================== -->
+    <div class="gb-controls">
+      <div class="controls-main">
+        <!-- D-Pad -->
+        <div class="dpad" aria-label="D-Pad">
+          <button type="button" class="dpad-btn dpad-up" id="btnUp" aria-label="Atas">▲</button>
+          <button type="button" class="dpad-btn dpad-down" id="btnDown" aria-label="Bawah">▼</button>
+          <button type="button" class="dpad-btn dpad-left" id="btnLeft" aria-label="Kiri">◀</button>
+          <button type="button" class="dpad-btn dpad-right" id="btnRight" aria-label="Kanan">▶</button>
+          <div class="dpad-center" aria-hidden="true"></div>
+        </div>
+
+        <!-- A / B Buttons -->
+        <div class="ab-cluster">
+          <div class="ab-unit">
+            <button type="button" class="ab-btn" id="btnB" aria-label="Tombol B"></button>
+            <span class="ab-label">B</span>
+          </div>
+          <div class="ab-unit">
+            <button type="button" class="ab-btn" id="btnA" aria-label="Tombol A"></button>
+            <span class="ab-label">A</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bottom">
+        <div class="meta-btns">
+          <div class="meta-unit">
+            <button type="button" class="meta-btn" id="btnSelect" aria-label="SELECT"></button>
+            <span class="meta-label">SELECT</span>
+          </div>
+          <div class="meta-unit">
+            <button type="button" class="meta-btn" id="btnStart" aria-label="START"></button>
+            <span class="meta-label">START</span>
+          </div>
+        </div>
+
+        <div class="speaker-grill" aria-hidden="true">
+          <span class="speaker-slit"></span>
+          <span class="speaker-slit"></span>
+          <span class="speaker-slit"></span>
+          <span class="speaker-slit"></span>
+          <span class="speaker-slit"></span>
+          <span class="speaker-slit"></span>
+        </div>
+      </div>
+    </div>
   </main>
 
-  <!-- Clean Lightbox (100% TEXTLESS) -->
-  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Foto">
-    <button id="lightboxClose" type="button" class="lightbox-close" aria-label="Tutup">×</button>
-    <div class="lightbox-frame">
-      <img id="lightboxImg" src="" alt="" />
-    </div>
-  </div>
-
   <script>
-    // ==================== IMMUTABLE CONFIGURATION ====================
+    // ==================== IMMUTABLE CONFIG ====================
     const CONFIG = Object.freeze({
       title: "Selamat Ulang Tahun Abang",
-      message: "Happy birthday my brother, I hope your sustenance is smooth, continue to be successful, always be happy, always healthy, my account number is still the same",
-      bankLabel: "BSI : 7202100858",
-      accountName: "A.N : Zacky Zikrullah",
-      accountNumber: "7202100858",
+      message: "Happy birthday, my brother! Get older again wow, you're getting older now!👴🏻Hopefully everything that has not been achieved can be realized soon. May you always be healthy, your fortune continues to increase, and may your career journey run much smoother than you ever imagined.",
       photos: [
         "./foto/foto1.jpeg",
         "./foto/foto2.jpeg",
@@ -1115,571 +1101,755 @@
         "./foto/foto4.jpeg",
         "./foto/foto5.jpeg",
         "./foto/foto6.jpeg"
-      ]
+      ],
+      scratchLine1: "BSI : 7202100858",
+      scratchLine2: "A.N : Zacky Zikrullah",
+      accountNumber: "7202100858",
+      gameTotalCakes: 10
     });
 
-    // 6 distinct, 100% TEXTLESS retro geometric SVG fallbacks
-    const RETRO_FALLBACKS = Object.freeze([
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><rect width="200" height="220" fill="#101d35"/><circle cx="136" cy="64" r="24" fill="#f59e0b"/><path d="M0 164 L58 92 L114 152 L152 108 L200 164 V220 H0 Z" fill="#070e1c"/><path d="M58 92 L82 126 L56 120 Z" fill="#2dd4bf" opacity="0.72"/></svg>`),
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><rect width="200" height="220" fill="#0b1426"/><ellipse cx="100" cy="166" rx="56" ry="11" fill="#1e293b"/><path d="M58 96 H142 V136 C142 154 124 166 100 166 C76 166 58 154 58 136 Z" fill="#2dd4bf"/><path d="M142 106 H156 C166 106 166 134 156 134 H142" fill="none" stroke="#2dd4bf" stroke-width="8"/><path d="M84 82 Q78 68 86 56 M104 82 Q98 68 106 56 M124 82 Q118 68 126 56" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/></svg>`),
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><rect width="200" height="220" fill="#0b1426"/><circle cx="100" cy="112" r="56" fill="#f59e0b" opacity="0.9"/><rect x="14" y="128" width="28" height="92" fill="#101d35"/><rect x="46" y="96" width="32" height="124" fill="#070e1c"/><rect x="82" y="114" width="36" height="106" fill="#101d35"/><rect x="122" y="82" width="34" height="138" fill="#070e1c"/><rect x="160" y="122" width="28" height="98" fill="#101d35"/><rect x="54" y="112" width="6" height="6" fill="#2dd4bf"/><rect x="132" y="98" width="6" height="6" fill="#fbbf24"/></svg>`),
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><rect width="200" height="220" fill="#101d35"/><circle cx="100" cy="108" r="50" fill="#fbbf24"/><rect x="0" y="114" width="200" height="8" fill="#101d35"/><rect x="0" y="130" width="200" height="10" fill="#101d35"/><rect x="0" y="148" width="200" height="72" fill="#070e1c"/><rect x="40" y="164" width="120" height="6" rx="3" fill="#2dd4bf" opacity="0.8"/></svg>`),
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><rect width="200" height="220" fill="#070e1c"/><rect x="30" y="70" width="140" height="92" rx="16" fill="#101d35" stroke="#f59e0b" stroke-width="4"/><rect x="68" y="54" width="44" height="18" rx="5" fill="#f59e0b"/><circle cx="100" cy="116" r="32" fill="#0b1426" stroke="#2dd4bf" stroke-width="5"/><circle cx="100" cy="116" r="14" fill="#fbbf24"/><circle cx="144" cy="92" r="6" fill="#f8fafc"/></svg>`),
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><rect width="200" height="220" fill="#101d35"/><circle cx="100" cy="110" r="68" fill="#070e1c" stroke="#f59e0b" stroke-width="3"/><circle cx="100" cy="110" r="52" fill="none" stroke="#1e293b" stroke-width="3"/><circle cx="100" cy="110" r="38" fill="none" stroke="#1e293b" stroke-width="3"/><circle cx="100" cy="110" r="24" fill="#2dd4bf"/><circle cx="100" cy="110" r="7" fill="#f8fafc"/></svg>`)
+    // Grapheme splitter so emoji + skin-tone modifier (👴🏻) stays unbroken during typewriter
+    function splitGraphemes(str) {
+      if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+        const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+        return Array.from(seg.segment(str), (s) => s.segment);
+      }
+      // Fallback combining surrogate pairs + Fitzpatrick skin tone modifiers (U+1F3FB–U+1F3FF)
+      const chars = Array.from(str);
+      const out = [];
+      for (let i = 0; i < chars.length; i++) {
+        const ch = chars[i];
+        const cp = ch.codePointAt(0);
+        if (out.length > 0 && cp >= 0x1F3FB && cp <= 0x1F3FF) {
+          out[out.length - 1] += ch;
+        } else {
+          out.push(ch);
+        }
+      }
+      return out;
+    }
+
+    // 6 clean, 100% TEXTLESS 4-shade olive pixel SVG fallbacks
+    // (mountain, retro camera, palm/sun, star/sky, joystick, coffee cup)
+    const PIXEL_FALLBACKS = Object.freeze([
+      // Mountain
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#9BBC0F"/><rect x="11" y="2" width="3" height="3" fill="#0F380F"/><rect x="0" y="11" width="16" height="5" fill="#0F380F"/><rect x="1" y="9" width="6" height="2" fill="#306230"/><rect x="2" y="7" width="4" height="2" fill="#306230"/><rect x="3" y="5" width="2" height="2" fill="#306230"/><rect x="7" y="8" width="8" height="3" fill="#306230"/><rect x="8" y="6" width="6" height="2" fill="#0F380F"/><rect x="10" y="4" width="2" height="2" fill="#0F380F"/></svg>`),
+      // Retro Camera
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#8BAC0F"/><rect x="2" y="5" width="12" height="8" fill="#0F380F"/><rect x="6" y="3" width="4" height="2" fill="#0F380F"/><rect x="3" y="6" width="10" height="6" fill="#9BBC0F"/><rect x="6" y="7" width="4" height="4" fill="#306230"/><rect x="7" y="8" width="2" height="2" fill="#9BBC0F"/><rect x="11" y="7" width="1" height="1" fill="#0F380F"/></svg>`),
+      // Palm / Sun
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#9BBC0F"/><rect x="11" y="2" width="3" height="3" fill="#306230"/><rect x="0" y="13" width="16" height="3" fill="#306230"/><rect x="7" y="7" width="2" height="6" fill="#0F380F"/><rect x="4" y="5" width="3" height="2" fill="#0F380F"/><rect x="9" y="5" width="3" height="2" fill="#0F380F"/><rect x="5" y="4" width="6" height="1" fill="#306230"/><rect x="3" y="7" width="2" height="1" fill="#306230"/><rect x="11" y="7" width="2" height="1" fill="#306230"/></svg>`),
+      // Star / Sky
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#0F380F"/><rect x="3" y="3" width="1" height="1" fill="#9BBC0F"/><rect x="12" y="4" width="1" height="1" fill="#9BBC0F"/><rect x="4" y="12" width="1" height="1" fill="#8BAC0F"/><rect x="11" y="11" width="2" height="2" fill="#8BAC0F"/><rect x="7" y="4" width="2" height="8" fill="#9BBC0F"/><rect x="4" y="7" width="8" height="2" fill="#9BBC0F"/><rect x="6" y="6" width="4" height="4" fill="#8BAC0F"/><rect x="7" y="7" width="2" height="2" fill="#9BBC0F"/></svg>`),
+      // Joystick
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#9BBC0F"/><rect x="2" y="10" width="12" height="4" fill="#0F380F"/><rect x="3" y="11" width="10" height="2" fill="#306230"/><rect x="7" y="5" width="2" height="5" fill="#0F380F"/><rect x="6" y="2" width="4" height="4" fill="#0F380F"/><rect x="7" y="3" width="2" height="2" fill="#8BAC0F"/><rect x="10" y="11" width="2" height="1" fill="#9BBC0F"/></svg>`),
+      // Coffee Cup
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#8BAC0F"/><rect x="3" y="6" width="8" height="7" fill="#0F380F"/><rect x="4" y="7" width="6" height="5" fill="#9BBC0F"/><rect x="11" y="7" width="2" height="4" fill="#0F380F"/><rect x="5" y="3" width="1" height="2" fill="#306230"/><rect x="8" y="2" width="1" height="3" fill="#306230"/></svg>`)
     ]);
 
-    const slides = Array.from(document.querySelectorAll('.slide'));
-    const segs = Array.from(document.querySelectorAll('.story-seg'));
-    const totalSlides = slides.length;
-    let currentSlide = 0;
+    // ==================== STATE ====================
+    const stages = Array.from(document.querySelectorAll('.stage'));
+    const hudSquares = Array.from(document.querySelectorAll('.hud-sq'));
+    let currentStage = 0;
     let isTransitioning = false;
+    let sfxEnabled = true;
 
-    const candleStates = [true, true, true];
-    let typewriterTimer = null;
+    // Stage 2: Cake
+    const candleLit = [true, true, true];
+
+    // Stage 3: Typewriter
+    const messageGraphemes = splitGraphemes(CONFIG.message);
+    let typeTimer = null;
+    let isTyping = false;
+
+    // Stage 5 Phase A: Shooter Mini-Game
+    let shooterRaf = null;
+    let shooterRunning = false;
+    let shooterWon = false;
+    let spawnedCount = 0;
+    let destroyedCount = 0;
+    let activeCakes = [];
+    let bullets = [];
+    let explosions = [];
+    let popups = [];
+    let cannonX = 120;
+    let moveLeft = false;
+    let moveRight = false;
+    let fireHeld = false;
+    let lastShotAt = 0;
+    let winTimeout = null;
+
+    // Stage 5 Phase B: Scratch Card
     let scratchDone = false;
     let isScratching = false;
-    let lastScratchWidth = 0;
 
     // ==================== INIT ====================
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('openingTitle').textContent = CONFIG.title;
-      document.getElementById('letterTitle').textContent = 'Pesan Spesial';
-      document.getElementById('scratchLine1').textContent = CONFIG.bankLabel;
-      document.getElementById('scratchLine2').textContent = CONFIG.accountName;
+      document.getElementById('bankLine').textContent = CONFIG.scratchLine1;
+      document.getElementById('ownerLine').textContent = CONFIG.scratchLine2;
 
-      buildPolaroidGallery();
-      setupStoryBar();
-      setupLiveDragPhysics();
-      setupSlide1();
-      setupSlide2Cake();
-      setupSlide3LetterAndShutter();
-      setupSlide4And5();
-      setupLightbox();
-      setupAudio();
+      buildPhotoGallery();
+      setupStageControls();
+      setupPhysicalControls();
+      setupShooterControls();
+      setupScratchButtons();
       resizeFxCanvas();
-      updateStoryBar();
+      updateHud();
 
       window.addEventListener('resize', () => {
         resizeFxCanvas();
-        // Avoid wiping scratch progress on minor mobile URL bar height changes
-        if (currentSlide === 4 && !scratchDone) {
-          const w = document.getElementById('scratchBox').getBoundingClientRect().width;
-          if (Math.abs(w - lastScratchWidth) > 24) {
-            initScratchCard();
-          }
-        }
       });
     });
 
-    // ==================== STORY BAR & TRANSITIONS ====================
-    function setupStoryBar() {
-      segs.forEach((seg) => {
-        seg.addEventListener('click', () => {
-          const target = Number(seg.dataset.slide);
-          navigateTo(target, { cinematic: target > currentSlide });
-        });
-      });
+    // ==================== 8-BIT WEB AUDIO SYNTH ====================
+    let audioCtx = null;
+    let musicTimer = null;
+    const chipMelody = [
+      [392, 0.14], [392, 0.10], [440, 0.24], [392, 0.24], [523, 0.24], [494, 0.42],
+      [392, 0.14], [392, 0.10], [440, 0.24], [392, 0.24], [587, 0.24], [523, 0.42]
+    ];
 
-      document.addEventListener('keydown', (e) => {
-        if (document.getElementById('lightbox').classList.contains('open')) {
-          if (e.key === 'Escape') closeLightbox();
-          return;
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, dur, type = 'square', vol = 0.04, endFreq = null) {
+      if (!sfxEnabled) return;
+      try {
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== null) {
+          osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
         }
-        if (e.key === 'ArrowRight') navigateTo(currentSlide + 1, { cinematic: true });
-        if (e.key === 'ArrowLeft') navigateTo(currentSlide - 1, { cinematic: false });
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.01);
+        gain.gain.linearRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch (_) {}
+    }
+
+    function startChipLoop() {
+      clearTimeout(musicTimer);
+      if (!sfxEnabled) return;
+      let idx = 0;
+      const step = () => {
+        if (!sfxEnabled) return;
+        const [f, d] = chipMelody[idx % chipMelody.length];
+        playTone(f, d * 0.8, 'square', 0.02);
+        idx++;
+        musicTimer = setTimeout(step, d * 1000 + 80);
+      };
+      step();
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfxToggleBtn').textContent = sfxEnabled ? 'SFX:ON' : 'SFX:OFF';
+      if (sfxEnabled) {
+        ensureAudio();
+        playTone(660, 0.08, 'square', 0.04);
+        startChipLoop();
+      } else {
+        clearTimeout(musicTimer);
+      }
+    }
+
+    function sfxStart() {
+      playTone(523, 0.08, 'square', 0.05);
+      setTimeout(() => playTone(659, 0.08, 'square', 0.05), 80);
+      setTimeout(() => playTone(784, 0.14, 'square', 0.05), 160);
+    }
+    function sfxWipeTick() {
+      playTone(320, 0.03, 'triangle', 0.025);
+    }
+    function sfxLevelUp() {
+      playTone(220, 0.09, 'sawtooth', 0.03, 90);
+      [523, 659, 784, 1046].forEach((f, i) => {
+        setTimeout(() => playTone(f, 0.1, 'square', 0.045), 60 + i * 70);
+      });
+    }
+    function sfxTypeBlip() {
+      playTone(580, 0.022, 'square', 0.018);
+    }
+    function sfxLaser() {
+      playTone(900, 0.08, 'square', 0.035, 220);
+    }
+    function sfxExplode() {
+      playTone(240, 0.11, 'sawtooth', 0.05, 65);
+    }
+    function sfxVictory() {
+      [523, 659, 784, 659, 1046].forEach((f, i) => {
+        setTimeout(() => playTone(f, i === 4 ? 0.34 : 0.1, 'square', 0.05), i * 95);
+      });
+    }
+    function sfxScratchTick() {
+      playTone(260 + Math.random() * 140, 0.025, 'triangle', 0.025);
+    }
+    function sfxCopy() {
+      playTone(740, 0.07, 'square', 0.04);
+      setTimeout(() => playTone(988, 0.11, 'square', 0.04), 70);
+    }
+
+    // ==================== TRANSITIONS & NAVIGATION ====================
+    function updateHud() {
+      document.getElementById('stageLabel').textContent = `STAGE ${currentStage + 1}/5`;
+      hudSquares.forEach((sq, i) => {
+        sq.classList.toggle('done', i < currentStage);
+        sq.classList.toggle('active', i === currentStage);
       });
     }
 
-    function updateStoryBar() {
-      segs.forEach((seg, i) => {
-        seg.classList.toggle('done', i < currentSlide);
-        seg.classList.toggle('active', i === currentSlide);
-      });
-    }
+    function goToStage(target) {
+      if (target < 0 || target > 4 || target === currentStage || isTransitioning) return;
+      isTransitioning = true;
+      sfxWipeTick();
 
-    function runOverlay(id, duration = 820) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove('run');
-      void el.offsetWidth;
-      el.classList.add('run');
-      setTimeout(() => el.classList.remove('run'), duration);
-    }
-
-    function navigateTo(targetIdx, { cinematic = false } = {}) {
-      if (targetIdx < 0 || targetIdx >= totalSlides || targetIdx === currentSlide || isTransitioning) return;
-      const fromIdx = currentSlide;
-      const forward = targetIdx > fromIdx;
-
-      // Clean up typewriter timer when leaving Slide 3
-      if (fromIdx === 2) {
-        clearInterval(typewriterTimer);
-        typewriterTimer = null;
+      if (currentStage === 2) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+        isTyping = false;
+      }
+      if (currentStage === 4) {
+        stopShooterLoop();
+        clearTimeout(winTimeout);
       }
 
-      if (cinematic && forward) {
-        isTransitioning = true;
-        let swapDelay = 280;
+      const tx = document.getElementById('txOverlay');
+      tx.innerHTML = '';
+      tx.className = 'active';
+      const useDissolve = (currentStage + target) % 2 === 1;
 
-        if (fromIdx === 0 && targetIdx === 1) {
-          runOverlay('txIris', 800);
-          playPopSFX();
-          launchConfetti(85);
-          swapDelay = 280;
-        } else if (fromIdx === 1 && targetIdx === 2) {
-          runOverlay('txUnfold', 820);
-          playWhooshSFX();
-          swapDelay = 290;
-        } else if (fromIdx === 2 && targetIdx === 3) {
-          runOverlay('txFlash', 580);
-          playShutterSFX();
-          swapDelay = 120;
-        } else if (fromIdx === 3 && targetIdx === 4) {
-          runOverlay('txCurtain', 860);
-          playWhooshSFX();
-          swapDelay = 300;
+      if (useDissolve) {
+        tx.classList.add('tx-pixel-grid');
+        const cells = [];
+        for (let i = 0; i < 48; i++) {
+          const c = document.createElement('div');
+          c.className = 'tx-cell' + (i % 3 === 0 ? ' alt' : '');
+          tx.appendChild(c);
+          cells.push(c);
         }
+        const order = cells.map((_, i) => i).sort(() => Math.random() - 0.5);
+        order.slice(0, 24).forEach((idx, n) => setTimeout(() => cells[idx].classList.add('on'), n * 5));
+        order.slice(24).forEach((idx, n) => setTimeout(() => cells[idx].classList.add('on'), 40 + n * 5));
 
         setTimeout(() => {
-          swapSlidesInstant(fromIdx, targetIdx);
-          isTransitioning = false;
-        }, swapDelay);
+          swapStageDom(target);
+          order.forEach((idx, n) => setTimeout(() => cells[idx].classList.remove('on'), n * 4));
+          setTimeout(() => {
+            tx.className = '';
+            tx.innerHTML = '';
+            isTransitioning = false;
+          }, 260);
+        }, 210);
       } else {
-        playWhooshSFX();
-        swapSlidesSmooth(fromIdx, targetIdx, forward);
+        tx.classList.add('tx-wipe-grid');
+        const bars = [];
+        for (let i = 0; i < 6; i++) {
+          const b = document.createElement('div');
+          b.className = 'tx-bar' + (i % 2 === 1 ? ' right' : '');
+          tx.appendChild(b);
+          bars.push(b);
+        }
+        requestAnimationFrame(() => {
+          bars.forEach((b, i) => setTimeout(() => b.classList.add('in'), i * 24));
+        });
+
+        setTimeout(() => {
+          swapStageDom(target);
+          bars.forEach((b, i) => {
+            setTimeout(() => {
+              b.classList.remove('in');
+              b.classList.add(i % 2 === 1 ? 'out-right' : 'out-left');
+            }, i * 22);
+          });
+          setTimeout(() => {
+            tx.className = '';
+            tx.innerHTML = '';
+            isTransitioning = false;
+          }, 300);
+        }, 240);
       }
     }
 
-    function swapSlidesInstant(fromIdx, toIdx) {
-      const oldS = slides[fromIdx];
-      const newS = slides[toIdx];
-      oldS.classList.remove('active', 'dragging', 'exit-left', 'exit-right', 'enter-left', 'enter-right');
-      oldS.style.transform = '';
-      newS.classList.remove('dragging', 'exit-left', 'exit-right', 'enter-left', 'enter-right');
-      newS.style.transform = '';
-      newS.classList.add('active');
-      currentSlide = toIdx;
-      updateStoryBar();
-      onSlideEntered(toIdx);
-    }
+    function swapStageDom(target) {
+      stages.forEach((s, i) => s.classList.toggle('active', i === target));
+      currentStage = target;
+      updateHud();
 
-    function swapSlidesSmooth(fromIdx, toIdx, forward) {
-      const oldS = slides[fromIdx];
-      const newS = slides[toIdx];
-      oldS.style.transform = '';
-      newS.style.transform = '';
-      newS.classList.remove('active', 'dragging', 'exit-left', 'exit-right', 'enter-left', 'enter-right');
-      newS.classList.add(forward ? 'enter-right' : 'enter-left');
-      void newS.offsetWidth;
-      oldS.classList.remove('active', 'dragging');
-      oldS.classList.add(forward ? 'exit-left' : 'exit-right');
-      newS.classList.remove('enter-left', 'enter-right');
-      newS.classList.add('active');
-      currentSlide = toIdx;
-      updateStoryBar();
-      onSlideEntered(toIdx);
-    }
-
-    function onSlideEntered(idx) {
-      if (idx === 0) {
-        document.getElementById('giftWrap').classList.remove('gift-opened');
-      }
-      if (idx === 2) {
-        startTypewriter();
-      }
-      if (idx === 4 && !scratchDone && lastScratchWidth === 0) {
-        setTimeout(() => initScratchCard(), 160);
+      if (target === 2) startTypewriter();
+      if (target === 4) {
+        if (!shooterWon) {
+          showPhaseA();
+          resetAndStartShooter();
+        } else {
+          showPhaseB(false);
+        }
       }
     }
 
-    // ==================== LIVE DRAG / SWIPE PHYSICS ====================
-    function setupLiveDragPhysics() {
-      const deck = document.getElementById('deck');
-      let dragging = false;
-      let startX = 0;
-      let startY = 0;
-      let dx = 0;
-      let axisLocked = null;
-
-      const isBlocked = (el) =>
-        document.getElementById('lightbox').classList.contains('open') ||
-        el.closest('#scratchCanvas') ||
-        el.closest('#scratchBox') ||
-        el.closest('#shutterSlider') ||
-        el.closest('#cakeStage') ||
-        el.closest('button');
-
-      deck.addEventListener('pointerdown', (e) => {
-        if (isTransitioning || isBlocked(e.target)) return;
-        dragging = true;
-        axisLocked = null;
-        startX = e.clientX;
-        startY = e.clientY;
-        dx = 0;
+    // ==================== STAGE HANDLERS ====================
+    function setupStageControls() {
+      document.getElementById('sfxToggleBtn').addEventListener('click', toggleSfx);
+      hudSquares.forEach((sq) => {
+        sq.addEventListener('click', () => goToStage(Number(sq.dataset.goto)));
       });
 
-      window.addEventListener('pointermove', (e) => {
-        if (!dragging || isTransitioning) return;
-        dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-
-        if (!axisLocked) {
-          if (Math.abs(dx) > 12 || Math.abs(dy) > 12) {
-            if (Math.abs(dx) > Math.abs(dy) * 1.4) {
-              axisLocked = 'x';
-              slides[currentSlide].classList.add('dragging');
-            } else {
-              axisLocked = 'y';
-              dragging = false;
-              return;
-            }
-          } else {
-            return;
-          }
-        }
-
-        if (axisLocked === 'x') {
-          spawnTrailSparkle(e.clientX, e.clientY);
-          const resist =
-            (dx > 0 && currentSlide === 0) || (dx < 0 && currentSlide === totalSlides - 1)
-              ? 0.28
-              : 1;
-          const moveX = dx * resist;
-          const rot = Math.max(-6, Math.min(6, moveX / 38));
-          const scale = Math.max(0.93, 1 - Math.abs(moveX) / 1450);
-          slides[currentSlide].style.transform = `translateX(${moveX}px) rotate(${rot}deg) scale(${scale})`;
-        }
+      // Stage 1
+      document.getElementById('pressStartBtn').addEventListener('click', () => {
+        ensureAudio();
+        sfxStart();
+        startChipLoop();
+        goToStage(1);
       });
 
-      const endDrag = () => {
-        if (!dragging) return;
-        dragging = false;
-        const active = slides[currentSlide];
-        active.classList.remove('dragging');
-        const threshold = Math.max(55, window.innerWidth * 0.18);
-
-        if (axisLocked === 'x' && Math.abs(dx) > threshold) {
-          if (dx < 0 && currentSlide < totalSlides - 1) {
-            navigateTo(currentSlide + 1, { cinematic: true });
-            return;
-          }
-          if (dx > 0 && currentSlide > 0) {
-            navigateTo(currentSlide - 1, { cinematic: false });
-            return;
-          }
-        }
-        active.style.transform = '';
-      };
-
-      window.addEventListener('pointerup', endDrag);
-      window.addEventListener('pointercancel', endDrag);
-    }
-
-    // ==================== SLIDE 1: GIFT OPEN ====================
-    function setupSlide1() {
-      document.getElementById('openGiftBtn').addEventListener('click', () => {
-        startMusic();
-        playPopSFX();
-        document.getElementById('giftWrap').classList.add('gift-opened');
-        launchConfetti(80);
-        setTimeout(() => navigateTo(1, { cinematic: true }), 420);
-      });
-    }
-
-    // ==================== SLIDE 2: GUARANTEED BLOW-OUT CAKE ====================
-    function setupSlide2Cake() {
-      [0, 1, 2].forEach((idx) => {
-        document.getElementById(`hitbox${idx}`).addEventListener('click', (e) => {
+      // Stage 2 Cake
+      [0, 1, 2].forEach((i) => {
+        document.getElementById(`hitC${i}`).addEventListener('click', (e) => {
           e.stopPropagation();
-          extinguishCandle(idx);
+          extinguishCake();
         });
       });
-      document.getElementById('cakeStage').addEventListener('click', extinguishAllCandles);
-      document.getElementById('blowBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        extinguishAllCandles();
+      document.getElementById('cakeStage').addEventListener('click', extinguishCake);
+      document.getElementById('blowBtn').addEventListener('click', extinguishCake);
+      document.getElementById('relightBtn').addEventListener('click', relightCake);
+      document.getElementById('s2NextBtn').addEventListener('click', () => goToStage(2));
+
+      // Stage 3 RPG
+      document.getElementById('rpgBox').addEventListener('click', () => {
+        if (isTyping) finishTypewriter();
       });
-      document.getElementById('relightBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        relightAllCandles();
+      document.getElementById('s3BackBtn').addEventListener('click', () => goToStage(1));
+      document.getElementById('s3NextBtn').addEventListener('click', () => goToStage(3));
+
+      // Stage 4 Gallery
+      document.getElementById('s4BackBtn').addEventListener('click', () => goToStage(2));
+      document.getElementById('s4NextBtn').addEventListener('click', () => goToStage(4));
+      document.getElementById('lightbox').addEventListener('click', () => {
+        document.getElementById('lightbox').classList.remove('open');
       });
-      document.getElementById('openLetterBtn').addEventListener('click', () => {
-        navigateTo(2, { cinematic: true });
-      });
+
+      // Stage 5 Back
+      document.getElementById('s5BackBtn').addEventListener('click', () => goToStage(3));
     }
 
-    function extinguishCandle(idx) {
-      if (!candleStates[idx]) return;
-      candleStates[idx] = false;
-
-      const flame = document.getElementById(`flame${idx}`);
-      if (flame) {
-        flame.classList.remove('is-lit');
-        flame.classList.add('out');
-        flame.style.animation = 'none';
-        flame.style.opacity = '0';
-        flame.style.visibility = 'hidden';
-        flame.style.display = 'none';
-        flame.style.transform = 'scale(0)';
-      }
-      const wick = document.getElementById(`wick${idx}`);
-      if (wick) wick.setAttribute('fill', '#1f2937');
-
-      const sA = document.getElementById(`smoke${idx}a`);
-      const sB = document.getElementById(`smoke${idx}b`);
-      if (sA) { sA.classList.remove('run-a'); void sA.offsetWidth; sA.classList.add('run-a'); }
-      if (sB) { sB.classList.remove('run-b'); void sB.offsetWidth; sB.classList.add('run-b'); }
-
-      if (candleStates.every((lit) => !lit)) {
-        document.getElementById('blowBtn').classList.add('hidden');
-        document.getElementById('openLetterBtn').classList.remove('hidden');
-        document.getElementById('relightBtn').classList.remove('hidden');
-        document.getElementById('cakeHint').textContent = 'Mantap! Semua lilin udah padam!';
-        try { playWhooshSFX(); setTimeout(playSparkleChime, 110); } catch (_) {}
-        launchConfetti(120);
-        launchFireworks(3);
-      }
-    }
-
-    function extinguishAllCandles() {
-      [0, 1, 2].forEach((i) => extinguishCandle(i));
-    }
-
-    function relightAllCandles() {
+    // ==================== STAGE 2 LOGIC ====================
+    function extinguishCake() {
+      if (candleLit.every((v) => !v)) return;
       [0, 1, 2].forEach((i) => {
-        candleStates[i] = true;
-        const flame = document.getElementById(`flame${i}`);
-        if (flame) {
-          flame.classList.remove('out');
-          flame.classList.add('is-lit');
-          flame.style.animation = '';
-          flame.style.opacity = '';
-          flame.style.visibility = '';
-          flame.style.display = '';
-          flame.style.transform = '';
+        candleLit[i] = false;
+        const f = document.getElementById(`flame${i}`);
+        if (f) {
+          f.classList.add('out');
+          f.style.display = 'none';
+          f.style.visibility = 'hidden';
+          f.style.opacity = '0';
         }
-        const wick = document.getElementById(`wick${i}`);
-        if (wick) wick.setAttribute('fill', '#fbbf24');
-        document.getElementById(`smoke${i}a`).classList.remove('run-a');
-        document.getElementById(`smoke${i}b`).classList.remove('run-b');
+        const s = document.getElementById(`smoke${i}`);
+        if (s) {
+          s.classList.remove('run');
+          void s.offsetWidth;
+          s.classList.add('run');
+        }
+      });
+      const pop = document.getElementById('scorePop');
+      pop.classList.remove('run');
+      void pop.offsetWidth;
+      pop.classList.add('run');
+
+      document.getElementById('blowBtn').classList.add('hidden');
+      document.getElementById('relightBtn').classList.remove('hidden');
+      document.getElementById('s2NextBtn').classList.remove('hidden');
+
+      sfxLevelUp();
+      launchPixelConfetti(48);
+    }
+
+    function relightCake() {
+      [0, 1, 2].forEach((i) => {
+        candleLit[i] = true;
+        const f = document.getElementById(`flame${i}`);
+        if (f) {
+          f.classList.remove('out');
+          f.style.display = '';
+          f.style.visibility = '';
+          f.style.opacity = '';
+        }
+        const s = document.getElementById(`smoke${i}`);
+        if (s) s.classList.remove('run');
       });
       document.getElementById('blowBtn').classList.remove('hidden');
-      document.getElementById('openLetterBtn').classList.add('hidden');
       document.getElementById('relightBtn').classList.add('hidden');
-      document.getElementById('cakeHint').textContent = 'Ketuk api, kue, atau tombol di bawah';
+      document.getElementById('s2NextBtn').classList.add('hidden');
     }
 
-    // ==================== SLIDE 3: LETTER & SHUTTER SLIDER ====================
-    function setupSlide3LetterAndShutter() {
-      document.getElementById('letterBody').addEventListener('click', finishTypewriter);
-
-      const slider = document.getElementById('shutterSlider');
-      const thumb = document.getElementById('shutterThumb');
-      let sliding = false;
-      let startX = 0;
-      let curX = 0;
-
-      const getMax = () => Math.max(0, slider.clientWidth - thumb.offsetWidth - 10);
-
-      thumb.addEventListener('pointerdown', (e) => {
-        e.stopPropagation();
-        sliding = true;
-        startX = e.clientX - curX;
-        thumb.classList.add('dragging');
-        try { thumb.setPointerCapture(e.pointerId); } catch (_) {}
-      });
-      thumb.addEventListener('pointermove', (e) => {
-        if (!sliding) return;
-        e.stopPropagation();
-        const max = getMax();
-        curX = Math.max(0, Math.min(max, e.clientX - startX));
-        thumb.style.transform = `translateX(${curX}px)`;
-      });
-      const release = () => {
-        if (!sliding) return;
-        sliding = false;
-        thumb.classList.remove('dragging');
-        const max = getMax();
-        if (curX >= max * 0.8) {
-          thumb.style.transform = `translateX(${max}px)`;
-          setTimeout(() => {
-            curX = 0;
-            thumb.style.transform = '';
-            navigateTo(3, { cinematic: true });
-          }, 80);
-        } else {
-          curX = 0;
-          thumb.style.transform = '';
-        }
-      };
-      thumb.addEventListener('pointerup', release);
-      thumb.addEventListener('pointercancel', release);
-
-      slider.addEventListener('click', (e) => {
-        if (e.target === thumb) return;
-        navigateTo(3, { cinematic: true });
-      });
-    }
-
+    // ==================== STAGE 3 LOGIC (GRAPHEME-SAFE TYPEWRITER) ====================
     function startTypewriter() {
-      const el = document.getElementById('letterBody');
-      const full = CONFIG.message;
-      clearInterval(typewriterTimer);
-      el.textContent = '';
-      el.classList.add('cursor-bar');
+      clearInterval(typeTimer);
+      const textEl = document.getElementById('rpgText');
+      const arrow = document.getElementById('rpgArrow');
+      const box = document.getElementById('rpgBox');
+      textEl.textContent = '';
+      arrow.classList.add('hidden');
+      box.scrollTop = 0;
+      isTyping = true;
       let i = 0;
-      typewriterTimer = setInterval(() => {
-        if (i < full.length) {
-          el.textContent += full[i];
+
+      typeTimer = setInterval(() => {
+        if (i < messageGraphemes.length) {
+          const g = messageGraphemes[i];
+          textEl.textContent += g;
+          if (i % 3 === 0 && g.trim() !== '') sfxTypeBlip();
           i++;
-          el.scrollTop = el.scrollHeight;
+          box.scrollTop = box.scrollHeight;
         } else {
           finishTypewriter();
         }
-      }, 22);
+      }, 26);
     }
 
     function finishTypewriter() {
-      clearInterval(typewriterTimer);
-      typewriterTimer = null;
-      const el = document.getElementById('letterBody');
-      el.textContent = CONFIG.message;
-      el.classList.remove('cursor-bar');
+      clearInterval(typeTimer);
+      typeTimer = null;
+      isTyping = false;
+      document.getElementById('rpgText').textContent = CONFIG.message;
+      document.getElementById('rpgArrow').classList.remove('hidden');
     }
 
-    // ==================== SLIDE 4: 6-PHOTO POLAROID GALLERY ====================
-    function buildPolaroidGallery() {
-      const grid = document.getElementById('polaroidGrid');
-      const tilts = ['-2.6deg', '2.1deg', '-1.7deg', '2.4deg', '-2.2deg', '1.8deg'];
+    // ==================== STAGE 4 GALLERY ====================
+    function buildPhotoGallery() {
+      const grid = document.getElementById('photoGrid');
       grid.innerHTML = '';
-
       CONFIG.photos.forEach((src, idx) => {
-        const card = document.createElement('div');
-        card.className = 'polaroid-card anim anim-drop';
-        card.style.setProperty('--tilt', tilts[idx % tilts.length]);
-        card.style.setProperty('--d', `${0.06 + idx * 0.08}s`);
-
-        const frame = document.createElement('div');
-        frame.className = 'polaroid-frame';
+        const slot = document.createElement('div');
+        slot.className = 'photo-slot';
+        slot.style.setProperty('--d', `${idx * 0.08}s`);
 
         const img = document.createElement('img');
         img.src = src;
         img.alt = '';
         img.onerror = function () {
           this.onerror = null;
-          this.src = RETRO_FALLBACKS[idx % RETRO_FALLBACKS.length];
+          this.src = PIXEL_FALLBACKS[idx % PIXEL_FALLBACKS.length];
         };
 
-        frame.appendChild(img);
-        card.appendChild(frame);
-        card.addEventListener('click', () => openLightbox(img.src));
-        grid.appendChild(card);
+        slot.appendChild(img);
+        slot.addEventListener('click', () => {
+          document.getElementById('lightboxImg').src = img.src;
+          document.getElementById('lightbox').classList.add('open');
+        });
+        grid.appendChild(slot);
       });
     }
 
-    function setupLightbox() {
-      document.getElementById('lightbox').addEventListener('click', closeLightbox);
-      document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-    }
-    function openLightbox(src) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightbox').classList.add('open');
-    }
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
+    // ==================== STAGE 5 PHASE A: TEMBAK KUE (10 CAKES) ====================
+    const sCanvas = document.getElementById('shooterCanvas');
+    const sCtx = sCanvas.getContext('2d');
+    const LOG_W = 240;
+    const LOG_H = 180;
+    const MAX_ACTIVE_CAKES = 4;
+
+    function showPhaseA() {
+      document.getElementById('phaseA').style.display = 'flex';
+      document.getElementById('phaseB').style.display = 'none';
     }
 
-    // ==================== SLIDE 4 -> 5 & HIGH-DPI SCRATCH CARD ====================
-    function setupSlide4And5() {
-      document.getElementById('goScratchBtn').addEventListener('click', () => {
-        navigateTo(4, { cinematic: true });
-      });
-
-      document.getElementById('resetScratchBtn').addEventListener('click', () => {
-        initScratchCard();
-      });
-
-      const copyBtn = document.getElementById('copyBtn');
-      copyBtn.addEventListener('click', () => {
-        copyText(CONFIG.accountNumber);
-        playCopySFX();
-        const original = '📋 Salin No. Rekening';
-        copyBtn.textContent = '✓ Tersalin!';
-        clearTimeout(copyBtn._t);
-        copyBtn._t = setTimeout(() => {
-          copyBtn.textContent = original;
-        }, 1800);
+    function showPhaseB(withFanfare = true) {
+      stopShooterLoop();
+      document.getElementById('phaseA').style.display = 'none';
+      document.getElementById('phaseB').style.display = 'flex';
+      if (withFanfare) {
+        sfxVictory();
+        launchPixelConfetti(64);
+      }
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => initScratchCard());
       });
     }
 
-    function copyText(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
+    function updateGameHud() {
+      const sisa = Math.max(0, CONFIG.gameTotalCakes - destroyedCount);
+      document.getElementById('sisaLabel').textContent = `SISA: ${sisa}/${CONFIG.gameTotalCakes}`;
+      document.getElementById('countLabel').textContent = `${destroyedCount}/${CONFIG.gameTotalCakes}`;
+      document.getElementById('gameBarFill').style.width = `${(destroyedCount / CONFIG.gameTotalCakes) * 100}%`;
+    }
+
+    function spawnCake() {
+      if (spawnedCount >= CONFIG.gameTotalCakes) return;
+      const lanesY = [24, 52, 80];
+      const y = lanesY[spawnedCount % lanesY.length];
+      const dir = spawnedCount % 2 === 0 ? 1 : -1;
+      const x = dir === 1 ? 26 + (spawnedCount % 3) * 32 : LOG_W - 26 - (spawnedCount % 3) * 32;
+      activeCakes.push({
+        x: Math.max(20, Math.min(LOG_W - 20, x)),
+        y,
+        baseY: y,
+        vx: dir * (0.95 + (spawnedCount % 3) * 0.25),
+        phase: Math.random() * Math.PI * 2
+      });
+      spawnedCount++;
+    }
+
+    function resetAndStartShooter() {
+      stopShooterLoop();
+      clearTimeout(winTimeout);
+      shooterWon = false;
+      spawnedCount = 0;
+      destroyedCount = 0;
+      activeCakes = [];
+      bullets = [];
+      explosions = [];
+      popups = [];
+      cannonX = LOG_W / 2;
+      moveLeft = false;
+      moveRight = false;
+      fireHeld = false;
+      lastShotAt = 0;
+      updateGameHud();
+
+      for (let i = 0; i < MAX_ACTIVE_CAKES; i++) spawnCake();
+
+      shooterRunning = true;
+      shooterRaf = requestAnimationFrame(shooterTick);
+    }
+
+    function stopShooterLoop() {
+      shooterRunning = false;
+      if (shooterRaf) {
+        cancelAnimationFrame(shooterRaf);
+        shooterRaf = null;
       }
     }
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      ta.style.top = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try { document.execCommand('copy'); } catch (_) {}
-      ta.remove();
+
+    function fireBullet() {
+      if (!shooterRunning || shooterWon) return;
+      const now = performance.now();
+      if (now - lastShotAt < 170) return;
+      lastShotAt = now;
+      bullets.push({ x: cannonX, y: LOG_H - 22 });
+      sfxLaser();
     }
 
+    function spawnExplosion(x, y) {
+      for (let i = 0; i < 10; i++) {
+        explosions.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 3.4,
+          vy: (Math.random() - 0.5) * 3.4,
+          life: 16 + Math.floor(Math.random() * 8),
+          c: i % 2 === 0 ? '#0F380F' : '#306230'
+        });
+      }
+      popups.push({ x, y, life: 26 });
+    }
+
+    function shooterTick() {
+      if (!shooterRunning) return;
+
+      const speed = 2.8;
+      if (moveLeft) cannonX -= speed;
+      if (moveRight) cannonX += speed;
+      cannonX = Math.max(14, Math.min(LOG_W - 14, cannonX));
+
+      if (fireHeld) fireBullet();
+
+      for (let i = bullets.length - 1; i >= 0; i--) {
+        bullets[i].y -= 5.2;
+        if (bullets[i].y < -8) bullets.splice(i, 1);
+      }
+
+      const t = performance.now() * 0.004;
+      activeCakes.forEach((c) => {
+        c.x += c.vx;
+        if (c.x < 14 || c.x > LOG_W - 14) c.vx *= -1;
+        c.y = c.baseY + Math.sin(t + c.phase) * 4;
+        if (c.y > LOG_H - 52) c.baseY = 24;
+      });
+
+      for (let bi = bullets.length - 1; bi >= 0; bi--) {
+        const b = bullets[bi];
+        let hit = false;
+        for (let ci = activeCakes.length - 1; ci >= 0; ci--) {
+          const c = activeCakes[ci];
+          if (Math.abs(b.x - c.x) <= 15 && Math.abs(b.y - c.y) <= 13) {
+            spawnExplosion(c.x, c.y);
+            activeCakes.splice(ci, 1);
+            destroyedCount++;
+            updateGameHud();
+            sfxExplode();
+            if (spawnedCount < CONFIG.gameTotalCakes && activeCakes.length < MAX_ACTIVE_CAKES) {
+              spawnCake();
+            }
+            hit = true;
+            break;
+          }
+        }
+        if (hit) bullets.splice(bi, 1);
+      }
+
+      if (destroyedCount >= CONFIG.gameTotalCakes && activeCakes.length === 0 && !shooterWon) {
+        shooterWon = true;
+        sfxVictory();
+        winTimeout = setTimeout(() => {
+          showPhaseB(false);
+          launchPixelConfetti(64);
+        }, 650);
+      }
+
+      for (let i = explosions.length - 1; i >= 0; i--) {
+        explosions[i].x += explosions[i].vx;
+        explosions[i].y += explosions[i].vy;
+        explosions[i].life--;
+        if (explosions[i].life <= 0) explosions.splice(i, 1);
+      }
+      for (let i = popups.length - 1; i >= 0; i--) {
+        popups[i].y -= 0.7;
+        popups[i].life--;
+        if (popups[i].life <= 0) popups.splice(i, 1);
+      }
+
+      sCtx.fillStyle = '#9BBC0F';
+      sCtx.fillRect(0, 0, LOG_W, LOG_H);
+
+      sCtx.fillStyle = '#8BAC0F';
+      for (let x = 0; x < LOG_W; x += 12) {
+        sCtx.fillRect(x, LOG_H - 12, 6, 2);
+      }
+
+      const flameOn = Math.floor(performance.now() / 160) % 2 === 0;
+      activeCakes.forEach((c) => {
+        const rx = Math.round(c.x - 10);
+        const ry = Math.round(c.y - 8);
+        sCtx.fillStyle = '#0F380F';
+        sCtx.fillRect(rx, ry + 5, 20, 11);
+        sCtx.fillStyle = '#8BAC0F';
+        sCtx.fillRect(rx + 2, ry + 7, 16, 7);
+        sCtx.fillStyle = '#306230';
+        sCtx.fillRect(rx + 2, ry + 7, 16, 3);
+        sCtx.fillStyle = '#0F380F';
+        sCtx.fillRect(rx + 9, ry + 1, 2, 4);
+        if (flameOn) {
+          sCtx.fillStyle = '#0F380F';
+          sCtx.fillRect(rx + 8, ry - 3, 4, 4);
+          sCtx.fillStyle = '#9BBC0F';
+          sCtx.fillRect(rx + 9, ry - 2, 2, 2);
+        }
+      });
+
+      sCtx.fillStyle = '#0F380F';
+      bullets.forEach((b) => {
+        sCtx.fillRect(Math.round(b.x - 2), Math.round(b.y - 6), 4, 9);
+      });
+
+      const cx = Math.round(cannonX);
+      sCtx.fillStyle = '#0F380F';
+      sCtx.fillRect(cx - 10, LOG_H - 15, 20, 8);
+      sCtx.fillRect(cx - 6, LOG_H - 20, 12, 5);
+      sCtx.fillRect(cx - 2, LOG_H - 26, 4, 6);
+      sCtx.fillStyle = '#306230';
+      sCtx.fillRect(cx - 7, LOG_H - 13, 14, 4);
+
+      explosions.forEach((p) => {
+        sCtx.fillStyle = p.c;
+        sCtx.fillRect(Math.round(p.x - 2), Math.round(p.y - 2), 4, 4);
+      });
+
+      sCtx.fillStyle = '#0F380F';
+      sCtx.font = 'bold 8px monospace';
+      sCtx.textAlign = 'center';
+      popups.forEach((p) => {
+        sCtx.fillText('+1', Math.round(p.x), Math.round(p.y));
+      });
+
+      shooterRaf = requestAnimationFrame(shooterTick);
+    }
+
+    function setupShooterControls() {
+      const aimFromPointer = (e) => {
+        const r = sCanvas.getBoundingClientRect();
+        const normX = (e.clientX - r.left) / r.width;
+        cannonX = Math.max(14, Math.min(LOG_W - 14, normX * LOG_W));
+      };
+
+      sCanvas.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        aimFromPointer(e);
+        fireHeld = true;
+        fireBullet();
+        try { sCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      sCanvas.addEventListener('pointermove', (e) => {
+        if (!fireHeld) return;
+        e.stopPropagation();
+        aimFromPointer(e);
+      });
+      const stopCanvasFire = (e) => {
+        e.stopPropagation();
+        fireHeld = false;
+      };
+      sCanvas.addEventListener('pointerup', stopCanvasFire);
+      sCanvas.addEventListener('pointercancel', stopCanvasFire);
+
+      const fireBtn = document.getElementById('fireBtn');
+      fireBtn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        fireHeld = true;
+        fireBullet();
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => {
+        fireBtn.addEventListener(ev, () => { fireHeld = false; });
+      });
+
+      document.getElementById('playAgainBtn').addEventListener('click', () => {
+        showPhaseA();
+        resetAndStartShooter();
+      });
+    }
+
+    // ==================== STAGE 5 PHASE B: PIXEL SCRATCH CARD ====================
     function initScratchCard() {
       const canvas = document.getElementById('scratchCanvas');
       const box = document.getElementById('scratchBox');
-      const under = document.getElementById('scratchUnder');
-      const actions = document.getElementById('scratchActions');
+      const btns = document.getElementById('scratchBtns');
       const rect = box.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
 
-      lastScratchWidth = rect.width;
       const dpr = window.devicePixelRatio || 1;
       canvas.width = Math.round(rect.width * dpr);
       canvas.height = Math.round(rect.height * dpr);
       canvas.style.opacity = '1';
       canvas.style.pointerEvents = 'auto';
-      under.classList.remove('pop');
-      actions.classList.remove('show');
+      btns.classList.add('hidden');
       scratchDone = false;
 
       const ctx = canvas.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = 'source-over';
 
-      // Metallic brushed gold & bronze-amber gradient
-      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
-      grad.addColorStop(0, '#92400e');
-      grad.addColorStop(0.28, '#d97706');
-      grad.addColorStop(0.55, '#fbbf24');
-      grad.addColorStop(0.82, '#b45309');
-      grad.addColorStop(1, '#78350f');
-      ctx.fillStyle = grad;
+      ctx.fillStyle = '#8BAC0F';
       ctx.fillRect(0, 0, rect.width, rect.height);
-
-      // Diagonal shimmer streaks
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-      ctx.lineWidth = 7;
-      for (let x = -rect.height; x < rect.width + rect.height; x += 26) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x + rect.height * 0.65, rect.height);
-        ctx.stroke();
+      const cell = 6;
+      for (let y = 0; y < rect.height; y += cell) {
+        for (let x = 0; x < rect.width; x += cell) {
+          if (((x / cell) + (y / cell)) % 2 === 0) {
+            ctx.fillStyle = '#6F8D14';
+            ctx.fillRect(x, y, cell, cell);
+          }
+        }
       }
 
-      // Crisp dark label on the foil
-      ctx.fillStyle = '#070e1c';
-      ctx.font = '800 17px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = '#0F380F';
+      ctx.font = '10px "Press Start 2P", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('Gosok di sini ✨', rect.width / 2, rect.height / 2);
+      ctx.fillText('GOSOK DI SINI', rect.width / 2, rect.height / 2);
 
       let tick = 0;
       const checkCleared = () => {
@@ -1689,296 +1859,259 @@
         for (let i = 3; i < data.length; i += step) {
           if (data[i] === 0) cleared++;
         }
-        if ((cleared / (data.length / step)) * 100 >= 42 && !scratchDone) {
+        if ((cleared / (data.length / step)) * 100 >= 38 && !scratchDone) {
           scratchDone = true;
           canvas.style.opacity = '0';
           canvas.style.pointerEvents = 'none';
-          under.classList.add('pop');
-          actions.classList.add('show');
-          playSparkleChime();
-          launchConfetti(120);
+          btns.classList.remove('hidden');
+          sfxVictory();
+          launchPixelConfetti(50);
         }
       };
 
-      const scratchAt = (e) => {
+      const eraseBlock = (e) => {
         if (!isScratching || scratchDone) return;
         const r = canvas.getBoundingClientRect();
+        const block = 8;
+        const gx = Math.floor((e.clientX - r.left) / block) * block;
+        const gy = Math.floor((e.clientY - r.top) / block) * block;
         ctx.globalCompositeOperation = 'destination-out';
-        ctx.beginPath();
-        ctx.arc(e.clientX - r.left, e.clientY - r.top, 28, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(gx - block, gy - block, block * 3, block * 3);
         tick++;
-        if (tick % 4 === 0) checkCleared();
+        if (tick % 3 === 0) {
+          sfxScratchTick();
+          checkCleared();
+        }
       };
 
       canvas.onpointerdown = (e) => {
-        if (scratchDone) return;
         e.stopPropagation();
+        if (scratchDone) return;
         isScratching = true;
         try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-        scratchAt(e);
+        eraseBlock(e);
       };
       canvas.onpointermove = (e) => {
         e.stopPropagation();
-        scratchAt(e);
+        eraseBlock(e);
       };
       canvas.onpointerup = () => { isScratching = false; if (!scratchDone) checkCleared(); };
       canvas.onpointercancel = () => { isScratching = false; };
     }
 
-    // ==================== WEB AUDIO API SYNTHESIZER ====================
-    let audioCtx = null;
-    let isPlaying = false;
-    let noteTimer = null;
-    const melody = [
-      [261.63, 0.25], [261.63, 0.15], [293.66, 0.40], [261.63, 0.40], [349.23, 0.40], [329.63, 0.72],
-      [261.63, 0.25], [261.63, 0.15], [293.66, 0.40], [261.63, 0.40], [392.00, 0.40], [349.23, 0.72],
-      [261.63, 0.25], [261.63, 0.15], [523.25, 0.40], [440.00, 0.40], [349.23, 0.40], [329.63, 0.40], [293.66, 0.62],
-      [466.16, 0.25], [466.16, 0.15], [440.00, 0.40], [349.23, 0.40], [392.00, 0.40], [349.23, 0.84]
-    ];
+    function setupScratchButtons() {
+      const copyBtn = document.getElementById('copyBtn');
+      copyBtn.addEventListener('click', () => {
+        const text = CONFIG.accountNumber;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+        sfxCopy();
+        copyBtn.textContent = 'TERSALIN!';
+        clearTimeout(copyBtn._t);
+        copyBtn._t = setTimeout(() => { copyBtn.textContent = 'SALIN NO. REK'; }, 1800);
+      });
 
-    function setupAudio() {
-      document.getElementById('audioBtn').addEventListener('click', () => {
-        if (isPlaying) stopMusic();
-        else startMusic();
+      document.getElementById('resetScratchBtn').addEventListener('click', () => {
+        initScratchCard();
       });
     }
-    function ensureAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-    }
-    function startMusic() {
-      try {
-        ensureAudio();
-        isPlaying = true;
-        document.getElementById('audioIcon').textContent = '🔊';
-        document.getElementById('audioBtn').classList.add('playing');
-        clearTimeout(noteTimer);
-        playMelodyNote(0);
-      } catch (_) {}
-    }
-    function stopMusic() {
-      isPlaying = false;
-      clearTimeout(noteTimer);
-      document.getElementById('audioIcon').textContent = '🔇';
-      document.getElementById('audioBtn').classList.remove('playing');
-    }
-    function playMelodyNote(idx) {
-      if (!isPlaying || !audioCtx) return;
-      const [freq, dur] = melody[idx];
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.025);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + dur + 0.04);
-      noteTimer = setTimeout(() => playMelodyNote((idx + 1) % melody.length), dur * 1000 + 90);
-    }
-    function playPopSFX() {
-      if (!isPlaying && !audioCtx) return;
-      try {
-        ensureAudio();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(300, now);
-        osc.frequency.exponentialRampToValueAtTime(640, now + 0.11);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.16);
-      } catch (_) {}
-    }
-    function playWhooshSFX() {
-      if (!isPlaying && !audioCtx) return;
-      try {
-        ensureAudio();
-        const now = audioCtx.currentTime;
-        const bufferSize = Math.floor(audioCtx.sampleRate * 0.16);
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize) * 0.35;
-        }
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
-        const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.09, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-        noise.connect(gain);
-        gain.connect(audioCtx.destination);
-        noise.start(now);
-      } catch (_) {}
-    }
-    function playShutterSFX() {
-      if (!isPlaying && !audioCtx) return;
-      try {
-        ensureAudio();
-        const now = audioCtx.currentTime;
-        const bufferSize = Math.floor(audioCtx.sampleRate * 0.08);
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.2));
-        }
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
-        const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.2, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-        noise.connect(gain);
-        gain.connect(audioCtx.destination);
-        noise.start(now);
-      } catch (_) {}
-    }
-    function playSparkleChime() {
-      if (!isPlaying && !audioCtx) return;
-      try {
-        ensureAudio();
-        const now = audioCtx.currentTime;
-        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now + i * 0.06);
-          gain.gain.setValueAtTime(0.001, now + i * 0.06);
-          gain.gain.exponentialRampToValueAtTime(0.06, now + i * 0.06 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.38);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + i * 0.06);
-          osc.stop(now + i * 0.06 + 0.4);
-        });
-      } catch (_) {}
-    }
-    function playCopySFX() {
-      if (!isPlaying && !audioCtx) return;
-      try {
-        ensureAudio();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(740, now);
-        osc.frequency.setValueAtTime(980, now + 0.06);
-        gain.gain.setValueAtTime(0.05, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.18);
-      } catch (_) {}
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      ta.remove();
     }
 
-    // ==================== FX CANVAS ====================
-    const fxCanvas = document.getElementById('fxCanvas');
+    // ==================== PHYSICAL D-PAD / A / B / SELECT / START ====================
+    function setupPhysicalControls() {
+      const inPhaseA = () => currentStage === 4 && !shooterWon;
+
+      // D-pad Up / Down (scrolls RPG dialogue box in Stage 3)
+      const btnUp = document.getElementById('btnUp');
+      const btnDown = document.getElementById('btnDown');
+      const rpgBox = document.getElementById('rpgBox');
+
+      btnUp.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        btnUp.classList.add('pressed');
+        if (currentStage === 2) rpgBox.scrollTop -= 28;
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => {
+        btnUp.addEventListener(ev, () => btnUp.classList.remove('pressed'));
+      });
+
+      btnDown.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        btnDown.classList.add('pressed');
+        if (currentStage === 2) rpgBox.scrollTop += 28;
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => {
+        btnDown.addEventListener(ev, () => btnDown.classList.remove('pressed'));
+      });
+
+      // D-pad Left / Right
+      const btnLeft = document.getElementById('btnLeft');
+      const btnRight = document.getElementById('btnRight');
+
+      btnLeft.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        btnLeft.classList.add('pressed');
+        if (inPhaseA()) moveLeft = true;
+        else goToStage(currentStage - 1);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => {
+        btnLeft.addEventListener(ev, () => {
+          btnLeft.classList.remove('pressed');
+          moveLeft = false;
+        });
+      });
+
+      btnRight.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        btnRight.classList.add('pressed');
+        if (inPhaseA()) moveRight = true;
+        else goToStage(currentStage + 1);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => {
+        btnRight.addEventListener(ev, () => {
+          btnRight.classList.remove('pressed');
+          moveRight = false;
+        });
+      });
+
+      // A Button
+      const btnA = document.getElementById('btnA');
+      btnA.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        btnA.classList.add('pressed');
+        if (currentStage === 0) {
+          ensureAudio(); sfxStart(); startChipLoop(); goToStage(1);
+        } else if (currentStage === 1) {
+          if (candleLit.some(Boolean)) extinguishCake();
+          else goToStage(2);
+        } else if (currentStage === 2) {
+          if (isTyping) finishTypewriter();
+          else goToStage(3);
+        } else if (currentStage === 3) {
+          goToStage(4);
+        } else if (inPhaseA()) {
+          fireHeld = true;
+          fireBullet();
+        }
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => {
+        btnA.addEventListener(ev, () => {
+          btnA.classList.remove('pressed');
+          fireHeld = false;
+        });
+      });
+
+      // B Button (back)
+      const btnB = document.getElementById('btnB');
+      btnB.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        btnB.classList.add('pressed');
+        if (document.getElementById('lightbox').classList.contains('open')) {
+          document.getElementById('lightbox').classList.remove('open');
+        } else if (currentStage > 0) {
+          goToStage(currentStage - 1);
+        }
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => {
+        btnB.addEventListener(ev, () => btnB.classList.remove('pressed'));
+      });
+
+      // SELECT (toggles audio)
+      document.getElementById('btnSelect').addEventListener('click', toggleSfx);
+
+      // START (main action / advance)
+      document.getElementById('btnStart').addEventListener('click', () => {
+        if (currentStage === 0) {
+          ensureAudio(); sfxStart(); startChipLoop(); goToStage(1);
+        } else if (currentStage === 1) {
+          if (candleLit.some(Boolean)) extinguishCake();
+          else goToStage(2);
+        } else if (currentStage === 2) {
+          if (isTyping) finishTypewriter();
+          else goToStage(3);
+        } else if (currentStage === 3) {
+          goToStage(4);
+        } else if (inPhaseA()) {
+          fireBullet();
+        }
+      });
+
+      // Keyboard controls
+      window.addEventListener('keydown', (e) => {
+        if (inPhaseA()) {
+          if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { moveLeft = true; }
+          if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { moveRight = true; }
+          if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); fireHeld = true; fireBullet(); }
+        } else if (currentStage === 2 && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+          rpgBox.scrollTop += e.key === 'ArrowDown' ? 28 : -28;
+        } else {
+          if (e.key === 'ArrowRight') goToStage(currentStage + 1);
+          if (e.key === 'ArrowLeft') goToStage(currentStage - 1);
+          if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+        }
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') moveLeft = false;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') moveRight = false;
+        if (e.key === ' ' || e.key === 'Enter') fireHeld = false;
+      });
+    }
+
+    // ==================== LCD PIXEL CONFETTI ====================
+    const fxCanvas = document.getElementById('lcdFxCanvas');
     const fxCtx = fxCanvas.getContext('2d');
-    let particles = [];
-    let fxAnimId = null;
+    let confetti = [];
+    let fxRaf = null;
 
     function resizeFxCanvas() {
-      fxCanvas.width = window.innerWidth;
-      fxCanvas.height = window.innerHeight;
+      const lcd = document.getElementById('lcdScreen');
+      fxCanvas.width = lcd.clientWidth;
+      fxCanvas.height = lcd.clientHeight;
     }
 
-    function spawnTrailSparkle(x, y) {
-      if (Math.random() > 0.55) return;
-      const colors = ['#f59e0b', '#fbbf24', '#2dd4bf', '#f8fafc'];
-      particles.push({
-        type: 'spark',
-        x, y,
-        r: 2 + Math.random() * 2.5,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        vx: (Math.random() - 0.5) * 2.4,
-        vy: -0.6 - Math.random() * 1.8,
-        life: 0.9
-      });
-      if (!fxAnimId) animateFx();
-    }
-
-    function launchConfetti(count = 80) {
-      const colors = ['#f59e0b', '#fbbf24', '#2dd4bf', '#14b8a6', '#f8fafc'];
+    function launchPixelConfetti(count = 40) {
+      resizeFxCanvas();
+      const colors = ['#0F380F', '#306230', '#8BAC0F'];
       for (let i = 0; i < count; i++) {
-        particles.push({
-          type: 'confetti',
+        confetti.push({
           x: Math.random() * fxCanvas.width,
-          y: -12 - Math.random() * 36,
-          w: 6 + Math.random() * 5,
-          h: 8 + Math.random() * 6,
-          color: colors[i % colors.length],
-          vx: (Math.random() - 0.5) * 5,
-          vy: 2.6 + Math.random() * 4.4,
-          rot: Math.random() * 360,
-          vrot: (Math.random() - 0.5) * 9,
-          life: 1
+          y: -8 - Math.random() * 24,
+          s: 4 + (i % 2) * 2,
+          c: colors[i % colors.length],
+          vx: (Math.random() - 0.5) * 3,
+          vy: 2 + Math.random() * 3,
+          life: 60 + Math.floor(Math.random() * 35)
         });
       }
-      if (!fxAnimId) animateFx();
+      if (!fxRaf) animateConfetti();
     }
 
-    function launchFireworks(bursts = 3) {
-      const colors = ['#f59e0b', '#fbbf24', '#2dd4bf', '#f8fafc'];
-      for (let b = 0; b < bursts; b++) {
-        setTimeout(() => {
-          const cx = fxCanvas.width * (0.25 + Math.random() * 0.5);
-          const cy = fxCanvas.height * (0.2 + Math.random() * 0.35);
-          const color = colors[b % colors.length];
-          for (let i = 0; i < 28; i++) {
-            const angle = (Math.PI * 2 * i) / 28;
-            const speed = 1.8 + Math.random() * 3.8;
-            particles.push({
-              type: 'spark',
-              x: cx, y: cy,
-              r: 2.5 + Math.random() * 2,
-              color,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed,
-              life: 1
-            });
-          }
-          if (!fxAnimId) animateFx();
-        }, b * 300);
-      }
-    }
-
-    function animateFx() {
+    function animateConfetti() {
       fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-      particles = particles.filter((p) => p.life > 0 && p.y < fxCanvas.height + 40);
-      particles.forEach((p) => {
+      confetti = confetti.filter((p) => p.life > 0 && p.y < fxCanvas.height + 10);
+      confetti.forEach((p) => {
         p.x += p.vx;
         p.y += p.vy;
-        fxCtx.save();
-        fxCtx.globalAlpha = Math.max(0, p.life);
-        if (p.type === 'confetti') {
-          p.rot += p.vrot;
-          p.life -= 0.0065;
-          fxCtx.translate(p.x, p.y);
-          fxCtx.rotate((p.rot * Math.PI) / 180);
-          fxCtx.fillStyle = p.color;
-          fxCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        } else {
-          p.vy += 0.06;
-          p.life -= 0.024;
-          fxCtx.fillStyle = p.color;
-          fxCtx.beginPath();
-          fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          fxCtx.fill();
-        }
-        fxCtx.restore();
+        p.life--;
+        fxCtx.fillStyle = p.c;
+        fxCtx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
       });
-      if (particles.length > 0) fxAnimId = requestAnimationFrame(animateFx);
+      if (confetti.length > 0) fxRaf = requestAnimationFrame(animateConfetti);
       else {
-        fxAnimId = null;
+        fxRaf = null;
         fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
       }
     }
