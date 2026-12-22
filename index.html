@@ -2,28 +2,29 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Selamat Ulang Tahun Abang</title>
 
-  <!-- Google Fonts: Oswald (scoreboard), Cinzel (royal accent), Plus Jakarta Sans (clean UI) -->
+  <!-- Google Fonts: Oswald (scoreboard & titles), Cinzel (royal accent), Plus Jakarta Sans (clean UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     /* ==================== REAL MADRID / ROYAL EUROPEAN NIGHT PALETTE ==================== */
     :root {
-      --navy-deep: #0A1328;
-      --navy-mid: #111E3C;
-      --royal-blue: #1E3F8A;
-      --royal-purple: #522B7A;
-      --white: #FFFFFF;
-      --white-soft: #F4F6FB;
-      --gold: #FEBE10;
-      --gold-rich: #D4AF37;
-      --gold-light: #FFE270;
-      --turf-1: #1E7F43;
-      --turf-2: #186837;
+      --navy-bg: #050b1c;
+      --navy-mid: #0c1b40;
+      --royal-blue: #1e3f8a;
+      --royal-white: #f8fafc;
+      --gold: #f4c430;
+      --gold-light: #ffd966;
+      --gold-deep: #c49212;
+      --turf-dark: #115e38;
+      --turf-bright: #197c4a;
       --font-head: 'Oswald', Impact, sans-serif;
       --font-royal: 'Cinzel', Georgia, serif;
       --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
@@ -38,11 +39,12 @@
       margin: 0;
       padding: 0;
       width: 100%;
+      height: 100vh;
       height: 100dvh;
       overflow: hidden;
+      background-color: var(--navy-bg);
+      color: var(--royal-white);
       font-family: var(--font-ui);
-      color: var(--white);
-      background: radial-gradient(ellipse at 50% 0%, #1E3F8A 0%, #111E3C 42%, #0A1328 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -51,22 +53,22 @@
       -webkit-user-select: none;
     }
 
-    /* Ambient Stadium Floodlight Rays */
-    .floodlight-ray {
+    /* Ambient Stadium Floodlights (Desktop & Mobile Backdrop) */
+    .floodlight {
       position: fixed;
-      top: -12vh;
-      width: 44vw;
-      height: 76vh;
+      top: -14vh;
+      width: 48vw;
+      height: 75vh;
       pointer-events: none;
       z-index: 0;
       opacity: 0.16;
-      filter: blur(22px);
-      background: linear-gradient(180deg, rgba(255, 226, 112, 0.9), rgba(255, 255, 255, 0.25) 45%, transparent 100%);
+      filter: blur(26px);
+      background: linear-gradient(180deg, rgba(255, 217, 102, 0.9), rgba(248, 250, 252, 0.25) 45%, transparent 100%);
     }
-    .floodlight-ray.left { left: -12vw; transform: rotate(-22deg); }
-    .floodlight-ray.right { right: -12vw; transform: rotate(22deg); }
+    .floodlight.left { left: -14vw; transform: rotate(-22deg); }
+    .floodlight.right { right: -14vw; transform: rotate(22deg); }
 
-    /* Floating Gold Particles Backdrop */
+    /* Floating Gold Dust Particles */
     .gold-dust {
       position: fixed;
       inset: 0;
@@ -77,56 +79,59 @@
     .dust-dot {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle, #FFE270 0%, #FEBE10 60%, transparent 100%);
+      background: radial-gradient(circle, #ffd966 0%, #f4c430 60%, transparent 100%);
       opacity: 0.4;
       animation: floatDust linear infinite;
     }
     @keyframes floatDust {
-      0% { transform: translateY(104dvh) scale(0.8); opacity: 0; }
+      0% { transform: translateY(104dvh) scale(0.75); opacity: 0; }
       20% { opacity: 0.55; }
-      80% { opacity: 0.4; }
+      80% { opacity: 0.35; }
       100% { transform: translateY(-10dvh) scale(1.1); opacity: 0; }
     }
 
-    /* ==================== PHONE STORY DECK ==================== */
-    .deck-shell {
+    /* ==================== APP SHELL (SAFE AREA & 100DVH) ==================== */
+    .app-shell {
       position: relative;
       width: 100vw;
+      height: 100vh;
       height: 100dvh;
       overflow: hidden;
       z-index: 5;
-      background: linear-gradient(180deg, #0D1936 0%, #111E3C 38%, #152854 70%, #0A1328 100%);
+      background: linear-gradient(180deg, #050b1c 0%, #0c1b40 42%, #102559 72%, #050b1c 100%);
       display: flex;
       flex-direction: column;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     @media (min-width: 520px) {
-      .deck-shell {
+      .app-shell {
         width: min(440px, 94vw);
         height: min(100dvh, 840px);
         max-height: calc(100dvh - 24px);
         border-radius: 28px;
-        border: 1.5px solid rgba(254, 190, 16, 0.35);
+        border: 1.5px solid rgba(244, 196, 48, 0.38);
         box-shadow:
-          0 28px 72px rgba(3, 7, 18, 0.8),
+          0 28px 72px rgba(2, 6, 18, 0.85),
           0 0 42px rgba(30, 63, 138, 0.38),
           inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        padding-top: 0;
+        padding-bottom: 0;
       }
     }
 
-    /* Subtle royal purple & gold inner glow */
-    .deck-glow {
+    .shell-glow {
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(254, 190, 16, 0.14), transparent 52%),
-        radial-gradient(ellipse at 85% 90%, rgba(82, 43, 122, 0.25), transparent 50%),
-        radial-gradient(ellipse at 12% 85%, rgba(30, 63, 138, 0.25), transparent 48%);
+        radial-gradient(ellipse at 50% 0%, rgba(244, 196, 48, 0.14), transparent 50%),
+        radial-gradient(ellipse at 85% 92%, rgba(30, 63, 138, 0.3), transparent 52%);
     }
 
-    /* Confetti Overlay Canvas */
+    /* Confetti Canvas */
     #confettiCanvas {
       position: absolute;
       inset: 0;
@@ -136,33 +141,33 @@
       z-index: 55;
     }
 
-    /* ==================== TOP STORY PROGRESS BAR ==================== */
+    /* ==================== PERSISTENT TOP HUD ==================== */
     .top-hud {
       position: relative;
       z-index: 35;
-      padding: 14px 16px 8px;
+      padding: 12px 16px 8px;
       display: flex;
       align-items: center;
       gap: 10px;
       flex-shrink: 0;
     }
 
-    .hud-ball {
+    .hud-badge {
       flex-shrink: 0;
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #E5E9F5 72%, #BFC7DC 100%);
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e2e8f0 72%, #cbd5e1 100%);
       border: 1.5px solid var(--gold);
-      box-shadow: 0 0 10px rgba(254, 190, 16, 0.55);
+      box-shadow: 0 0 10px rgba(244, 196, 48, 0.52);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1;
     }
 
-    .progress-segments {
+    .progress-bar {
       flex: 1;
       display: flex;
       gap: 6px;
@@ -179,13 +184,13 @@
       cursor: pointer;
       position: relative;
       overflow: hidden;
-      transition: transform 0.2s ease, height 0.2s ease;
+      transition: height 0.2s ease, box-shadow 0.2s ease;
     }
     .seg-btn::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, var(--gold-rich), var(--gold-light), var(--gold));
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-light), var(--gold));
       transform: scaleX(0);
       transform-origin: left center;
       transition: transform 0.35s ease;
@@ -193,38 +198,37 @@
     .seg-btn.done::after { transform: scaleX(1); }
     .seg-btn.active {
       height: 6px;
-      box-shadow: 0 0 10px rgba(254, 190, 16, 0.72);
+      box-shadow: 0 0 10px rgba(244, 196, 48, 0.78);
     }
     .seg-btn.active::after {
       transform: scaleX(1);
-      background: linear-gradient(90deg, #FFFFFF, var(--gold-light), var(--gold));
+      background: linear-gradient(90deg, #ffffff, var(--gold-light), var(--gold));
     }
 
-    .audio-pill {
+    .audio-btn {
       flex-shrink: 0;
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1.5px solid rgba(254, 190, 16, 0.58);
-      background: rgba(10, 19, 40, 0.72);
+      border: 1.5px solid rgba(244, 196, 48, 0.58);
+      background: rgba(5, 11, 28, 0.76);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      color: var(--white);
-      font-size: 15px;
+      color: var(--royal-white);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 0 14px rgba(254, 190, 16, 0.2);
+      box-shadow: 0 0 14px rgba(244, 196, 48, 0.2);
       transition: transform 0.16s ease, border-color 0.2s ease;
     }
-    .audio-pill:active { transform: scale(0.92); }
-    .audio-pill.playing {
+    .audio-btn:active { transform: scale(0.92); }
+    .audio-btn.playing {
       border-color: var(--gold-light);
-      box-shadow: 0 0 16px rgba(254, 190, 16, 0.45);
+      box-shadow: 0 0 16px rgba(244, 196, 48, 0.48);
     }
 
-    /* ==================== 4 CUSTOM CINEMATIC TRANSITIONS ==================== */
+    /* ==================== CINEMATIC TRANSITION OVERLAY ==================== */
     #txOverlay {
       position: absolute;
       inset: 0;
@@ -235,8 +239,22 @@
     }
     #txOverlay.active { display: block; }
 
-    /* 1. Gold Star Iris Wipe */
-    .tx-gold-iris {
+    .tx-sweep {
+      position: absolute;
+      top: -20%;
+      left: -135%;
+      width: 115%;
+      height: 140%;
+      transform: skewX(-20deg);
+      background: linear-gradient(90deg, transparent, rgba(244, 196, 48, 0.22), rgba(255, 217, 102, 0.75), rgba(248, 250, 252, 0.85), transparent);
+      animation: goldSweep 0.52s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+    @keyframes goldSweep {
+      0% { left: -135%; }
+      100% { left: 135%; }
+    }
+
+    .tx-iris {
       position: absolute;
       left: 50%;
       top: 50%;
@@ -245,61 +263,25 @@
       margin-left: -14px;
       margin-top: -14px;
       border-radius: 50%;
-      border: 16px solid var(--gold);
-      box-shadow: 0 0 40px var(--gold), inset 0 0 32px rgba(255, 226, 112, 0.75);
-      animation: irisOut 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      border: 14px solid var(--gold);
+      box-shadow: 0 0 36px var(--gold), inset 0 0 28px rgba(255, 217, 102, 0.7);
+      animation: irisPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes irisOut {
+    @keyframes irisPop {
       0% { transform: scale(0.35); opacity: 1; }
-      60% { transform: scale(36); opacity: 0.95; }
+      65% { transform: scale(36); opacity: 0.9; }
       100% { transform: scale(52); opacity: 0; }
     }
 
-    /* 2. Stadium Floodlight Beam Sweep */
-    .tx-beam {
-      position: absolute;
-      top: -20%;
-      left: -130%;
-      width: 110%;
-      height: 140%;
-      transform: skewX(-18deg);
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), rgba(255, 226, 112, 0.72), rgba(255, 255, 255, 0.85), transparent);
-      animation: beamSweep 0.52s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-    }
-    @keyframes beamSweep {
-      0% { left: -120%; }
-      100% { left: 130%; }
-    }
-
-    /* 3. White Camera Flash */
-    .tx-cam-flash {
+    .tx-flash {
       position: absolute;
       inset: 0;
-      background: #FFFFFF;
-      animation: camFlash 0.45s ease-out forwards;
+      background: #ffffff;
+      animation: camFlash 0.42s ease-out forwards;
     }
     @keyframes camFlash {
-      0% { opacity: 0.96; }
+      0% { opacity: 0.92; }
       100% { opacity: 0; }
-    }
-
-    /* 4. Royal Pitch Kickoff Wipe (Turf + Gold diagonal stripes) */
-    .tx-pitch-s1, .tx-pitch-s2, .tx-pitch-s3 {
-      position: absolute;
-      top: -20%;
-      left: -145%;
-      width: 145%;
-      height: 50%;
-      transform: skewX(-24deg);
-      animation: pitchSweep 0.54s cubic-bezier(0.77, 0, 0.18, 1) forwards;
-    }
-    .tx-pitch-s1 { top: -12%; background: var(--turf-1); animation-delay: 0s; }
-    .tx-pitch-s2 { top: 28%; background: linear-gradient(90deg, var(--gold-rich), var(--gold)); animation-delay: 0.04s; }
-    .tx-pitch-s3 { top: 68%; background: var(--turf-2); animation-delay: 0.08s; }
-    @keyframes pitchSweep {
-      0% { left: -145%; }
-      48% { left: -18%; }
-      100% { left: 120%; }
     }
 
     /* ==================== SLIDES VIEWPORT ==================== */
@@ -321,7 +303,7 @@
       text-align: center;
       opacity: 0;
       pointer-events: none;
-      transform: translateX(30px) scale(0.97);
+      transform: translateX(28px) scale(0.97);
       transition: opacity 0.3s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
@@ -331,52 +313,52 @@
       transform: translateX(0) scale(1);
       z-index: 2;
     }
-    .slide.dragging { transition: none !important; }
 
-    /* Shared Royal Gold & White Buttons */
+    /* Shared Buttons */
     .royal-btn {
       font-family: var(--font-head);
       font-weight: 700;
-      letter-spacing: 1.4px;
-      font-size: 19px;
+      letter-spacing: 1.3px;
+      font-size: 18.5px;
       text-transform: uppercase;
-      color: var(--navy-deep);
-      background: linear-gradient(95deg, var(--gold-rich) 0%, var(--gold) 45%, var(--gold-light) 100%);
-      border: 2px solid var(--white);
+      color: #050b1c;
+      background: linear-gradient(95deg, var(--gold-deep) 0%, var(--gold) 45%, var(--gold-light) 100%);
+      border: 2px solid var(--royal-white);
       border-radius: 99px;
-      padding: 13px 30px;
+      padding: 12px 28px;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(254, 190, 16, 0.36), 0 4px 12px rgba(0, 0, 0, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 8px 24px rgba(244, 196, 48, 0.34), 0 4px 12px rgba(0, 0, 0, 0.45);
       transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
       touch-action: manipulation;
     }
-    .royal-btn:hover {
-      filter: brightness(1.07);
-      transform: translateY(-2px) scale(1.02);
-    }
+    .royal-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
     .royal-btn:active { transform: scale(0.96); }
 
     .royal-btn.outline {
       font-family: var(--font-ui);
       font-weight: 700;
       font-size: 12.5px;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       text-transform: none;
-      color: var(--white);
-      background: rgba(10, 19, 40, 0.72);
-      border: 1.5px solid rgba(254, 190, 16, 0.65);
+      color: var(--royal-white);
+      background: rgba(5, 11, 28, 0.78);
+      border: 1.5px solid rgba(244, 196, 48, 0.65);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
       padding: 10px 16px;
     }
-    .royal-btn.outline:hover { background: rgba(254, 190, 16, 0.15); }
+    .royal-btn.outline:hover { background: rgba(244, 196, 48, 0.14); }
 
     .royal-btn.sm {
       font-family: var(--font-ui);
       font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.3px;
+      font-size: 12.5px;
+      letter-spacing: 0.25px;
       text-transform: none;
-      padding: 10px 16px;
+      padding: 10px 18px;
     }
 
     .shimmer-cta {
@@ -388,7 +370,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.55) 50%, transparent 75%);
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.55) 50%, transparent 75%);
       transform: translateX(-120%);
       animation: btnShimmer 2.8s infinite;
     }
@@ -399,25 +381,35 @@
 
     .hidden { display: none !important; }
 
-    /* ==================== SLIDE 1: CLEAN ROYAL OPENING ==================== */
-    .club-logo {
-      width: clamp(112px, 34vw, 146px);
+    /* ==================== SLIDE 1: OPENING & SMART LOGO LOADER ==================== */
+    .logo-slot {
+      min-height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    #rmLogoImg {
+      display: none;
+      width: 132px;
+      max-width: 36vw;
       height: auto;
       object-fit: contain;
-      display: block;
-      margin: 0 auto 20px;
-      border: none;
       background: transparent;
-      filter: drop-shadow(0 12px 28px rgba(212, 175, 55, 0.38)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+      border: none;
+      filter: drop-shadow(0 10px 26px rgba(244, 196, 48, 0.38)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
       animation: floatEmblem 3.8s ease-in-out infinite;
     }
 
-    .s1-emblem {
-      width: min(195px, 56vw);
-      margin-bottom: 18px;
-      filter: drop-shadow(0 12px 28px rgba(254, 190, 16, 0.28));
+    #rmLogoFallback {
+      display: none;
+      width: min(176px, 48vw);
+      height: auto;
+      filter: drop-shadow(0 10px 26px rgba(244, 196, 48, 0.32));
       animation: floatEmblem 4s ease-in-out infinite;
     }
+
     @keyframes floatEmblem {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-8px); }
@@ -427,38 +419,38 @@
       margin: 0 0 28px;
       font-family: var(--font-head);
       font-weight: 700;
-      font-size: clamp(34px, 9.6vw, 46px);
+      font-size: clamp(34px, 9.4vw, 46px);
       line-height: 1.08;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFE270 50%, #FEBE10 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #ffd966 52%, #f4c430 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 4px 0 rgba(10, 19, 40, 0.92)) drop-shadow(0 0 18px rgba(254, 190, 16, 0.35));
+      filter: drop-shadow(0 4px 0 rgba(5, 11, 28, 0.92)) drop-shadow(0 0 18px rgba(244, 196, 48, 0.32));
     }
 
-    /* ==================== SLIDE 2: ROYAL BIRTHDAY CAKE ==================== */
+    /* ==================== SLIDE 2: ROYAL 2-TIER CAKE ==================== */
     .s2-heading {
       margin: 0 0 4px;
       font-family: var(--font-head);
       font-size: clamp(28px, 7.8vw, 35px);
-      letter-spacing: 1.2px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
       color: var(--gold-light);
-      text-shadow: 0 3px 0 rgba(10, 19, 40, 0.9);
+      text-shadow: 0 3px 0 rgba(5, 11, 28, 0.9);
     }
     .s2-hint {
       margin: 0 0 10px;
       font-size: 13px;
       font-weight: 600;
-      color: rgba(244, 246, 251, 0.85);
+      color: rgba(248, 250, 252, 0.85);
       min-height: 20px;
     }
 
     .cake-stage {
       position: relative;
-      width: min(260px, 74vw);
+      width: min(262px, 74vw);
       margin: 4px auto 16px;
       cursor: pointer;
       touch-action: manipulation;
@@ -466,7 +458,7 @@
     .candle-hit {
       position: absolute;
       top: 0;
-      width: 28%;
+      width: 24%;
       height: 52%;
       background: transparent;
       border: none;
@@ -474,21 +466,21 @@
       cursor: pointer;
       z-index: 12;
     }
-    #hitC0 { left: 12%; }
-    #hitC1 { left: 36%; }
+    #hitC0 { left: 16%; }
+    #hitC1 { left: 38%; }
     #hitC2 { left: 60%; }
 
     .flame-group {
-      pointer-events: none !important;
+      pointer-events: none;
       transform-box: fill-box;
       transform-origin: center bottom;
       animation: flameFlicker 0.42s ease-in-out infinite alternate;
     }
     .flame-group.is-out {
-      animation: none !important;
-      opacity: 0 !important;
-      visibility: hidden !important;
-      display: none !important;
+      animation: none;
+      opacity: 0;
+      visibility: hidden;
+      display: none;
     }
     @keyframes flameFlicker {
       0% { transform: scale(1, 0.96) rotate(-2deg); }
@@ -514,17 +506,16 @@
       gap: 10px;
     }
 
-    /* ==================== SLIDE 3: MATCHDAY LETTER ==================== */
+    /* ==================== SLIDE 3: VERBATIM MESSAGE & SWIPE SLIDER ==================== */
     .letter-card {
       width: 100%;
       flex: 1;
       max-height: 62vh;
-      background: rgba(10, 19, 40, 0.8);
+      background: rgba(5, 11, 28, 0.8);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(254, 190, 16, 0.48);
+      border: 1.5px solid rgba(244, 196, 48, 0.5);
       border-radius: 18px;
-      position: relative;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -534,7 +525,7 @@
     .letter-gold-bar {
       height: 4px;
       width: 100%;
-      background: linear-gradient(90deg, var(--royal-blue), var(--gold), var(--white), var(--gold), var(--royal-purple));
+      background: linear-gradient(90deg, var(--royal-blue), var(--gold), var(--royal-white), var(--gold), var(--royal-blue));
       flex-shrink: 0;
     }
     .letter-header {
@@ -542,7 +533,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      border-bottom: 1px solid rgba(254, 190, 16, 0.22);
+      border-bottom: 1px solid rgba(244, 196, 48, 0.24);
       flex-shrink: 0;
     }
     .letter-header-title {
@@ -560,7 +551,7 @@
       font-size: clamp(14.5px, 4vw, 15.5px);
       font-weight: 500;
       line-height: 1.75;
-      color: var(--white-soft);
+      color: var(--royal-white);
       cursor: pointer;
       user-select: text;
       -webkit-user-select: text;
@@ -568,7 +559,7 @@
     }
     .letter-scroll::-webkit-scrollbar { width: 4px; }
     .letter-scroll::-webkit-scrollbar-thumb {
-      background: rgba(254, 190, 16, 0.5);
+      background: rgba(244, 196, 48, 0.5);
       border-radius: 99px;
     }
     .type-cursor::after {
@@ -582,13 +573,12 @@
       51%, 100% { opacity: 0; }
     }
 
-    /* Draggable Football Swipe-Slider */
     .swipe-slider {
       position: relative;
       width: 100%;
       height: 54px;
       border-radius: 99px;
-      background: linear-gradient(90deg, rgba(24, 104, 55, 0.85), rgba(30, 127, 67, 0.85));
+      background: linear-gradient(90deg, var(--turf-dark), var(--turf-bright));
       border: 2px solid var(--gold);
       box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), inset 0 2px 10px rgba(0, 0, 0, 0.35);
       display: flex;
@@ -602,7 +592,7 @@
       position: absolute;
       inset: 0 auto 0 0;
       width: 0;
-      background: linear-gradient(90deg, rgba(254, 190, 16, 0.45), rgba(255, 255, 255, 0.3));
+      background: linear-gradient(90deg, rgba(244, 196, 48, 0.46), rgba(255, 255, 255, 0.32));
       pointer-events: none;
     }
     .slider-text {
@@ -610,10 +600,10 @@
       font-size: 15px;
       font-weight: 700;
       letter-spacing: 1.5px;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
       pointer-events: none;
-      padding-left: 36px;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+      padding-left: 34px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
     }
     .slider-knob {
       position: absolute;
@@ -622,65 +612,76 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #E6EBF5 75%, #BCC5D9 100%);
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e2e8f0 75%, #cbd5e1 100%);
       border: 2px solid var(--gold);
       font-size: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: grab;
-      box-shadow: 0 0 16px rgba(254, 190, 16, 0.65);
+      box-shadow: 0 0 16px rgba(244, 196, 48, 0.65);
       touch-action: none;
       transition: transform 0.22s ease;
     }
     .slider-knob:active { cursor: grabbing; }
     .slider-knob.dragging { transition: none !important; }
-
-    /* ==================== SLIDE 4: 100% TEXTLESS 6-PHOTO GALLERY ==================== */
-    .s4-heading {
-      margin: 0 0 8px;
-      font-family: var(--font-royal);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: var(--gold-light);
-      flex-shrink: 0;
+    .slider-end-hit {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 60px;
+      height: 100%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
     }
+
+    /* ==================== SLIDE 4: 100% TEXTLESS 6-PHOTO POLAROID GALLERY ==================== */
     .photo-grid {
       width: 100%;
       flex: 1;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      gap: 10px;
+      gap: 12px;
       min-height: 0;
-      margin: 2px 0 14px;
+      margin: 4px 0 14px;
+      padding: 2px;
     }
-    .photo-card {
+    .polaroid {
       width: 100%;
       height: 100%;
       min-height: 0;
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--white);
-      border: 3px solid var(--white);
-      outline: 1.5px solid rgba(254, 190, 16, 0.55);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.52);
+      background: #f8fafc;
+      padding: 6px 6px 18px;
+      border-radius: 8px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+      outline: 1px solid rgba(244, 196, 48, 0.35);
       cursor: pointer;
       transition: transform 0.22s ease, outline-color 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
     }
-    .photo-card:hover,
-    .photo-card:active {
-      transform: scale(1.03);
+    .polaroid:nth-child(1) { transform: rotate(-1.6deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.4deg); }
+    .polaroid:nth-child(3) { transform: rotate(1.2deg); }
+    .polaroid:nth-child(4) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(5) { transform: rotate(-1.1deg); }
+    .polaroid:nth-child(6) { transform: rotate(1.7deg); }
+    .polaroid:hover,
+    .polaroid:active {
+      transform: scale(1.04) rotate(0deg);
       outline-color: var(--gold);
-      box-shadow: 0 12px 28px rgba(254, 190, 16, 0.35);
+      box-shadow: 0 12px 28px rgba(244, 196, 48, 0.38);
       z-index: 4;
     }
-    .photo-card img {
+    .polaroid img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      border-radius: 4px;
+      background: #0c1b40;
     }
 
     /* 100% Textless Lightbox */
@@ -688,43 +689,42 @@
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: rgba(5, 10, 22, 0.94);
+      background: rgba(5, 11, 28, 0.95);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      cursor: pointer;
     }
     #lightbox.open { display: flex; }
-    #lightbox img {
-      max-width: 92vw;
+    #lightboxImg {
+      max-width: 88vw;
       max-height: 82dvh;
-      border-radius: 14px;
+      border-radius: 10px;
       border: 2.5px solid var(--gold);
-      box-shadow: 0 0 36px rgba(254, 190, 16, 0.28);
+      box-shadow: 0 0 36px rgba(244, 196, 48, 0.28);
       object-fit: contain;
+      background: #0c1b40;
     }
-    #lightboxClose {
+    .lb-btn {
       position: fixed;
-      top: 18px;
-      right: 18px;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
-      background: rgba(10, 19, 40, 0.9);
-      color: var(--white);
-      font-size: 24px;
-      line-height: 1;
+      background: rgba(5, 11, 28, 0.9);
+      color: var(--royal-white);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
+    #lbClose { top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; }
+    #lbPrev { left: 10px; top: 50%; transform: translateY(-50%); }
+    #lbNext { right: 10px; top: 50%; transform: translateY(-50%); }
 
-    /* ==================== SLIDE 5: PHASE A (PENALTY SHOT) ==================== */
+    /* ==================== SLIDE 5 PHASE A: PENALTY SHOT ==================== */
     .penalty-phase {
       width: 100%;
       height: 100%;
@@ -738,9 +738,9 @@
       gap: 6px;
       padding: 8px 12px;
       border-radius: 14px;
-      background: rgba(10, 19, 40, 0.86);
-      border: 1.5px solid rgba(254, 190, 16, 0.48);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      background: rgba(5, 11, 28, 0.88);
+      border: 1.5px solid rgba(244, 196, 48, 0.5);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
       flex-shrink: 0;
     }
     .sb-top {
@@ -753,7 +753,7 @@
       font-family: var(--font-head);
       font-size: 14.5px;
       letter-spacing: 0.9px;
-      color: var(--white);
+      color: var(--royal-white);
       font-variant-numeric: tabular-nums;
     }
     .sb-stat span { color: var(--gold); }
@@ -771,8 +771,8 @@
       transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
     .g-dot.scored {
-      background: radial-gradient(circle at 35% 30%, #FFFFFF, #FEBE10 65%, #D4AF37 100%);
-      border-color: var(--white);
+      background: radial-gradient(circle at 35% 30%, #ffffff, #f4c430 65%, #c49212 100%);
+      border-color: #ffffff;
       transform: scale(1.18);
       box-shadow: 0 0 10px var(--gold);
     }
@@ -780,10 +780,10 @@
       font-family: var(--font-head);
       font-size: 13px;
       letter-spacing: 1.1px;
-      padding: 3px 10px;
+      padding: 3px 12px;
       border-radius: 99px;
       background: rgba(30, 63, 138, 0.55);
-      border: 1px solid rgba(254, 190, 16, 0.35);
+      border: 1px solid rgba(244, 196, 48, 0.35);
       color: var(--gold-light);
       align-self: center;
       min-height: 22px;
@@ -796,27 +796,22 @@
       flex: 1;
       min-height: 0;
       border-radius: 16px;
-      border: 2px solid rgba(254, 190, 16, 0.6);
+      border: 2px solid rgba(244, 196, 48, 0.6);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
       display: block;
       touch-action: none;
       cursor: crosshair;
-      background: #0A1328;
+      background: #050b1c;
     }
 
-    .shoot-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
     .shoot-btn {
       width: 100%;
       padding: 12px 20px;
       font-size: 18px;
+      flex-shrink: 0;
     }
 
-    /* ==================== SLIDE 5: PHASE B (VICTORY + SCRATCH CARD) ==================== */
+    /* ==================== SLIDE 5 PHASE B: VICTORY & SCRATCH CARD ==================== */
     .reward-phase {
       width: 100%;
       height: 100%;
@@ -829,16 +824,16 @@
     .trophy-wrap {
       width: 78px;
       height: 78px;
-      filter: drop-shadow(0 0 22px rgba(254, 190, 16, 0.55));
+      filter: drop-shadow(0 0 22px rgba(244, 196, 48, 0.55));
       animation: floatEmblem 3.2s ease-in-out infinite;
     }
     .victory-banner {
       width: 100%;
       padding: 12px 14px;
       border-radius: 16px;
-      background: rgba(10, 19, 40, 0.84);
+      background: rgba(5, 11, 28, 0.88);
       border: 1.5px solid var(--gold);
-      box-shadow: 0 0 26px rgba(254, 190, 16, 0.24);
+      box-shadow: 0 0 26px rgba(244, 196, 48, 0.24);
     }
     .win-headline {
       margin: 0;
@@ -847,7 +842,7 @@
       line-height: 1.18;
       letter-spacing: 1px;
       text-transform: uppercase;
-      background: linear-gradient(90deg, var(--gold), var(--white), var(--gold-light));
+      background: linear-gradient(90deg, var(--gold), #ffffff, var(--gold-light));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -857,19 +852,24 @@
       position: relative;
       width: 100%;
       height: 150px;
-      border-radius: 18px;
-      padding: 3px;
-      background: linear-gradient(125deg, var(--gold-rich), var(--white), var(--gold), var(--royal-blue), var(--gold-rich));
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(254, 190, 16, 0.28);
-    }
-    .scratch-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 15px;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
       overflow: hidden;
-      background: linear-gradient(135deg, #0A1328 0%, #111E3C 55%, #1E3F8A 100%);
+      background: linear-gradient(135deg, #050b1c 0%, #0c1b40 55%, #1e3f8a 100%);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58), 0 0 22px rgba(244, 196, 48, 0.28);
     }
+    .scratch-frame.nudge-shake {
+      animation: nudgeShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(244, 196, 48, 0.55), 0 0 28px rgba(244, 196, 48, 0.75);
+    }
+    @keyframes nudgeShake {
+      10%, 90% { transform: translateX(-5px); }
+      20%, 80% { transform: translateX(6px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
+    }
+
     .scratch-reveal {
       position: absolute;
       inset: 0;
@@ -881,51 +881,12 @@
       padding: 16px;
       user-select: none;
       -webkit-user-select: none;
+      pointer-events: none;
     }
     .scratch-reveal.is-revealed {
       user-select: text;
       -webkit-user-select: text;
-    }
-    .scratch-frame.nudge-shake {
-      animation: nudgeShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-      box-shadow: 0 0 0 3px var(--gold), 0 0 28px rgba(254, 190, 16, 0.72), 0 14px 32px rgba(0, 0, 0, 0.55);
-    }
-    @keyframes nudgeShake {
-      10%, 90% { transform: translateX(-4px); }
-      20%, 80% { transform: translateX(6px); }
-      30%, 50%, 70% { transform: translateX(-6px); }
-      40%, 60% { transform: translateX(6px); }
-    }
-    @keyframes btnMorphPop {
-      0% { transform: scale(0.92); filter: brightness(1.3); }
-      55% { transform: scale(1.06); }
-      100% { transform: scale(1); filter: brightness(1); }
-    }
-    .btn-morph-pop {
-      animation: btnMorphPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .toast-msg {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      z-index: 150;
-      background: rgba(10, 19, 40, 0.96);
-      color: var(--gold-light);
-      border: 1.5px solid var(--gold);
-      border-radius: 99px;
-      padding: 10px 18px;
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-    .toast-msg.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
     }
     .bank-line-1 {
       font-family: var(--font-ui);
@@ -934,13 +895,13 @@
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.6px;
       color: var(--gold-light);
-      text-shadow: 0 0 14px rgba(254, 190, 16, 0.45);
+      text-shadow: 0 0 14px rgba(244, 196, 48, 0.45);
     }
     .bank-line-2 {
       font-family: var(--font-ui);
       font-size: clamp(14px, 4vw, 15.5px);
       font-weight: 700;
-      color: var(--white);
+      color: var(--royal-white);
       letter-spacing: 0.4px;
     }
 
@@ -952,111 +913,142 @@
       touch-action: none;
       cursor: grab;
       transition: opacity 0.45s ease;
+      z-index: 4;
     }
     #scratchCanvas:active { cursor: grabbing; }
 
     .reward-actions {
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .action-row {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
+    }
+
+    @keyframes btnMorphPop {
+      0% { transform: scale(0.9); filter: brightness(1.3); }
+      55% { transform: scale(1.06); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+    .btn-morph-pop {
+      animation: btnMorphPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Floating Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 150;
+      background: rgba(5, 11, 28, 0.96);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      border-radius: 99px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
 
-  <!-- Ambient Stadium Lights & Floating Gold Particles -->
-  <div class="floodlight-ray left" aria-hidden="true"></div>
-  <div class="floodlight-ray right" aria-hidden="true"></div>
+  <!-- Ambient Stadium Floodlights & Gold Dust -->
+  <div class="floodlight left" aria-hidden="true"></div>
+  <div class="floodlight right" aria-hidden="true"></div>
   <div id="goldDust" class="gold-dust" aria-hidden="true"></div>
 
-  <!-- Main 5-Slide Interactive Deck -->
-  <main class="deck-shell" id="deckShell">
-    <div class="deck-glow" aria-hidden="true"></div>
+  <!-- Main 5-Slide Interactive Shell -->
+  <main class="app-shell" id="appShell">
+    <div class="shell-glow" aria-hidden="true"></div>
     <canvas id="confettiCanvas" aria-hidden="true"></canvas>
     <div id="txOverlay" aria-hidden="true"></div>
 
-    <!-- Top Story Progress Bar -->
+    <!-- Persistent Top Navigation Bar -->
     <header class="top-hud">
-      <div class="hud-ball" aria-hidden="true">⚽</div>
-      <div class="progress-segments" role="tablist" aria-label="Progres Slide">
+      <div class="hud-badge" aria-hidden="true">⚽</div>
+      <div class="progress-bar" role="tablist" aria-label="Progres Slide">
         <button type="button" class="seg-btn active" data-goto="0" aria-label="Slide 1"></button>
         <button type="button" class="seg-btn" data-goto="1" aria-label="Slide 2"></button>
         <button type="button" class="seg-btn" data-goto="2" aria-label="Slide 3"></button>
         <button type="button" class="seg-btn" data-goto="3" aria-label="Slide 4"></button>
         <button type="button" class="seg-btn" data-goto="4" aria-label="Slide 5"></button>
       </div>
-      <button type="button" id="audioBtn" class="audio-pill" aria-label="Toggle Musik">🔇</button>
+      <button type="button" id="audioBtn" class="audio-btn" aria-label="Toggle Audio">
+        <!-- Muted SVG by default -->
+        <svg id="audioIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
     </header>
 
     <!-- Slides Viewport -->
     <div class="slides-viewport" id="slidesViewport">
 
-      <!-- ==================== SLIDE 1: CLEAN ROYAL OPENING ==================== -->
+      <!-- ==================== SLIDE 1: OPENING ==================== -->
       <section class="slide active" data-slide="0">
-        <!-- Real Club Logo (from ./foto/logo-rm.png) with graceful SVG fallback -->
-        <img
-          id="clubLogo"
-          class="club-logo"
-          src="./foto/logo-rm.png"
-          alt="Logo Real Madrid"
-          onerror="this.style.display='none'; document.getElementById('fallbackEmblem').classList.remove('hidden');"
-        />
+        <div class="logo-slot">
+          <!-- Smart Sequential Logo Image (Hidden until onload succeeds) -->
+          <img id="rmLogoImg" alt="Logo Real Madrid" />
 
-        <!-- Original Royal Crown + European Football Shield Emblem (Fallback if logo-rm.png missing) -->
-        <svg id="fallbackEmblem" class="s1-emblem hidden" viewBox="0 0 220 240" aria-hidden="true">
-          <defs>
-            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#FFE270"/>
-              <stop offset="50%" stop-color="#FEBE10"/>
-              <stop offset="100%" stop-color="#D4AF37"/>
-            </linearGradient>
-            <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FEBE10" stop-opacity="0.38"/>
-              <stop offset="100%" stop-color="#FEBE10" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <!-- Soft Halo -->
-          <circle cx="110" cy="132" r="96" fill="url(#haloGrad)"/>
-          <!-- Original Royal Crown -->
-          <g fill="url(#goldGrad)" stroke="#0A1328" stroke-width="3" stroke-linejoin="round">
-            <path d="M68 68 L60 36 L86 52 L110 22 L134 52 L160 36 L152 68 Z"/>
-            <rect x="66" y="64" width="88" height="14" rx="5"/>
-            <circle cx="60" cy="34" r="5"/>
-            <circle cx="110" cy="20" r="6"/>
-            <circle cx="160" cy="34" r="5"/>
-          </g>
-          <circle cx="88" cy="71" r="3" fill="#522B7A"/>
-          <circle cx="110" cy="71" r="3.5" fill="#1E3F8A"/>
-          <circle cx="132" cy="71" r="3" fill="#522B7A"/>
-          <!-- Outer Royal Circle Shield -->
-          <circle cx="110" cy="144" r="66" fill="#0A1328" stroke="url(#goldGrad)" stroke-width="9"/>
-          <circle cx="110" cy="144" r="57" fill="#FFFFFF" stroke="#1E3F8A" stroke-width="3"/>
-          <!-- Diagonal Royal Sash -->
-          <path d="M68 182 L152 106 L160 116 L76 192 Z" fill="#1E3F8A" opacity="0.9"/>
-          <!-- Center Classic Football -->
-          <circle cx="110" cy="144" r="24" fill="#FFFFFF" stroke="#0A1328" stroke-width="3"/>
-          <polygon points="110,127 123,136 118,151 102,151 97,136" fill="#0A1328"/>
-          <line x1="110" y1="127" x2="110" y2="120" stroke="#0A1328" stroke-width="2.5"/>
-          <line x1="123" y1="136" x2="132" y2="133" stroke="#0A1328" stroke-width="2.5"/>
-          <line x1="118" y1="151" x2="124" y2="162" stroke="#0A1328" stroke-width="2.5"/>
-          <line x1="102" y1="151" x2="96" y2="162" stroke="#0A1328" stroke-width="2.5"/>
-          <line x1="97" y1="136" x2="88" y2="133" stroke="#0A1328" stroke-width="2.5"/>
-        </svg>
+          <!-- Fallback Inline SVG Crest (Hidden while probing candidates) -->
+          <svg id="rmLogoFallback" viewBox="0 0 220 240" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldCrest" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffd966"/>
+                <stop offset="50%" stop-color="#f4c430"/>
+                <stop offset="100%" stop-color="#c49212"/>
+              </linearGradient>
+              <radialGradient id="crestHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f4c430" stop-opacity="0.38"/>
+                <stop offset="100%" stop-color="#f4c430" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="110" cy="134" r="96" fill="url(#crestHalo)"/>
+            <g fill="url(#goldCrest)" stroke="#050b1c" stroke-width="3" stroke-linejoin="round">
+              <path d="M68 68 L60 36 L86 52 L110 22 L134 52 L160 36 L152 68 Z"/>
+              <rect x="66" y="64" width="88" height="14" rx="5"/>
+              <circle cx="60" cy="34" r="5"/>
+              <circle cx="110" cy="20" r="6"/>
+              <circle cx="160" cy="34" r="5"/>
+            </g>
+            <circle cx="110" cy="144" r="66" fill="#050b1c" stroke="url(#goldCrest)" stroke-width="9"/>
+            <circle cx="110" cy="144" r="57" fill="#f8fafc" stroke="#1e3f8a" stroke-width="3"/>
+            <path d="M68 182 L152 106 L160 116 L76 192 Z" fill="#1e3f8a" opacity="0.92"/>
+            <circle cx="110" cy="144" r="24" fill="#ffffff" stroke="#050b1c" stroke-width="3"/>
+            <polygon points="110,127 123,136 118,151 102,151 97,136" fill="#050b1c"/>
+          </svg>
+        </div>
 
-        <h1 id="openingTitle" class="s1-title"></h1>
-
+        <h1 class="s1-title">Selamat Ulang Tahun Abang</h1>
         <button id="startBtn" type="button" class="royal-btn shimmer-cta">GAS BUKA! ⚽</button>
       </section>
 
-      <!-- ==================== SLIDE 2: ROYAL BIRTHDAY CAKE ==================== -->
+      <!-- ==================== SLIDE 2: ROYAL 2-TIER CAKE ==================== -->
       <section class="slide" data-slide="1">
         <h2 class="s2-heading">Tiup Lilinnya, Bang!</h2>
-        <p id="cakeHint" class="s2-hint">Ketuk api, kue, atau tekan tombol</p>
+        <p id="cakeHint" class="s2-hint">Ketuk lilin, kue, atau tombol di bawah</p>
 
-        <div id="cakeStage" class="cake-stage no-swipe">
+        <div id="cakeStage" class="cake-stage">
           <button id="hitC0" type="button" class="candle-hit" aria-label="Tiup lilin 1"></button>
           <button id="hitC1" type="button" class="candle-hit" aria-label="Tiup lilin 2"></button>
           <button id="hitC2" type="button" class="candle-hit" aria-label="Tiup lilin 3"></button>
@@ -1064,77 +1056,74 @@
           <svg viewBox="0 0 260 228" width="100%" aria-hidden="true">
             <defs>
               <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FFE270" stop-opacity="0.9"/>
-                <stop offset="60%" stop-color="#FEBE10" stop-opacity="0.32"/>
-                <stop offset="100%" stop-color="#FEBE10" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#ffd966" stop-opacity="0.92"/>
+                <stop offset="60%" stop-color="#f4c430" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#f4c430" stop-opacity="0"/>
               </radialGradient>
             </defs>
-
             <!-- Plate -->
-            <ellipse cx="130" cy="204" rx="108" ry="14" fill="#0A1328" stroke="#FEBE10" stroke-width="3"/>
-
-            <!-- Bottom Tier (Pure White Frosting + Navy Ribbon Band) -->
-            <rect x="44" y="136" width="172" height="64" rx="14" fill="#FFFFFF" stroke="#0A1328" stroke-width="2.5"/>
-            <rect x="44" y="176" width="172" height="16" fill="#0A1328"/>
-            <rect x="44" y="174" width="172" height="3" fill="#FEBE10"/>
+            <ellipse cx="130" cy="204" rx="108" ry="14" fill="#050b1c" stroke="#f4c430" stroke-width="3"/>
+            <!-- Bottom Tier -->
+            <rect x="44" y="136" width="172" height="64" rx="14" fill="#f8fafc" stroke="#050b1c" stroke-width="2.5"/>
+            <rect x="44" y="176" width="172" height="16" fill="#050b1c"/>
+            <rect x="44" y="174" width="172" height="3" fill="#f4c430"/>
             <!-- Gold Drip -->
-            <path d="M44 156 Q62 172 80 156 Q98 172 116 156 Q134 172 152 156 Q170 172 188 156 Q204 170 216 156 L216 146 Q216 136 204 136 L56 136 Q44 136 44 146 Z" fill="#FEBE10"/>
-
+            <path d="M44 156 Q62 172 80 156 Q98 172 116 156 Q134 172 152 156 Q170 172 188 156 Q204 170 216 156 L216 146 Q216 136 204 136 L56 136 Q44 136 44 146 Z" fill="#f4c430"/>
             <!-- Top Tier -->
-            <rect x="74" y="96" width="112" height="44" rx="12" fill="#F4F6FB" stroke="#0A1328" stroke-width="2.5"/>
-            <path d="M74 114 Q90 128 106 114 Q122 128 138 114 Q154 128 170 114 Q180 122 186 116 L186 106 Q186 96 174 96 L86 96 Q74 96 74 106 Z" fill="#1E3F8A"/>
-            <!-- Tiny Crown Topper Emblem -->
-            <path d="M121 158 L119 149 L126 154 L130 146 L134 154 L141 149 L139 158 Z" fill="#FEBE10" stroke="#0A1328" stroke-width="1.2"/>
+            <rect x="74" y="96" width="112" height="44" rx="12" fill="#f8fafc" stroke="#050b1c" stroke-width="2.5"/>
+            <path d="M74 114 Q90 128 106 114 Q122 128 138 114 Q154 128 170 114 Q180 122 186 116 L186 106 Q186 96 174 96 L86 96 Q74 96 74 106 Z" fill="#1e3f8a"/>
+            <!-- Tiny Crown Emblem -->
+            <path d="M121 158 L119 149 L126 154 L130 146 L134 154 L141 149 L139 158 Z" fill="#f4c430" stroke="#050b1c" stroke-width="1.2"/>
 
             <!-- Candle 0 -->
             <g>
-              <rect x="92" y="58" width="14" height="40" rx="4" fill="#FFFFFF" stroke="#0A1328" stroke-width="2"/>
-              <path d="M92 70 L106 64 M92 82 L106 76 M92 94 L106 88" stroke="#FEBE10" stroke-width="3.5"/>
-              <line x1="99" y1="58" x2="99" y2="49" stroke="#0A1328" stroke-width="2.5"/>
+              <rect x="92" y="58" width="14" height="40" rx="4" fill="#ffffff" stroke="#050b1c" stroke-width="2"/>
+              <path d="M92 70 L106 64 M92 82 L106 76 M92 94 L106 88" stroke="#f4c430" stroke-width="3.5"/>
+              <line x1="99" y1="58" x2="99" y2="49" stroke="#050b1c" stroke-width="2.5"/>
               <g id="flame0" class="flame-group">
                 <circle cx="99" cy="38" r="18" fill="url(#flameGlow)"/>
-                <path d="M99 20 C108 30 108 44 99 49 C90 44 90 30 99 20 Z" fill="#FF9F1C"/>
-                <path d="M99 28 C104 35 104 44 99 47 C94 44 94 35 99 28 Z" fill="#FFE270"/>
+                <path d="M99 20 C108 30 108 44 99 49 C90 44 90 30 99 20 Z" fill="#ff9f1c"/>
+                <path d="M99 28 C104 35 104 44 99 47 C94 44 94 35 99 28 Z" fill="#ffd966"/>
               </g>
-              <circle id="smoke0" class="smoke-puff" cx="99" cy="46" r="5" fill="#E2E8F0"/>
+              <circle id="smoke0" class="smoke-puff" cx="99" cy="46" r="5" fill="#e2e8f0"/>
             </g>
 
             <!-- Candle 1 -->
             <g>
-              <rect x="123" y="52" width="14" height="46" rx="4" fill="#FFFFFF" stroke="#0A1328" stroke-width="2"/>
-              <path d="M123 64 L137 58 M123 76 L137 70 M123 88 L137 82" stroke="#1E3F8A" stroke-width="3.5"/>
-              <line x1="130" y1="52" x2="130" y2="43" stroke="#0A1328" stroke-width="2.5"/>
+              <rect x="123" y="52" width="14" height="46" rx="4" fill="#ffffff" stroke="#050b1c" stroke-width="2"/>
+              <path d="M123 64 L137 58 M123 76 L137 70 M123 88 L137 82" stroke="#1e3f8a" stroke-width="3.5"/>
+              <line x1="130" y1="52" x2="130" y2="43" stroke="#050b1c" stroke-width="2.5"/>
               <g id="flame1" class="flame-group">
                 <circle cx="130" cy="32" r="20" fill="url(#flameGlow)"/>
-                <path d="M130 14 C139 24 139 38 130 43 C121 38 121 24 130 14 Z" fill="#FF9F1C"/>
-                <path d="M130 22 C135 29 135 38 130 41 C125 38 125 29 130 22 Z" fill="#FFE270"/>
+                <path d="M130 14 C139 24 139 38 130 43 C121 38 121 24 130 14 Z" fill="#ff9f1c"/>
+                <path d="M130 22 C135 29 135 38 130 41 C125 38 125 29 130 22 Z" fill="#ffd966"/>
               </g>
-              <circle id="smoke1" class="smoke-puff" cx="130" cy="40" r="5.5" fill="#E2E8F0"/>
+              <circle id="smoke1" class="smoke-puff" cx="130" cy="40" r="5.5" fill="#e2e8f0"/>
             </g>
 
             <!-- Candle 2 -->
             <g>
-              <rect x="154" y="58" width="14" height="40" rx="4" fill="#FFFFFF" stroke="#0A1328" stroke-width="2"/>
-              <path d="M154 70 L168 64 M154 82 L168 76 M154 94 L168 88" stroke="#FEBE10" stroke-width="3.5"/>
-              <line x1="161" y1="58" x2="161" y2="49" stroke="#0A1328" stroke-width="2.5"/>
+              <rect x="154" y="58" width="14" height="40" rx="4" fill="#ffffff" stroke="#050b1c" stroke-width="2"/>
+              <path d="M154 70 L168 64 M154 82 L168 76 M154 94 L168 88" stroke="#f4c430" stroke-width="3.5"/>
+              <line x1="161" y1="58" x2="161" y2="49" stroke="#050b1c" stroke-width="2.5"/>
               <g id="flame2" class="flame-group">
                 <circle cx="161" cy="38" r="18" fill="url(#flameGlow)"/>
-                <path d="M161 20 C170 30 170 44 161 49 C152 44 152 30 161 20 Z" fill="#FF9F1C"/>
-                <path d="M161 28 C166 35 166 44 161 47 C156 44 156 35 161 28 Z" fill="#FFE270"/>
+                <path d="M161 20 C170 30 170 44 161 49 C152 44 152 30 161 20 Z" fill="#ff9f1c"/>
+                <path d="M161 28 C166 35 166 44 161 47 C156 44 156 35 161 28 Z" fill="#ffd966"/>
               </g>
-              <circle id="smoke2" class="smoke-puff" cx="161" cy="46" r="5" fill="#E2E8F0"/>
+              <circle id="smoke2" class="smoke-puff" cx="161" cy="46" r="5" fill="#e2e8f0"/>
             </g>
           </svg>
         </div>
 
         <div class="s2-actions">
-          <button id="blowBtn" type="button" class="royal-btn">💨 Tiup Lilin</button>
-          <button id="relightBtn" type="button" class="royal-btn outline hidden">🔥 Nyalakan Lagi</button>
+          <button id="blowBtn" type="button" class="royal-btn">Tiup Lilin</button>
+          <button id="relightBtn" type="button" class="royal-btn outline hidden">Nyalakan Lagi</button>
           <button id="toLetterBtn" type="button" class="royal-btn shimmer-cta hidden">BUKA PESAN →</button>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 3: MATCHDAY LETTER ==================== -->
+      <!-- ==================== SLIDE 3: VERBATIM MESSAGE ==================== -->
       <section class="slide" data-slide="2">
         <div class="letter-card">
           <div class="letter-gold-bar"></div>
@@ -1142,32 +1131,32 @@
             <span aria-hidden="true">👑</span>
             <span class="letter-header-title">PESAN UNTUK ABANG</span>
           </div>
-          <div id="letterBox" class="letter-scroll no-swipe" role="button" tabindex="0">
+          <div id="letterBox" class="letter-scroll" role="button" tabindex="0">
             <span id="letterText"></span>
           </div>
         </div>
 
-        <div id="swipeSlider" class="swipe-slider no-swipe" aria-label="Geser ke Galeri">
+        <div id="swipeSlider" class="swipe-slider" aria-label="Geser ke Galeri">
           <div id="sliderFill" class="slider-fill"></div>
           <span class="slider-text">GESER KE GALERI →</span>
           <div id="sliderKnob" class="slider-knob" role="button" tabindex="0" aria-label="Geser bola ke kanan">⚽</div>
+          <button type="button" id="sliderEndHit" class="slider-end-hit" aria-label="Lanjut ke Galeri"></button>
         </div>
       </section>
 
-      <!-- ==================== SLIDE 4: 100% TEXTLESS 6-PHOTO GALLERY ==================== -->
+      <!-- ==================== SLIDE 4: 100% TEXTLESS 6-PHOTO POLAROID GALLERY ==================== -->
       <section class="slide" data-slide="3">
-        <div class="s4-heading">GALERI</div>
         <div id="photoGrid" class="photo-grid"></div>
-        <button id="toPenaltyBtn" type="button" class="royal-btn shimmer-cta">⚽ ADU PENALTI →</button>
+        <button id="toPenaltyBtn" type="button" class="royal-btn shimmer-cta">LANJUT KE GAME →</button>
       </section>
 
-      <!-- ==================== SLIDE 5: PENALTY SHOT -> VICTORY & SCRATCH ==================== -->
+      <!-- ==================== SLIDE 5: PENALTY SHOT -> VICTORY & SCRATCH CARD ==================== -->
       <section class="slide" data-slide="4">
         <!-- PHASE A: PENALTY SHOT -->
         <div id="penaltyPhase" class="penalty-phase">
           <div class="scoreboard">
             <div class="sb-top">
-              <div id="goalLabel" class="sb-stat">GOL: <span>0 / 5</span></div>
+              <div class="sb-stat">PENALTY SHOT</div>
               <div class="goal-dots" aria-label="Skor gol">
                 <span class="g-dot" id="gd0"></span>
                 <span class="g-dot" id="gd1"></span>
@@ -1175,16 +1164,14 @@
                 <span class="g-dot" id="gd3"></span>
                 <span class="g-dot" id="gd4"></span>
               </div>
-              <div id="shotLabel" class="sb-stat">TENDANGAN: <span>0</span></div>
+              <div id="goalLabel" class="sb-stat"><span>0 / 5</span></div>
             </div>
             <div id="statusPill" class="sb-status">PILIH SUDUT &amp; TEMBAK!</div>
           </div>
 
-          <canvas id="penaltyCanvas" class="no-swipe"></canvas>
+          <canvas id="penaltyCanvas"></canvas>
 
-          <div class="shoot-bar no-swipe">
-            <button id="shootBtn" type="button" class="royal-btn shoot-btn">TEMBAK! ⚽</button>
-          </div>
+          <button id="shootBtn" type="button" class="royal-btn shoot-btn">TEMBAK! ⚽</button>
         </div>
 
         <!-- PHASE B: VICTORY & SCRATCH CARD -->
@@ -1192,33 +1179,35 @@
           <svg class="trophy-wrap" viewBox="0 0 100 100" aria-hidden="true">
             <defs>
               <linearGradient id="cupGold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FFE270"/>
-                <stop offset="50%" stop-color="#FEBE10"/>
-                <stop offset="100%" stop-color="#D4AF37"/>
+                <stop offset="0%" stop-color="#ffd966"/>
+                <stop offset="50%" stop-color="#f4c430"/>
+                <stop offset="100%" stop-color="#c49212"/>
               </linearGradient>
             </defs>
-            <path d="M26 24 H74 V42 C74 58 63 66 50 66 C37 66 26 58 26 42 Z" fill="url(#cupGold)" stroke="#0A1328" stroke-width="3"/>
+            <path d="M26 24 H74 V42 C74 58 63 66 50 66 C37 66 26 58 26 42 Z" fill="url(#cupGold)" stroke="#050b1c" stroke-width="3"/>
             <path d="M26 30 H14 C14 48 22 52 28 50" fill="none" stroke="url(#cupGold)" stroke-width="5"/>
             <path d="M74 30 H86 C86 48 78 52 72 50" fill="none" stroke="url(#cupGold)" stroke-width="5"/>
-            <rect x="44" y="65" width="12" height="15" fill="url(#cupGold)" stroke="#0A1328" stroke-width="2.5"/>
-            <rect x="30" y="80" width="40" height="10" rx="3" fill="url(#cupGold)" stroke="#0A1328" stroke-width="2.5"/>
+            <rect x="44" y="65" width="12" height="15" fill="url(#cupGold)" stroke="#050b1c" stroke-width="2.5"/>
+            <rect x="30" y="80" width="40" height="10" rx="3" fill="url(#cupGold)" stroke="#050b1c" stroke-width="2.5"/>
           </svg>
 
           <div class="victory-banner">
-            <h2 id="victoryTitle" class="win-headline"></h2>
-          <div class="scratch-frame no-swipe" id="scratchFrame">
-            <div class="scratch-inner">
-              <div class="scratch-reveal" id="scratchReveal">
-                <div id="bankLabel" class="bank-line-1"></div>
-                <div id="accountHolder" class="bank-line-2"></div>
-              </div>
-              <canvas id="scratchCanvas" class="no-swipe"></canvas>
+            <h2 class="win-headline">SELAMAT ABANG MEMENANGKAN HADIAH</h2>
+          </div>
+
+          <div class="scratch-frame" id="scratchFrame">
+            <div class="scratch-reveal" id="scratchReveal">
+              <div id="bankDisplay" class="bank-line-1"></div>
+              <div id="accountName" class="bank-line-2"></div>
             </div>
+            <canvas id="scratchCanvas"></canvas>
           </div>
 
           <div class="reward-actions">
-            <button id="rewardActionBtn" type="button" class="royal-btn sm">🎁 Claim Hadiah</button>
-            <button id="resetScratchBtn" type="button" class="royal-btn outline hidden">🔄 Gosok Lagi</button>
+            <div class="action-row">
+              <button id="rewardActionBtn" type="button" class="royal-btn sm">🎁 Claim Hadiah</button>
+              <button id="resetScratchBtn" type="button" class="royal-btn outline" style="display:none;">🔄 Gosok Lagi</button>
+            </div>
             <button id="playAgainBtn" type="button" class="royal-btn outline">⚽ Main Penalti Lagi</button>
           </div>
         </div>
@@ -1227,20 +1216,35 @@
     </div>
   </main>
 
+  <!-- Floating Toast Notification -->
   <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
 
   <!-- 100% Textless Lightbox -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Foto">
-    <button id="lightboxClose" type="button" aria-label="Tutup">×</button>
+    <button id="lbClose" class="lb-btn" type="button" aria-label="Tutup">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <button id="lbPrev" class="lb-btn" type="button" aria-label="Sebelumnya">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
     <img id="lightboxImg" src="" alt="" />
+    <button id="lbNext" class="lb-btn" type="button" aria-label="Berikutnya">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
   </div>
 
   <script>
     // ==================== LOCKED IMMUTABLE CONFIG ====================
     const CONFIG = Object.freeze({
-      logoPath: "./foto/logo-rm.png",
-      openingTitle: "Selamat Ulang Tahun Abang",
-      message: "Happy birthday, my brother! Get older again wow, you're getting older now!👴🏻Hopefully everything that has not been achieved can be realized soon. May you always be healthy, your fortune continues to increase, and may your career journey run much smoother than you ever imagined.",
+      logoCandidates: [
+        "./foto/logo-rm.png?v=5",
+        "./foto/logo-rm.PNG?v=5",
+        "./foto/Logo-RM.png?v=5",
+        "./foto/logo-rm.webp?v=5",
+        "./foto/logo-rm.jpg?v=5",
+        "./logo-rm.png?v=5",
+        "./foto/71e50a8f.png?v=5"
+      ],
       photos: [
         "./foto/foto1.jpeg",
         "./foto/foto2.jpeg",
@@ -1249,14 +1253,14 @@
         "./foto/foto5.jpeg",
         "./foto/foto6.jpeg"
       ],
-      targetGoals: 5,
-      bankLabel: "BSI : 7202100858",
+      message: "Happy birthday, my brother! Get older again wow, you're getting older now!👴🏻Hopefully everything that has not been achieved can be realized soon. May you always be healthy, your fortune continues to increase, and may your career journey run much smoother than you ever imagined.",
+      bankDisplay: "BSI : 7202100858",
       bankNumber: "7202100858",
-      accountHolder: "A.N : Zacky Zikrullah",
-      victoryTitle: "selamat abang memenangkan hadiah"
+      accountName: "A.N : Zacky Zikrullah",
+      targetGoals: 5
     });
 
-    // Safe grapheme splitter so 👴🏻 stays intact
+    // Safe grapheme splitter so 👴🏻 never splits
     function splitGraphemes(str) {
       if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
         const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
@@ -1277,18 +1281,12 @@
 
     // 6 Unique 100% TEXTLESS Royal-Football SVG Fallbacks
     const ROYAL_FALLBACKS = Object.freeze([
-      // 1. Floodlit pitch stripes
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><rect width="240" height="280" fill="#0A1328"/><rect y="110" width="240" height="170" fill="#1E7F43"/><rect y="138" width="240" height="28" fill="#186837"/><rect y="194" width="240" height="28" fill="#186837"/><line x1="0" y1="110" x2="240" y2="110" stroke="#FFFFFF" stroke-width="4"/><circle cx="120" cy="195" r="34" fill="none" stroke="#FFFFFF" stroke-width="4"/><polygon points="20,0 75,0 130,115 80,115" fill="#FFE270" opacity="0.22"/><polygon points="220,0 165,0 110,115 160,115" fill="#FFE270" opacity="0.22"/></svg>`),
-      // 2. Golden trophy cup silhouette
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><rect width="240" height="280" fill="#111E3C"/><circle cx="120" cy="130" r="82" fill="#FEBE10" opacity="0.16"/><path d="M76 74 H164 V120 C164 152 145 168 120 168 C95 168 76 152 76 120 Z" fill="#FEBE10"/><path d="M76 88 H52 C52 126 68 134 78 130" fill="none" stroke="#FFE270" stroke-width="10"/><path d="M164 88 H188 C188 126 172 134 162 130" fill="none" stroke="#FFE270" stroke-width="10"/><rect x="108" y="166" width="24" height="32" fill="#D4AF37"/><rect x="82" y="198" width="76" height="18" rx="4" fill="#FEBE10"/></svg>`),
-      // 3. Royal crown & rays
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><rect width="240" height="280" fill="#1E3F8A"/><circle cx="120" cy="140" r="90" fill="#0A1328"/><path d="M58 164 L48 106 L86 132 L120 82 L154 132 L192 106 L182 164 Z" fill="#FEBE10"/><rect x="58" y="162" width="124" height="22" rx="6" fill="#FFE270"/><circle cx="48" cy="102" r="8" fill="#FFE270"/><circle cx="120" cy="78" r="9" fill="#FFE270"/><circle cx="192" cy="102" r="8" fill="#FFE270"/></svg>`),
-      // 4. Classic football on turf
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><rect width="240" height="280" fill="#186837"/><rect y="0" width="240" height="90" fill="#0A1328"/><ellipse cx="120" cy="202" rx="58" ry="12" fill="#0A1328" opacity="0.45"/><circle cx="120" cy="156" r="46" fill="#FFFFFF" stroke="#0A1328" stroke-width="5"/><polygon points="120,126 144,143 135,171 105,171 96,143" fill="#0A1328"/></svg>`),
-      // 5. Stadium night arch silhouette
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><rect width="240" height="280" fill="#0A1328"/><ellipse cx="120" cy="196" rx="115" ry="74" fill="#111E3C" stroke="#FEBE10" stroke-width="4"/><ellipse cx="120" cy="202" rx="88" ry="48" fill="#1E7F43"/><circle cx="64" cy="78" r="7" fill="#FFE270"/><circle cx="120" cy="58" r="8" fill="#FFFFFF"/><circle cx="176" cy="78" r="7" fill="#FFE270"/></svg>`),
-      // 6. Golden star burst over navy stripes
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><rect width="240" height="280" fill="#0A1328"/><rect x="0" width="48" height="280" fill="#111E3C"/><rect x="96" width="48" height="280" fill="#111E3C"/><rect x="192" width="48" height="280" fill="#111E3C"/><polygon points="120,76 138,124 190,124 148,154 164,202 120,172 76,202 92,154 50,124 102,124" fill="#FEBE10" stroke="#FFFFFF" stroke-width="4"/></svg>`)
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><rect width="240" height="280" fill="#050b1c"/><rect y="110" width="240" height="170" fill="#197c4a"/><rect y="138" width="240" height="28" fill="#115e38"/><rect y="194" width="240" height="28" fill="#115e38"/><line x1="0" y1="110" x2="240" y2="110" stroke="#f8fafc" stroke-width="4"/><circle cx="120" cy="195" r="34" fill="none" stroke="#f8fafc" stroke-width="4"/><polygon points="20,0 75,0 130,115 80,115" fill="#ffd966" opacity="0.22"/><polygon points="220,0 165,0 110,115 160,115" fill="#ffd966" opacity="0.22"/></svg>`),
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><rect width="240" height="280" fill="#0c1b40"/><circle cx="120" cy="130" r="82" fill="#f4c430" opacity="0.16"/><path d="M76 74 H164 V120 C164 152 145 168 120 168 C95 168 76 152 76 120 Z" fill="#f4c430"/><path d="M76 88 H52 C52 126 68 134 78 130" fill="none" stroke="#ffd966" stroke-width="10"/><path d="M164 88 H188 C188 126 172 134 162 130" fill="none" stroke="#ffd966" stroke-width="10"/><rect x="108" y="166" width="24" height="32" fill="#c49212"/><rect x="82" y="198" width="76" height="18" rx="4" fill="#f4c430"/></svg>`),
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><rect width="240" height="280" fill="#1e3f8a"/><circle cx="120" cy="140" r="90" fill="#050b1c"/><path d="M58 164 L48 106 L86 132 L120 82 L154 132 L192 106 L182 164 Z" fill="#f4c430"/><rect x="58" y="162" width="124" height="22" rx="6" fill="#ffd966"/><circle cx="48" cy="102" r="8" fill="#ffd966"/><circle cx="120" cy="78" r="9" fill="#ffd966"/><circle cx="192" cy="102" r="8" fill="#ffd966"/></svg>`),
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><rect width="240" height="280" fill="#115e38"/><rect y="0" width="240" height="90" fill="#050b1c"/><ellipse cx="120" cy="202" rx="58" ry="12" fill="#050b1c" opacity="0.45"/><circle cx="120" cy="156" r="46" fill="#f8fafc" stroke="#050b1c" stroke-width="5"/><polygon points="120,126 144,143 135,171 105,171 96,143" fill="#050b1c"/></svg>`),
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><rect width="240" height="280" fill="#050b1c"/><ellipse cx="120" cy="196" rx="115" ry="74" fill="#0c1b40" stroke="#f4c430" stroke-width="4"/><ellipse cx="120" cy="202" rx="88" ry="48" fill="#197c4a"/><circle cx="64" cy="78" r="7" fill="#ffd966"/><circle cx="120" cy="58" r="8" fill="#f8fafc"/><circle cx="176" cy="78" r="7" fill="#ffd966"/></svg>`),
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><rect width="240" height="280" fill="#050b1c"/><rect x="0" width="48" height="280" fill="#0c1b40"/><rect x="96" width="48" height="280" fill="#0c1b40"/><rect x="192" width="48" height="280" fill="#0c1b40"/><polygon points="120,76 138,124 190,124 148,154 164,202 120,172 76,202 92,154 50,124 102,124" fill="#f4c430" stroke="#f8fafc" stroke-width="4"/></svg>`)
     ]);
 
     // ==================== GLOBAL STATE ====================
@@ -1297,40 +1295,33 @@
     let currentSlide = 0;
     let isTransitioning = false;
 
-    // Slide 2: Cake
     const candleLit = [true, true, true];
-
-    // Slide 3: Typewriter
     const msgGraphemes = splitGraphemes(CONFIG.message);
     let typeTimer = null;
     let isTyping = false;
+    let lbIndex = 0;
 
     // Slide 5 Phase A: Penalty Shot
     let goals = 0;
-    let shots = 0;
     let penaltyWon = false;
     let penRaf = null;
     let penRunning = false;
     let penWinTimer = null;
 
-    // Slide 5 Phase B: Scratch
+    // Slide 5 Phase B: Scratch Card (STRICT SAFETY GUARDS)
+    let foilReady = false;
     let scratchDone = false;
     let isScratching = false;
-    let scratchInited = false;
 
     // ==================== INIT ====================
     window.addEventListener('DOMContentLoaded', () => {
-      const clubLogo = document.getElementById('clubLogo');
-      if (clubLogo && CONFIG.logoPath) clubLogo.src = CONFIG.logoPath;
-      document.getElementById('openingTitle').textContent = CONFIG.openingTitle;
-      document.getElementById('victoryTitle').textContent = CONFIG.victoryTitle;
-      document.getElementById('bankLabel').textContent = CONFIG.bankLabel;
-      document.getElementById('accountHolder').textContent = CONFIG.accountHolder;
+      document.getElementById('bankDisplay').textContent = CONFIG.bankDisplay;
+      document.getElementById('accountName').textContent = CONFIG.accountName;
 
+      initSmartLogoLoader();
       createGoldDust();
       buildPhotoGrid();
       setupNavigation();
-      setupSlideDragSwipe();
       setupCakeControls();
       setupLetterAndSlider();
       setupPenaltyControls();
@@ -1340,9 +1331,48 @@
 
       window.addEventListener('resize', () => {
         resizeConfettiCanvas();
-        if (currentSlide === 4 && !penaltyWon) resizePenaltyCanvas();
+        if (currentSlide === 4 && !penaltyWon) {
+          resizePenaltyCanvas();
+        }
+        // Safe resize for scratch card: never auto-reveal; only repaint foil cleanly if not done
+        if (currentSlide === 4 && penaltyWon && !scratchDone && isPhaseBVisible()) {
+          paintScratchFoil();
+        }
       });
     });
+
+    // ==================== SMART SEQUENTIAL LOGO LOADER ====================
+    function initSmartLogoLoader() {
+      const img = document.getElementById('rmLogoImg');
+      const fallback = document.getElementById('rmLogoFallback');
+      let idx = 0;
+
+      // Ensure fallback stays hidden while probing
+      fallback.style.display = 'none';
+      img.style.display = 'none';
+
+      function tryNext() {
+        if (idx >= CONFIG.logoCandidates.length) {
+          console.warn('[RM Logo] All logo candidates failed. Showing SVG fallback.');
+          img.style.display = 'none';
+          fallback.style.display = 'block';
+          return;
+        }
+        const url = CONFIG.logoCandidates[idx++];
+        img.onload = () => {
+          console.info('[RM Logo] Loaded successfully:', url);
+          fallback.style.display = 'none';
+          img.style.display = 'block';
+        };
+        img.onerror = () => {
+          console.warn('[RM Logo] Failed to load:', url);
+          tryNext();
+        };
+        img.src = url;
+      }
+
+      tryNext();
+    }
 
     function createGoldDust() {
       const wrap = document.getElementById('goldDust');
@@ -1359,21 +1389,33 @@
       }
     }
 
-    // ==================== WEB AUDIO API SYNTHESIZER ====================
+    // ==================== WEB AUDIO API ENGINE ====================
     let audioCtx = null;
     let audioOn = false;
     let musicTimer = null;
     let musicStep = 0;
     const royalChords = [
-      [261.63, 329.63, 392.00], // C
-      [293.66, 349.23, 440.00], // Dm
-      [246.94, 293.66, 392.00], // G/B
-      [261.63, 329.63, 523.25]  // C high
+      [261.63, 329.63, 392.00],
+      [293.66, 349.23, 440.00],
+      [246.94, 293.66, 392.00],
+      [261.63, 329.63, 523.25]
     ];
 
     function ensureAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function updateAudioIcon() {
+      const icon = document.getElementById('audioIcon');
+      const btn = document.getElementById('audioBtn');
+      if (audioOn) {
+        btn.classList.add('playing');
+        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
+      } else {
+        btn.classList.remove('playing');
+        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+      }
     }
 
     function playTone(freq, dur, type = 'triangle', vol = 0.04, endFreq = null) {
@@ -1413,7 +1455,7 @@
         const g = audioCtx.createGain();
         const now = audioCtx.currentTime;
         g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(vol, now + 0.04);
+        g.gain.linearRampToValueAtTime(vol, now + 0.03);
         g.gain.exponentialRampToValueAtTime(0.001, now + dur);
         src.connect(filter);
         filter.connect(g);
@@ -1426,19 +1468,15 @@
       clearTimeout(musicTimer);
       if (!audioOn) return;
       const chord = royalChords[musicStep % royalChords.length];
-      chord.forEach((f, idx) => {
-        setTimeout(() => playTone(f, 0.72, 'triangle', 0.018), idx * 90);
-      });
+      chord.forEach((f, idx) => setTimeout(() => playTone(f, 0.72, 'triangle', 0.016), idx * 90));
       musicStep++;
-      musicTimer = setTimeout(runMusicLoop, 1450);
+      musicTimer = setTimeout(runMusicLoop, 1500);
     }
 
     function startAudio() {
       ensureAudio();
       audioOn = true;
-      const btn = document.getElementById('audioBtn');
-      btn.textContent = '🔊';
-      btn.classList.add('playing');
+      updateAudioIcon();
       runMusicLoop();
     }
 
@@ -1446,9 +1484,7 @@
       if (audioOn) {
         audioOn = false;
         clearTimeout(musicTimer);
-        const btn = document.getElementById('audioBtn');
-        btn.textContent = '🔇';
-        btn.classList.remove('playing');
+        updateAudioIcon();
       } else {
         startAudio();
       }
@@ -1460,14 +1496,8 @@
       setTimeout(() => playTone(2600, 0.18, 'sine', 0.04, 2350), 110);
     }
     function sfxBlow() {
-      playNoiseBurst(0.28, 700, 0.06, 0.9);
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-        setTimeout(() => playTone(f, 0.3, 'triangle', 0.045), 110 + i * 65);
-      });
-    }
-    function sfxShutter() {
-      playNoiseBurst(0.06, 1800, 0.07, 1.5);
-      playTone(1100, 0.04, 'square', 0.025, 320);
+      playNoiseBurst(0.28, 700, 0.07, 0.9);
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, 0.3, 'triangle', 0.04), 110 + i * 65));
     }
     function sfxKick() { playTone(145, 0.12, 'sine', 0.14, 48); }
     function sfxNetAndRoar() {
@@ -1477,26 +1507,24 @@
     }
     function sfxGloveSave() { playTone(190, 0.09, 'triangle', 0.11, 95); }
     function sfxCrossbar() { playTone(460, 0.28, 'square', 0.06, 410); }
-    function sfxScratch() { playTone(1100 + Math.random() * 550, 0.035, 'triangle', 0.02); }
+    function sfxScratch() { playTone(1100 + Math.random() * 550, 0.035, 'triangle', 0.018); }
     function sfxNudge() {
       playTone(220, 0.09, 'sawtooth', 0.04, 170);
       setTimeout(() => playTone(185, 0.11, 'sawtooth', 0.04, 145), 95);
     }
-    function sfxFanfare() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-        setTimeout(() => playTone(f, 0.55, 'sawtooth', 0.028), i * 75);
-      });
+    function sfxChime() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, 0.45, 'triangle', 0.04), i * 70));
     }
+
     function showToast(text) {
       const t = document.getElementById('toastMsg');
-      if (!t) return;
       t.textContent = text;
       t.classList.add('show');
       clearTimeout(t._timer);
       t._timer = setTimeout(() => t.classList.remove('show'), 2300);
     }
 
-    // ==================== NAVIGATION & 4 CINEMATIC TRANSITIONS ====================
+    // ==================== NAVIGATION ====================
     function updateHud() {
       segBtns.forEach((b, i) => {
         b.classList.toggle('done', i < currentSlide);
@@ -1521,24 +1549,13 @@
       const tx = document.getElementById('txOverlay');
       tx.innerHTML = '';
       tx.className = 'active';
-      const styleIdx = Math.max(currentSlide, target) % 4;
-
-      if (styleIdx === 1) {
-        tx.innerHTML = `<div class="tx-gold-iris"></div>`;
-      } else if (styleIdx === 2) {
-        tx.innerHTML = `<div class="tx-beam"></div>`;
-      } else if (styleIdx === 3) {
-        tx.innerHTML = `<div class="tx-cam-flash"></div>`;
-        sfxShutter();
-      } else {
-        tx.innerHTML = `<div class="tx-pitch-s1"></div><div class="tx-pitch-s2"></div><div class="tx-pitch-s3"></div>`;
-      }
+      const idx = Math.max(currentSlide, target) % 3;
+      tx.innerHTML = idx === 0 ? '<div class="tx-sweep"></div>' : idx === 1 ? '<div class="tx-iris"></div>' : '<div class="tx-flash"></div>';
 
       setTimeout(() => {
         slides.forEach((s, i) => s.classList.toggle('active', i === target));
         currentSlide = target;
         updateHud();
-
         if (target === 2) startTypewriter();
         if (target === 4) enterSlide5();
       }, 210);
@@ -1547,7 +1564,7 @@
         tx.className = '';
         tx.innerHTML = '';
         isTransitioning = false;
-      }, 540);
+      }, 520);
     }
 
     function setupNavigation() {
@@ -1565,67 +1582,40 @@
       });
     }
 
-    function setupSlideDragSwipe() {
-      const vp = document.getElementById('slidesViewport');
-      let startX = 0, startY = 0, dragging = false, activeEl = null;
-
-      vp.addEventListener('pointerdown', (e) => {
-        if (isTransitioning) return;
-        if (e.target.closest('.no-swipe, button, #lightbox')) return;
-        dragging = true;
-        startX = e.clientX;
-        startY = e.clientY;
-        activeEl = slides[currentSlide];
-        activeEl.classList.add('dragging');
-      });
-
-      vp.addEventListener('pointermove', (e) => {
-        if (!dragging || !activeEl) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        if (Math.abs(dy) > Math.abs(dx) * 1.4 && Math.abs(dx) < 20) return;
-        const rot = Math.max(-5, Math.min(5, dx * 0.022));
-        activeEl.style.transform = `translateX(${dx * 0.45}px) rotate(${rot}deg)`;
-      });
-
-      const endDrag = (e) => {
-        if (!dragging || !activeEl) return;
-        dragging = false;
-        const dx = e.clientX - startX;
-        activeEl.classList.remove('dragging');
-        activeEl.style.transform = '';
-        if (dx < -65 && currentSlide < 4) goToSlide(currentSlide + 1);
-        else if (dx > 65 && currentSlide > 0) goToSlide(currentSlide - 1);
-        activeEl = null;
-      };
-      vp.addEventListener('pointerup', endDrag);
-      vp.addEventListener('pointercancel', endDrag);
-    }
-
-    // ==================== SLIDE 2: ROYAL BIRTHDAY CAKE ====================
+    // ==================== SLIDE 2: ROYAL CAKE ====================
     function setupCakeControls() {
       [0, 1, 2].forEach((i) => {
         document.getElementById(`hitC${i}`).addEventListener('click', (e) => {
           e.stopPropagation();
-          extinguishCake();
+          extinguishCandle(i);
         });
       });
-      document.getElementById('cakeStage').addEventListener('click', extinguishCake);
-      document.getElementById('blowBtn').addEventListener('click', extinguishCake);
+      document.getElementById('cakeStage').addEventListener('click', extinguishAllCandles);
+      document.getElementById('blowBtn').addEventListener('click', extinguishAllCandles);
       document.getElementById('relightBtn').addEventListener('click', relightCake);
     }
 
-    function extinguishCake() {
+    function extinguishCandle(i) {
+      if (!candleLit[i]) return;
+      candleLit[i] = false;
+      const f = document.getElementById(`flame${i}`);
+      if (f) f.classList.add('is-out');
+      const s = document.getElementById(`smoke${i}`);
+      if (s) {
+        s.classList.remove('rise');
+        void s.offsetWidth;
+        s.classList.add('rise');
+      }
+      playNoiseBurst(0.2, 720, 0.06, 0.9);
+      if (candleLit.every((v) => !v)) finishCake();
+    }
+
+    function extinguishAllCandles() {
       if (candleLit.every((v) => !v)) return;
       [0, 1, 2].forEach((i) => {
         candleLit[i] = false;
         const f = document.getElementById(`flame${i}`);
-        if (f) {
-          f.classList.add('is-out');
-          f.style.display = 'none';
-          f.style.opacity = '0';
-          f.style.visibility = 'hidden';
-        }
+        if (f) f.classList.add('is-out');
         const s = document.getElementById(`smoke${i}`);
         if (s) {
           s.classList.remove('rise');
@@ -1633,36 +1623,33 @@
           s.classList.add('rise');
         }
       });
+      finishCake();
+    }
 
+    function finishCake() {
       document.getElementById('cakeHint').textContent = 'Semoga semua doamu terkabul! 👑';
       document.getElementById('blowBtn').classList.add('hidden');
       document.getElementById('relightBtn').classList.remove('hidden');
       document.getElementById('toLetterBtn').classList.remove('hidden');
-
-      try { sfxBlow(); } catch (_) {}
-      try { burstConfetti(95); } catch (_) {}
+      sfxBlow();
+      burstConfetti(90);
     }
 
     function relightCake() {
       [0, 1, 2].forEach((i) => {
         candleLit[i] = true;
         const f = document.getElementById(`flame${i}`);
-        if (f) {
-          f.classList.remove('is-out');
-          f.style.display = '';
-          f.style.opacity = '';
-          f.style.visibility = '';
-        }
+        if (f) f.classList.remove('is-out');
         const s = document.getElementById(`smoke${i}`);
         if (s) s.classList.remove('rise');
       });
-      document.getElementById('cakeHint').textContent = 'Ketuk api, kue, atau tekan tombol';
+      document.getElementById('cakeHint').textContent = 'Ketuk lilin, kue, atau tombol di bawah';
       document.getElementById('blowBtn').classList.remove('hidden');
       document.getElementById('relightBtn').classList.add('hidden');
       document.getElementById('toLetterBtn').classList.add('hidden');
     }
 
-    // ==================== SLIDE 3: GRAPHEME-SAFE LETTER & FOOTBALL SLIDER ====================
+    // ==================== SLIDE 3: GRAPHEME-SAFE LETTER & SLIDER ====================
     function setupLetterAndSlider() {
       document.getElementById('letterBox').addEventListener('click', () => {
         if (isTyping) finishTypewriter();
@@ -1671,38 +1658,33 @@
       const slider = document.getElementById('swipeSlider');
       const knob = document.getElementById('sliderKnob');
       const fill = document.getElementById('sliderFill');
-      let sliding = false, moved = false, startX = 0;
+      document.getElementById('sliderEndHit').addEventListener('click', () => goToSlide(3));
 
+      let sliding = false, startX = 0;
       const maxTravel = () => Math.max(10, slider.clientWidth - knob.offsetWidth - 8);
 
       knob.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
         sliding = true;
-        moved = false;
         startX = e.clientX;
         knob.classList.add('dragging');
         try { knob.setPointerCapture(e.pointerId); } catch (_) {}
       });
-
       knob.addEventListener('pointermove', (e) => {
         if (!sliding) return;
         e.stopPropagation();
         const max = maxTravel();
-        const dx = e.clientX - startX;
-        if (Math.abs(dx) > 6) moved = true;
-        const x = Math.max(0, Math.min(max, dx));
+        const x = Math.max(0, Math.min(max, e.clientX - startX));
         knob.style.transform = `translateX(${x}px) rotate(${x * 2}deg)`;
         fill.style.width = `${x + 28}px`;
       });
-
       const endSlide = (e) => {
         if (!sliding) return;
         sliding = false;
-        e.stopPropagation();
         knob.classList.remove('dragging');
         const max = maxTravel();
         const x = Math.max(0, Math.min(max, e.clientX - startX));
-        if (!moved || x / max >= 0.7) {
+        if (x / max >= 0.72) {
           knob.style.transform = `translateX(${max}px) rotate(${max * 2}deg)`;
           fill.style.width = '100%';
           goToSlide(3);
@@ -1747,61 +1729,73 @@
       el.classList.remove('type-cursor');
     }
 
-    // ==================== SLIDE 4: 100% TEXTLESS 6-PHOTO GALLERY ====================
+    // ==================== SLIDE 4: 100% TEXTLESS POLAROID GALLERY ====================
+    const gallerySrcs = [];
+
     function buildPhotoGrid() {
       const grid = document.getElementById('photoGrid');
       grid.innerHTML = '';
       CONFIG.photos.forEach((src, i) => {
+        gallerySrcs[i] = src;
         const card = document.createElement('div');
-        card.className = 'photo-card';
+        card.className = 'polaroid';
         const img = document.createElement('img');
         img.src = src;
         img.alt = '';
         img.onerror = function () {
           this.onerror = null;
           this.src = ROYAL_FALLBACKS[i % ROYAL_FALLBACKS.length];
+          gallerySrcs[i] = this.src;
         };
         card.appendChild(img);
-        card.addEventListener('click', () => {
-          document.getElementById('lightboxImg').src = img.src;
-          document.getElementById('lightbox').classList.add('open');
-        });
+        card.addEventListener('click', () => openLightbox(i));
         grid.appendChild(card);
       });
 
-      const lb = document.getElementById('lightbox');
-      lb.addEventListener('click', () => lb.classList.remove('open'));
-      document.getElementById('lightboxClose').addEventListener('click', (e) => {
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('lbPrev').addEventListener('click', (e) => {
         e.stopPropagation();
-        lb.classList.remove('open');
+        openLightbox((lbIndex + CONFIG.photos.length - 1) % CONFIG.photos.length);
+      });
+      document.getElementById('lbNext').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox((lbIndex + 1) % CONFIG.photos.length);
+      });
+      document.getElementById('lightbox').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox') closeLightbox();
       });
     }
 
-    // ==================== SLIDE 5: PHASE A — PENALTY SHOT ====================
+    function openLightbox(idx) {
+      lbIndex = idx;
+      document.getElementById('lightboxImg').src = gallerySrcs[lbIndex];
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    // ==================== SLIDE 5 PHASE A: PENALTY SHOT ====================
     const pCanvas = document.getElementById('penaltyCanvas');
     const pCtx = pCanvas.getContext('2d');
     let pW = 360, pH = 380;
 
-    // Goal bounds computed per frame from canvas size
     function getGoalRect() {
       const gw = pW * 0.72;
       const gh = pH * 0.30;
       const gx = (pW - gw) / 2;
       const gy = pH * 0.34;
-      return { x: gx, y: gy, w: gw, h: gh, cx: pW / 2, bottom: gy + gh };
+      return { x: gx, y: gy, w: gw, h: gh, bottom: gy + gh };
     }
 
-    // Aim reticle (normalized 0..1 inside goal area)
     let aim = { nx: 0.5, ny: 0.45 };
     let swipeStart = null;
     let swipeNow = null;
-
-    // Ball & Keeper state
-    let shotState = 'idle'; // 'idle' | 'flying' | 'result'
+    let shotState = 'idle';
     let shotProgress = 0;
     let shotStart = { x: 0, y: 0 };
     let shotTarget = { x: 0, y: 0, nx: 0.5, ny: 0.5 };
-    let shotOutcome = ''; // 'goal' | 'save' | 'crossbar'
+    let shotOutcome = '';
     let deflectVel = { x: 0, y: 0 };
     let deflectPos = { x: 0, y: 0 };
     let ballSpin = 0;
@@ -1810,6 +1804,10 @@
     let camShake = 0;
     let flashAlpha = 0;
     let resultTimer = null;
+
+    function isPhaseBVisible() {
+      return !document.getElementById('rewardPhase').classList.contains('hidden');
+    }
 
     function enterSlide5() {
       if (penaltyWon) {
@@ -1831,19 +1829,19 @@
       document.getElementById('penaltyPhase').classList.add('hidden');
       document.getElementById('rewardPhase').classList.remove('hidden');
       if (withFanfare) {
-        sfxFanfare();
-        burstConfetti(120);
+        sfxChime();
+        burstConfetti(110);
       }
-      requestAnimationFrame(() => {
-        if (!scratchInited || !scratchDone) initScratchCard();
-      });
+      // Strictly initialize scratch card ONLY after Phase B is visible
+      if (!scratchDone) {
+        initScratchCardWhenReady();
+      }
     }
 
     function resetPenaltyGame() {
       clearTimeout(penWinTimer);
       clearTimeout(resultTimer);
       goals = 0;
-      shots = 0;
       penaltyWon = false;
       shotState = 'idle';
       keeper = { x: 0.5, diveTarget: 0.5, diveHigh: 0, currentX: 0.5, currentY: 0, tilt: 0 };
@@ -1854,8 +1852,7 @@
     }
 
     function updateScoreboard(statusText) {
-      document.getElementById('goalLabel').innerHTML = `GOL: <span>${goals} / ${CONFIG.targetGoals}</span>`;
-      document.getElementById('shotLabel').innerHTML = `TENDANGAN: <span>${shots}</span>`;
+      document.getElementById('goalLabel').innerHTML = `<span>${goals} / ${CONFIG.targetGoals}</span>`;
       for (let i = 0; i < 5; i++) {
         document.getElementById(`gd${i}`).classList.toggle('scored', i < goals);
       }
@@ -1894,28 +1891,23 @@
       nx = Math.max(0.04, Math.min(0.96, nx));
       ny = Math.max(0.0, Math.min(0.94, ny));
 
-      shots++;
       shotStart = { x: pW / 2, y: pH * 0.85 };
       shotTarget = { x: g.x + nx * g.w, y: g.y + ny * g.h, nx, ny };
       shotProgress = 0;
       shotState = 'flying';
       sfxKick();
 
-      // Decide outcome fairly (~72% corners, ~45% center; rare crossbar if ny < 0.04)
       if (ny < 0.04) {
         shotOutcome = 'crossbar';
       } else {
         const isCorner = nx < 0.28 || nx > 0.72 || ny < 0.28;
-        const scoreChance = isCorner ? 0.74 : 0.48;
-        shotOutcome = Math.random() < scoreChance ? 'goal' : 'save';
+        shotOutcome = Math.random() < (isCorner ? 0.76 : 0.5) ? 'goal' : 'save';
       }
 
-      // Keeper dive direction
       if (shotOutcome === 'save') {
         keeper.diveTarget = nx;
         keeper.diveHigh = ny < 0.42 ? -1 : 0;
       } else {
-        // Keeper guesses opposite or falls slightly short
         const opp = nx < 0.5 ? 0.72 + Math.random() * 0.14 : 0.14 + Math.random() * 0.14;
         keeper.diveTarget = Math.random() < 0.72 ? opp : (nx < 0.5 ? 0.34 : 0.66);
         keeper.diveHigh = Math.random() < 0.4 ? -1 : 0;
@@ -1928,12 +1920,10 @@
       const g = getGoalRect();
       const t = performance.now() * 0.001;
 
-      // Animate ball flight
       if (shotState === 'flying') {
         shotProgress += 0.048;
         ballSpin += 0.42;
         const p = Math.min(1, shotProgress);
-        // Keeper interpolates toward dive target
         keeper.currentX += (keeper.diveTarget - keeper.currentX) * 0.16;
         const targetTilt = (keeper.diveTarget - 0.5) * 2.1;
         keeper.tilt += (targetTilt - keeper.tilt) * 0.16;
@@ -1944,31 +1934,30 @@
           if (shotOutcome === 'goal') {
             goals++;
             netRipple = { active: true, nx: shotTarget.nx, ny: shotTarget.ny, t: 0 };
-            flashAlpha = 0.55;
+            flashAlpha = 0.5;
             sfxNetAndRoar();
-            burstConfetti(goals >= CONFIG.targetGoals ? 120 : 48);
-            updateScoreboard('GOOOL! ⚽🔥');
-
+            burstConfetti(goals >= CONFIG.targetGoals ? 110 : 42);
+            updateScoreboard('GOL!! ⚽🔥');
             if (goals >= CONFIG.targetGoals) {
               penaltyWon = true;
-              penWinTimer = setTimeout(() => showRewardPhase(true), 1150);
+              penWinTimer = setTimeout(() => showRewardPhase(true), 1250);
             } else {
-              resultTimer = setTimeout(resetForNextShot, 1050);
+              resultTimer = setTimeout(resetForNextShot, 1000);
             }
           } else if (shotOutcome === 'save') {
             sfxGloveSave();
             camShake = 7;
             deflectPos = { x: shotTarget.x, y: shotTarget.y };
-            deflectVel = { x: (shotTarget.nx < 0.5 ? -3.5 : 3.5), y: -2.5 };
+            deflectVel = { x: shotTarget.nx < 0.5 ? -3.5 : 3.5, y: -2.5 };
             updateScoreboard('DITEPIS! 🧤');
-            resultTimer = setTimeout(resetForNextShot, 950);
+            resultTimer = setTimeout(resetForNextShot, 900);
           } else {
             sfxCrossbar();
             camShake = 9;
             deflectPos = { x: shotTarget.x, y: shotTarget.y };
             deflectVel = { x: (Math.random() - 0.5) * 4, y: -5 };
-            updateScoreboard('MISTAR!');
-            resultTimer = setTimeout(resetForNextShot, 950);
+            updateScoreboard('TIANG!');
+            resultTimer = setTimeout(resetForNextShot, 900);
           }
         }
       } else if (shotState === 'result') {
@@ -1977,7 +1966,6 @@
         deflectVel.y += 0.28;
         ballSpin += 0.2;
       } else {
-        // Idle keeper gentle bounce
         keeper.currentX = 0.5 + Math.sin(t * 2.2) * 0.04;
         keeper.currentY = -Math.abs(Math.sin(t * 4.4)) * 5;
         keeper.tilt = Math.sin(t * 2.2) * 0.06;
@@ -1989,88 +1977,60 @@
       }
       if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - 0.04);
 
-      // Draw frame
       pCtx.save();
       if (camShake > 0) {
         pCtx.translate((Math.random() - 0.5) * camShake, (Math.random() - 0.5) * camShake);
         camShake = Math.max(0, camShake - 0.7);
       }
 
-      // 1. Twilight Night Sky
+      // Sky & Lights
       const sky = pCtx.createLinearGradient(0, 0, 0, g.bottom);
-      sky.addColorStop(0, '#070E20');
-      sky.addColorStop(0.55, '#111E3C');
-      sky.addColorStop(1, '#1E3F8A');
+      sky.addColorStop(0, '#050b1c');
+      sky.addColorStop(0.6, '#0c1b40');
+      sky.addColorStop(1, '#1e3f8a');
       pCtx.fillStyle = sky;
       pCtx.fillRect(0, 0, pW, g.bottom);
 
-      // Floodlight diagonal beams
-      const beams = pCtx.createLinearGradient(0, 0, pW * 0.45, g.bottom);
-      beams.addColorStop(0, 'rgba(255, 226, 112, 0.2)');
-      beams.addColorStop(1, 'rgba(255, 226, 112, 0)');
-      pCtx.fillStyle = beams;
-      pCtx.beginPath();
-      pCtx.moveTo(0, 0);
-      pCtx.lineTo(pW * 0.22, 0);
-      pCtx.lineTo(pW * 0.55, g.bottom);
-      pCtx.lineTo(pW * 0.1, g.bottom);
-      pCtx.closePath();
-      pCtx.fill();
-
-      const beamsR = pCtx.createLinearGradient(pW, 0, pW * 0.55, g.bottom);
-      beamsR.addColorStop(0, 'rgba(255, 255, 255, 0.18)');
-      beamsR.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      pCtx.fillStyle = beamsR;
-      pCtx.beginPath();
-      pCtx.moveTo(pW, 0);
-      pCtx.lineTo(pW * 0.78, 0);
-      pCtx.lineTo(pW * 0.45, g.bottom);
-      pCtx.lineTo(pW * 0.9, g.bottom);
-      pCtx.closePath();
-      pCtx.fill();
-
-      // Crowd bokeh lights
-      for (let i = 0; i < 34; i++) {
+      // Bokeh Crowd
+      for (let i = 0; i < 30; i++) {
         const bx = ((i * 53) % 100) / 100 * pW;
-        const by = 18 + ((i * 37) % Math.max(40, g.y - 24));
+        const by = 16 + ((i * 37) % Math.max(36, g.y - 22));
         const blink = 0.25 + 0.5 * Math.abs(Math.sin(t * 2 + i));
-        pCtx.fillStyle = i % 3 === 0 ? `rgba(254,190,16,${blink})` : `rgba(255,255,255,${blink * 0.8})`;
+        pCtx.fillStyle = i % 3 === 0 ? `rgba(244,196,48,${blink})` : `rgba(248,250,252,${blink * 0.75})`;
         pCtx.beginPath();
         pCtx.arc(bx, by, i % 4 === 0 ? 2.4 : 1.5, 0, Math.PI * 2);
         pCtx.fill();
       }
 
-      // 2. Green Turf Stripes
+      // Turf Stripes
       const pitchH = pH - g.bottom;
-      const stripeCount = 6;
-      for (let s = 0; s < stripeCount; s++) {
-        pCtx.fillStyle = s % 2 === 0 ? '#1E7F43' : '#186837';
-        pCtx.fillRect(0, g.bottom + (s * pitchH) / stripeCount, pW, pitchH / stripeCount + 1);
+      for (let s = 0; s < 6; s++) {
+        pCtx.fillStyle = s % 2 === 0 ? '#197c4a' : '#115e38';
+        pCtx.fillRect(0, g.bottom + (s * pitchH) / 6, pW, pitchH / 6 + 1);
       }
 
-      // White Penalty Box lines
-      pCtx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+      // Box lines
+      pCtx.strokeStyle = 'rgba(248, 250, 252, 0.78)';
       pCtx.lineWidth = 2.5;
       pCtx.beginPath();
       pCtx.moveTo(0, g.bottom);
       pCtx.lineTo(pW, g.bottom);
-      pCtx.moveTo(g.x - 28, g.bottom);
-      pCtx.lineTo(g.x - 56, pH);
-      pCtx.moveTo(g.x + g.w + 28, g.bottom);
-      pCtx.lineTo(g.x + g.w + 56, pH);
+      pCtx.moveTo(g.x - 26, g.bottom);
+      pCtx.lineTo(g.x - 54, pH);
+      pCtx.moveTo(g.x + g.w + 26, g.bottom);
+      pCtx.lineTo(g.x + g.w + 54, pH);
       pCtx.stroke();
 
-      // Penalty spot
-      pCtx.fillStyle = '#FFFFFF';
+      // Penalty Spot
+      pCtx.fillStyle = '#f8fafc';
       pCtx.beginPath();
       pCtx.ellipse(pW / 2, pH * 0.86, 8, 3, 0, 0, Math.PI * 2);
       pCtx.fill();
 
-      // 3. Goal Net Mesh (with ripple when scored!)
-      pCtx.fillStyle = 'rgba(10, 19, 40, 0.36)';
+      // Goal Net Mesh
+      pCtx.fillStyle = 'rgba(5, 11, 28, 0.36)';
       pCtx.fillRect(g.x, g.y, g.w, g.h);
-
-      pCtx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+      pCtx.strokeStyle = 'rgba(248, 250, 252, 0.34)';
       pCtx.lineWidth = 1;
       const cols = 12, rows = 6;
       for (let c = 0; c <= cols; c++) {
@@ -2080,11 +2040,9 @@
           let py = g.y + (r / rows) * g.h;
           if (netRipple.active) {
             const d = Math.hypot((c / cols) - netRipple.nx, (r / rows) - netRipple.ny);
-            const wave = Math.sin(netRipple.t * 3 - d * 10) * Math.max(0, 1 - d * 2.2) * 9 * Math.max(0, 1 - netRipple.t / 9);
-            py += wave;
+            py += Math.sin(netRipple.t * 3 - d * 10) * Math.max(0, 1 - d * 2.2) * 9 * Math.max(0, 1 - netRipple.t / 9);
           }
-          if (r === 0) pCtx.moveTo(px, py);
-          else pCtx.lineTo(px, py);
+          if (r === 0) pCtx.moveTo(px, py); else pCtx.lineTo(px, py);
         }
         pCtx.stroke();
       }
@@ -2095,52 +2053,42 @@
           let py = g.y + (r / rows) * g.h;
           if (netRipple.active) {
             const d = Math.hypot((c / cols) - netRipple.nx, (r / rows) - netRipple.ny);
-            const wave = Math.sin(netRipple.t * 3 - d * 10) * Math.max(0, 1 - d * 2.2) * 9 * Math.max(0, 1 - netRipple.t / 9);
-            py += wave;
+            py += Math.sin(netRipple.t * 3 - d * 10) * Math.max(0, 1 - d * 2.2) * 9 * Math.max(0, 1 - netRipple.t / 9);
           }
-          if (c === 0) pCtx.moveTo(px, py);
-          else pCtx.lineTo(px, py);
+          if (c === 0) pCtx.moveTo(px, py); else pCtx.lineTo(px, py);
         }
         pCtx.stroke();
       }
 
-      // 4. Goalkeeper (Dark Teal/Orange contrast jersey)
+      // Goalkeeper
       const kx = g.x + keeper.currentX * g.w;
       const ky = g.bottom - 10 + keeper.currentY;
       pCtx.save();
       pCtx.translate(kx, ky);
       pCtx.rotate(keeper.tilt);
-      // Legs
-      pCtx.fillStyle = '#0A1328';
+      pCtx.fillStyle = '#050b1c';
       pCtx.fillRect(-11, -24, 8, 24);
       pCtx.fillRect(3, -24, 8, 24);
-      // Torso (Orange/Teal Keeper Kit)
-      pCtx.fillStyle = '#FF6B2B';
+      pCtx.fillStyle = '#ff6b2b';
       pCtx.fillRect(-16, -58, 32, 36);
-      pCtx.fillStyle = '#00B4A2';
+      pCtx.fillStyle = '#0c1b40';
       pCtx.fillRect(-16, -42, 32, 8);
-      // Outstretched Arms & Gloves
-      pCtx.fillStyle = '#FF6B2B';
+      pCtx.fillStyle = '#ff6b2b';
       pCtx.fillRect(-30, -54, 14, 9);
       pCtx.fillRect(16, -54, 14, 9);
-      pCtx.fillStyle = '#FFE270';
+      pCtx.fillStyle = '#ffd966';
       pCtx.beginPath();
       pCtx.arc(-31, -50, 6.5, 0, Math.PI * 2);
       pCtx.arc(31, -50, 6.5, 0, Math.PI * 2);
       pCtx.fill();
-      // Head
-      pCtx.fillStyle = '#F2C6A0';
+      pCtx.fillStyle = '#f2c6a0';
       pCtx.beginPath();
       pCtx.arc(0, -68, 10, 0, Math.PI * 2);
       pCtx.fill();
-      pCtx.fillStyle = '#1E293B';
-      pCtx.beginPath();
-      pCtx.arc(0, -72, 10, Math.PI, 0);
-      pCtx.fill();
       pCtx.restore();
 
-      // 5. Crisp White Goal Posts & Crossbar
-      pCtx.strokeStyle = '#FFFFFF';
+      // Goal Posts
+      pCtx.strokeStyle = '#f8fafc';
       pCtx.lineWidth = 7;
       pCtx.lineCap = 'round';
       pCtx.lineJoin = 'round';
@@ -2151,11 +2099,11 @@
       pCtx.lineTo(g.x + g.w, g.bottom);
       pCtx.stroke();
 
-      // 6. Aim Reticle (when idle)
+      // Aim Reticle
       if (shotState === 'idle') {
         const ax = g.x + aim.nx * g.w;
         const ay = g.y + aim.ny * g.h;
-        pCtx.strokeStyle = '#FEBE10';
+        pCtx.strokeStyle = '#f4c430';
         pCtx.lineWidth = 2.2;
         pCtx.beginPath();
         pCtx.arc(ax, ay, 13, 0, Math.PI * 2);
@@ -2164,11 +2112,9 @@
         pCtx.moveTo(ax, ay - 18); pCtx.lineTo(ax, ay - 8);
         pCtx.moveTo(ax, ay + 8); pCtx.lineTo(ax, ay + 18);
         pCtx.stroke();
-
-        // Dotted preview line from swipe
         if (swipeStart && swipeNow) {
           pCtx.setLineDash([5, 6]);
-          pCtx.strokeStyle = 'rgba(255, 226, 112, 0.85)';
+          pCtx.strokeStyle = 'rgba(255, 217, 102, 0.85)';
           pCtx.beginPath();
           pCtx.moveTo(pW / 2, pH * 0.85);
           pCtx.lineTo(ax, ay);
@@ -2177,53 +2123,44 @@
         }
       }
 
-      // 7. Football (with shadow + perspective shrink)
+      // Ball
       let bx = pW / 2, by = pH * 0.85, br = 18;
       if (shotState === 'flying') {
         const e = 1 - Math.pow(1 - Math.min(1, shotProgress), 2.1);
-        const curve = Math.sin(e * Math.PI) * -28;
         bx = shotStart.x + (shotTarget.x - shotStart.x) * e;
-        by = shotStart.y + (shotTarget.y - shotStart.y) * e + curve;
+        by = shotStart.y + (shotTarget.y - shotStart.y) * e + Math.sin(e * Math.PI) * -28;
         br = 18 - e * 8.5;
       } else if (shotState === 'result' && shotOutcome !== 'goal') {
-        bx = deflectPos.x;
-        by = deflectPos.y;
-        br = 11;
+        bx = deflectPos.x; by = deflectPos.y; br = 11;
       } else if (shotState === 'result' && shotOutcome === 'goal') {
-        bx = shotTarget.x;
-        by = shotTarget.y;
-        br = 9.5;
+        bx = shotTarget.x; by = shotTarget.y; br = 9.5;
       }
 
-      // Shadow
-      pCtx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+      pCtx.fillStyle = 'rgba(0,0,0,0.4)';
       pCtx.beginPath();
       pCtx.ellipse(bx, Math.min(pH - 6, by + br + 4), br * 0.9, br * 0.28, 0, 0, Math.PI * 2);
       pCtx.fill();
 
-      // Ball
       pCtx.save();
       pCtx.translate(bx, by);
       pCtx.rotate(ballSpin);
-      pCtx.fillStyle = '#FFFFFF';
-      pCtx.strokeStyle = '#0A1328';
+      pCtx.fillStyle = '#ffffff';
+      pCtx.strokeStyle = '#050b1c';
       pCtx.lineWidth = 2;
       pCtx.beginPath();
       pCtx.arc(0, 0, br, 0, Math.PI * 2);
       pCtx.fill();
       pCtx.stroke();
-      pCtx.fillStyle = '#0A1328';
+      pCtx.fillStyle = '#050b1c';
       pCtx.beginPath();
       pCtx.arc(0, 0, br * 0.34, 0, Math.PI * 2);
       pCtx.fill();
       pCtx.restore();
 
-      // Golden Goal Flash
       if (flashAlpha > 0) {
-        pCtx.fillStyle = `rgba(254, 190, 16, ${flashAlpha * 0.45})`;
+        pCtx.fillStyle = `rgba(244, 196, 48, ${flashAlpha * 0.42})`;
         pCtx.fillRect(0, 0, pW, pH);
       }
-
       pCtx.restore();
       penRaf = requestAnimationFrame(penaltyTick);
     }
@@ -2238,12 +2175,10 @@
       const toGoalNorm = (clientX, clientY) => {
         const r = pCanvas.getBoundingClientRect();
         const g = getGoalRect();
-        const lx = clientX - r.left;
-        const ly = clientY - r.top;
         return {
-          nx: Math.max(0.05, Math.min(0.95, (lx - g.x) / g.w)),
-          ny: Math.max(0.02, Math.min(0.92, (ly - g.y) / g.h)),
-          ly
+          nx: Math.max(0.05, Math.min(0.95, (clientX - r.left - g.x) / g.w)),
+          ny: Math.max(0.02, Math.min(0.92, (clientY - r.top - g.y) / g.h)),
+          ly: clientY - r.top
         };
       };
 
@@ -2252,10 +2187,8 @@
         const pt = toGoalNorm(e.clientX, e.clientY);
         if (swipeStart) {
           swipeNow = { x: e.clientX, y: e.clientY };
-          const dx = swipeNow.x - swipeStart.x;
-          const dy = swipeStart.y - swipeNow.y;
-          aim.nx = Math.max(0.06, Math.min(0.94, 0.5 + dx / 180));
-          aim.ny = Math.max(0.04, Math.min(0.92, 0.85 - Math.max(0, dy) / 220));
+          aim.nx = Math.max(0.06, Math.min(0.94, 0.5 + (swipeNow.x - swipeStart.x) / 180));
+          aim.ny = Math.max(0.04, Math.min(0.92, 0.85 - Math.max(0, swipeStart.y - swipeNow.y) / 220));
         } else {
           aim.nx = pt.nx;
           aim.ny = pt.ny;
@@ -2266,7 +2199,6 @@
         e.stopPropagation();
         if (shotState !== 'idle' || penaltyWon) return;
         const pt = toGoalNorm(e.clientX, e.clientY);
-        // Swipe from lower area OR direct click/tap in goal area
         if (pt.ly > pH * 0.68) {
           swipeStart = { x: e.clientX, y: e.clientY };
           swipeNow = swipeStart;
@@ -2280,7 +2212,6 @@
 
       pCanvas.addEventListener('pointerup', (e) => {
         if (!swipeStart) return;
-        e.stopPropagation();
         const dy = swipeStart.y - e.clientY;
         swipeStart = null;
         swipeNow = null;
@@ -2292,54 +2223,63 @@
         firePenalty(aim.nx, aim.ny);
       });
 
-      window.addEventListener('keydown', (e) => {
-        if (currentSlide === 4 && !penaltyWon) {
-          if (e.key === 'ArrowLeft') aim.nx = Math.max(0.05, aim.nx - 0.08);
-          if (e.key === 'ArrowRight') aim.nx = Math.min(0.95, aim.nx + 0.08);
-          if (e.key === 'ArrowUp') aim.ny = Math.max(0.03, aim.ny - 0.08);
-          if (e.key === 'ArrowDown') aim.ny = Math.min(0.92, aim.ny + 0.08);
-          if (e.key === ' ' || e.key === 'Enter') {
-            e.preventDefault();
-            firePenalty(aim.nx, aim.ny);
-          }
-        } else if (e.key === 'Escape') {
-          document.getElementById('lightbox').classList.remove('open');
-        }
-      });
-
       document.getElementById('playAgainBtn').addEventListener('click', resetPenaltyGame);
     }
 
-    // ==================== SLIDE 5: PHASE B — HIGH-DPI SCRATCH CARD ====================
-    function initScratchCard() {
+    // ==================== SLIDE 5 PHASE B: HIGH-DPI SCRATCH CARD (STRICT GUARDS) ====================
+    function initScratchCardWhenReady() {
+      foilReady = false;
+      scratchDone = false;
+      isScratching = false;
+
+      // Reset UI immediately to locked initial state
+      const revealEl = document.getElementById('scratchReveal');
+      const actionBtn = document.getElementById('rewardActionBtn');
+      const resetBtn = document.getElementById('resetScratchBtn');
+      revealEl.classList.remove('is-revealed');
+      resetBtn.style.display = 'none';
+      clearTimeout(actionBtn._t);
+      actionBtn.classList.remove('btn-morph-pop');
+      actionBtn.textContent = '🎁 Claim Hadiah';
+
+      const tryPaint = () => {
+        if (!isPhaseBVisible()) return;
+        const canvas = document.getElementById('scratchCanvas');
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width <= 20 || rect.height <= 20) {
+          requestAnimationFrame(tryPaint);
+          return;
+        }
+        paintScratchFoil();
+      };
+      requestAnimationFrame(tryPaint);
+    }
+
+    function paintScratchFoil() {
       const canvas = document.getElementById('scratchCanvas');
       const rect = canvas.parentElement.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
+      if (rect.width <= 20 || rect.height <= 20) return;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(rect.width * dpr);
       canvas.height = Math.round(rect.height * dpr);
       canvas.style.opacity = '1';
       canvas.style.pointerEvents = 'auto';
-      scratchDone = false;
-      scratchInited = true;
 
       const ctx = canvas.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = 'source-over';
 
-      // Metallic Championship Gold Foil
       const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
-      grad.addColorStop(0, '#D4AF37');
-      grad.addColorStop(0.32, '#FFE270');
-      grad.addColorStop(0.58, '#FEBE10');
-      grad.addColorStop(0.84, '#F6D365');
-      grad.addColorStop(1, '#D4AF37');
+      grad.addColorStop(0, '#c49212');
+      grad.addColorStop(0.32, '#ffd966');
+      grad.addColorStop(0.58, '#f4c430');
+      grad.addColorStop(0.84, '#f6d365');
+      grad.addColorStop(1, '#c49212');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, rect.width, rect.height);
 
-      // Diagonal subtle shimmer lines
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
       ctx.lineWidth = 6;
       for (let x = -rect.height; x < rect.width + rect.height; x += 28) {
         ctx.beginPath();
@@ -2348,51 +2288,59 @@
         ctx.stroke();
       }
 
-      ctx.fillStyle = '#0A1328';
+      ctx.fillStyle = '#050b1c';
       ctx.font = '700 18px Oswald, Impact, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('GOSOK DI SINI ✨', rect.width / 2, rect.height / 2);
 
-      // Reset UI back to unscratched state
-      const revealEl = document.getElementById('scratchReveal');
-      const actionBtn = document.getElementById('rewardActionBtn');
-      const resetBtn = document.getElementById('resetScratchBtn');
-      if (revealEl) revealEl.classList.remove('is-revealed');
-      if (resetBtn) resetBtn.classList.add('hidden');
-      if (actionBtn) {
-        clearTimeout(actionBtn._t);
-        actionBtn.classList.remove('btn-morph-pop');
-        actionBtn.textContent = '🎁 Claim Hadiah';
-      }
+      // Mark foil ready ONLY after opaque gold foil and text are fully drawn
+      foilReady = true;
+    }
 
+    function completeScratchReveal() {
+      if (scratchDone) return;
+      scratchDone = true;
+      isScratching = false;
+
+      const canvas = document.getElementById('scratchCanvas');
+      canvas.style.opacity = '0';
+      canvas.style.pointerEvents = 'none';
+
+      document.getElementById('scratchReveal').classList.add('is-revealed');
+
+      const actionBtn = document.getElementById('rewardActionBtn');
+      actionBtn.textContent = '📋 Salin No. Rekening';
+      actionBtn.classList.remove('btn-morph-pop');
+      void actionBtn.offsetWidth;
+      actionBtn.classList.add('btn-morph-pop');
+
+      const resetBtn = document.getElementById('resetScratchBtn');
+      resetBtn.style.display = 'inline-flex';
+
+      sfxChime();
+      burstConfetti(85);
+    }
+
+    function setupScratchControls() {
+      const canvas = document.getElementById('scratchCanvas');
+      const ctx = canvas.getContext('2d');
       let tick = 0;
+
       const checkRatio = () => {
+        if (!foilReady || scratchDone || !isScratching) return;
         const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
         let cleared = 0;
         const step = 32;
         for (let i = 3; i < img.length; i += step) {
           if (img[i] === 0) cleared++;
         }
-        if ((cleared / (img.length / step)) * 100 >= 42 && !scratchDone) {
-          scratchDone = true;
-          canvas.style.opacity = '0';
-          canvas.style.pointerEvents = 'none';
-          if (revealEl) revealEl.classList.add('is-revealed');
-          if (resetBtn) resetBtn.classList.remove('hidden');
-          if (actionBtn) {
-            actionBtn.textContent = '📋 Salin No. Rekening';
-            actionBtn.classList.remove('btn-morph-pop');
-            void actionBtn.offsetWidth;
-            actionBtn.classList.add('btn-morph-pop');
-          }
-          try { sfxFanfare(); } catch (_) {}
-          try { burstConfetti(85); } catch (_) {}
-        }
+        const pct = (cleared / (img.length / step)) * 100;
+        if (pct >= 42) completeScratchReveal();
       };
 
       const scratchAt = (e) => {
-        if (!isScratching || scratchDone) return;
+        if (!foilReady || !isScratching || scratchDone) return;
         const r = canvas.getBoundingClientRect();
         ctx.globalCompositeOperation = 'destination-out';
         ctx.beginPath();
@@ -2405,19 +2353,24 @@
         }
       };
 
-      canvas.onpointerdown = (e) => {
+      canvas.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
-        if (scratchDone) return;
+        if (!foilReady || scratchDone) return;
         isScratching = true;
         try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
         scratchAt(e);
-      };
-      canvas.onpointermove = (e) => { e.stopPropagation(); scratchAt(e); };
-      canvas.onpointerup = () => { isScratching = false; if (!scratchDone) checkRatio(); };
-      canvas.onpointercancel = () => { isScratching = false; };
-    }
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        e.stopPropagation();
+        scratchAt(e);
+      });
+      canvas.addEventListener('pointerup', () => {
+        if (isScratching && !scratchDone && foilReady) checkRatio();
+        isScratching = false;
+      });
+      canvas.addEventListener('pointercancel', () => { isScratching = false; });
 
-    function setupScratchControls() {
+      // Primary Button State Machine: Claim Hadiah <-> Salin No. Rekening
       const actionBtn = document.getElementById('rewardActionBtn');
       const frame = document.getElementById('scratchFrame');
       actionBtn.addEventListener('click', () => {
@@ -2429,14 +2382,9 @@
           showToast('Gosok kartunya dulu untuk claim hadiah! ✨');
           return;
         }
-        const txt = CONFIG.bankNumber;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).catch(() => fallbackCopy(txt));
-        } else {
-          fallbackCopy(txt);
-        }
-        sfxClick();
-        showToast('No. rekening berhasil disalin! ✅');
+        copyTextSafe(CONFIG.bankNumber);
+        sfxChime();
+        showToast('No. rekening BSI berhasil disalin! ✅');
         actionBtn.textContent = '✅ Tersalin!';
         clearTimeout(actionBtn._t);
         actionBtn._t = setTimeout(() => {
@@ -2444,7 +2392,15 @@
         }, 2000);
       });
 
-      document.getElementById('resetScratchBtn').addEventListener('click', initScratchCard);
+      document.getElementById('resetScratchBtn').addEventListener('click', initScratchCardWhenReady);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
     }
 
     function fallbackCopy(text) {
@@ -2458,21 +2414,21 @@
       ta.remove();
     }
 
-    // ==================== CONFETTI ENGINE (GOLD, WHITE, NAVY, PURPLE) ====================
+    // ==================== CONFETTI ENGINE ====================
     const cCanvas = document.getElementById('confettiCanvas');
     const cCtx = cCanvas.getContext('2d');
     let confetti = [];
     let confettiRaf = null;
 
     function resizeConfettiCanvas() {
-      const shell = document.getElementById('deckShell');
+      const shell = document.getElementById('appShell');
       cCanvas.width = shell.clientWidth;
       cCanvas.height = shell.clientHeight;
     }
 
     function burstConfetti(count = 80) {
       resizeConfettiCanvas();
-      const palette = ['#FEBE10', '#FFE270', '#FFFFFF', '#1E3F8A', '#522B7A'];
+      const palette = ['#f4c430', '#ffd966', '#f8fafc', '#1e3f8a'];
       for (let i = 0; i < count; i++) {
         confetti.push({
           x: Math.random() * cCanvas.width,
