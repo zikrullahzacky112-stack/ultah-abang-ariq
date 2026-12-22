@@ -1147,7 +1147,7 @@
       <!-- ==================== SLIDE 4: 100% TEXTLESS 6-PHOTO POLAROID GALLERY ==================== -->
       <section class="slide" data-slide="3">
         <div id="photoGrid" class="photo-grid"></div>
-        <button id="toPenaltyBtn" type="button" class="royal-btn shimmer-cta">LANJUT KE GAME →</button>
+        <button id="toPenaltyBtn" type="button" class="royal-btn shimmer-cta">MAIN PENALTI →</button>
       </section>
 
       <!-- ==================== SLIDE 5: PENALTY SHOT -> VICTORY & SCRATCH CARD ==================== -->
@@ -1237,13 +1237,13 @@
     // ==================== LOCKED IMMUTABLE CONFIG ====================
     const CONFIG = Object.freeze({
       logoCandidates: [
+        "./foto/logo-rm.png?v=6",
         "./foto/logo-rm.png?v=5",
-        "./foto/logo-rm.PNG?v=5",
-        "./foto/Logo-RM.png?v=5",
-        "./foto/logo-rm.webp?v=5",
-        "./foto/logo-rm.jpg?v=5",
-        "./logo-rm.png?v=5",
-        "./foto/71e50a8f.png?v=5"
+        "./foto/logo-rm.png",
+        "./logo-rm.png?v=6",
+        "./logo-rm.png",
+        "./foto/Logo-RM.png",
+        "./foto/logo-rm.PNG"
       ],
       photos: [
         "./foto/foto1.jpeg",
@@ -1253,7 +1253,7 @@
         "./foto/foto5.jpeg",
         "./foto/foto6.jpeg"
       ],
-      message: "Happy birthday, my brother! Get older again wow, you're getting older now!👴🏻Hopefully everything that has not been achieved can be realized soon. May you always be healthy, your fortune continues to increase, and may your career journey run much smoother than you ever imagined.",
+      message: "Happy birthday, brother! Wow, getting older again, now you are very old! 👴🏻 Hopefully everything that has not been achieved can be realized soon. May you always be healthy, your fortune continues to increase, and your career journey goes much smoother than you ever imagined.",
       bankDisplay: "BSI : 7202100858",
       bankNumber: "7202100858",
       accountName: "A.N : Zacky Zikrullah",
@@ -2384,7 +2384,7 @@
         }
         copyTextSafe(CONFIG.bankNumber);
         sfxChime();
-        showToast('No. rekening BSI berhasil disalin! ✅');
+        showToast(`No. rekening ${CONFIG.bankNumber} berhasil disalin! ✅`);
         actionBtn.textContent = '✅ Tersalin!';
         clearTimeout(actionBtn._t);
         actionBtn._t = setTimeout(() => {
